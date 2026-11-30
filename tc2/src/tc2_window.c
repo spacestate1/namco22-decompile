@@ -30,7 +30,7 @@
 #include "eng/eng_rawptr.h"
 #include "tc2_build.h"
 #include "tc2_game.h"
-extern const ss22_input_game tc2_input_game, ak_input_game;
+extern const ss22_input_game tc2_input_game, ak_input_game, mx_input_game;
 
 int g_eng_hud_edges_on;                       /* eng_display.c's widescreen-HUD switch: no 2D HUD to move on this board yet */
 void tc2_text_render(uint32_t *rgba);
@@ -236,7 +236,7 @@ int tc2_window_open(int scale, int fullscreen)
     eng_pace_reset(&pace);
     fprintf(stderr, "[HOST] OpenGL: %s; display %d Hz, %s\n", (const char *)glGetString(GL_RENDERER), vs.hz, eng_vsync_mode(&vs));
     if (!eng_ui_init(win, tc2_game.window_title)) fprintf(stderr, "[HOST] no menu\n");
-    ss22_input_init(tc2_game.io_asca3 ? &ak_input_game : &tc2_input_game);   /* the controls (keys, mouse, light gun / rod, pads) and the menu's Controls page */
+    ss22_input_init(tc2_game.controls == TC2_CTL_BIKE ? &mx_input_game : tc2_game.io_asca3 ? &ak_input_game : &tc2_input_game);   /* the controls (keys, mouse, light gun / rod, pads) and the menu's Controls page */
     eng_rawptr_attach(win);                              /* the gun on its own device: Windows raw input to this window (src/eng/eng_rawptr.c) */
     eng_ui_add_page(ss22_input_page());
     { void tc2_subs_ui_init(void); tc2_subs_ui_init(); }   /* English subtitles (src/tc2_subs.c): only a game with a table */
@@ -436,7 +436,7 @@ static int pass(int new_frame)
           for (const char *k = getenv("TC2_MENU_KEYS"); k && *k; k++) eng_ui_nav(*k); }
     }
     eng_rawptr_poll();                                           /* the gun's own device, if one is chosen (Controls > Gun device) */
-    if (eng_ui_is_open() || paused) ss22_input_neutral(); else if (new_frame) ss22_input_update();
+    if (eng_ui_is_open() || paused) ss22_input_neutral(); else if (new_frame) { ss22_input_update(); if (tc2_game.rom_amc) { double tc2_amc_force(void); ss22_input_motor_force(tc2_amc_force()); } }
     eng_vsync_want(&vs, g_eng_disp.fps);
     /* A FIXED PICTURE RATE (Display > Frame rate other than 60, Auto on a 60+ Hz display), the game running: POLLED PRESENTATION -- the
      * frame on screen keeps its ticks to the end of its period, then this one's pictures are prepared and served on their ticks, also

@@ -11,6 +11,7 @@
 #define BASE_H 480
 
 eng_display_t g_eng_disp = { 0, 0, 2, 640, 480, 1, 0, 100 };
+bool g_eng_disp_adjust;
 int g_eng_disp_native_default;   /* a game whose board is not 640x480 (Cyber Sled: 496x480) sets it: no saved resolution = native */
 static SDL_Window *win;
 static void (*volume_hook)(int);
@@ -159,6 +160,12 @@ void eng_disp_load(const char *cfg_path, int scale, bool fullscreen)
     if (d->gun_border < 0 || d->gun_border > 6) d->gun_border = 0;
     d->crosshair = eng_cfg_int("crosshair", 1) != 0;
     d->fps = eng_vsync_rate_valid(eng_cfg_int("frame_rate", ENG_VSYNC_DEFAULT));
+    d->brightness = eng_cfg_int("brightness", 0);
+    d->contrast = eng_cfg_int("contrast", 0);
+    if (getenv("ENG_BRIGHTNESS")) d->brightness = atoi(getenv("ENG_BRIGHTNESS"));     /* tests: without touching the cfg */
+    if (getenv("ENG_CONTRAST")) d->contrast = atoi(getenv("ENG_CONTRAST"));
+    if (d->brightness < -50 || d->brightness > 50) d->brightness = 0;
+    if (d->contrast < -50 || d->contrast > 50) d->contrast = 0;
     d->volume = eng_cfg_int("volume", 100);
     if (d->volume < 0) d->volume = 0;
     if (d->volume > 100) d->volume = 100;
@@ -215,6 +222,17 @@ void eng_disp_set_crosshair(int on)
 {
     g_eng_disp.crosshair = on != 0;
     eng_cfg_set("crosshair", g_eng_disp.crosshair ? "1" : "0");
+}
+
+void eng_disp_set_brightness(int v)
+{
+    g_eng_disp.brightness = v < -50 ? -50 : v > 50 ? 50 : v;
+    eng_cfg_set_int("brightness", g_eng_disp.brightness);
+}
+void eng_disp_set_contrast(int v)
+{
+    g_eng_disp.contrast = v < -50 ? -50 : v > 50 ? 50 : v;
+    eng_cfg_set_int("contrast", g_eng_disp.contrast);
 }
 
 void eng_disp_set_fps(int fps)

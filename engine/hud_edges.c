@@ -48,6 +48,10 @@ static bool     have_scan;
 
 static int uf_find(int *p, int a) { while (p[a] != a) { p[a] = p[p[a]]; a = p[a]; } return a; }
 
+static const int (*zones)[4];
+static int n_zones;
+void eng_hud_set_text_zones(const int (*z)[4], int n) { zones = z; n_zones = z ? n : 0; }
+
 void eng_hud_text_scan(const uint8_t *occ)
 {
     static int parent[GW * GH], minx[GW * GH], maxx[GW * GH];
@@ -112,7 +116,8 @@ void eng_hud_text_scan(const uint8_t *occ)
             prev = cx;
         }
     }
-    for (int i = 0; i < GW * GH; i++) { minx[i] = 1 << 30; maxx[i] = -1; }
+    static int ylo[GW * GH], yhi[GW * GH];
+    for (int i = 0; i < GW * GH; i++) { minx[i] = 1 << 30; maxx[i] = -1; ylo[i] = 1 << 30; yhi[i] = -1; }
     for (int cy = 0; cy < GH; cy++)
         for (int cx = 0; cx < GW; cx++) {
             const int a = cy * GW + cx;
@@ -120,12 +125,20 @@ void eng_hud_text_scan(const uint8_t *occ)
             const int r = uf_find(parent, a);
             if (cx < minx[r]) minx[r] = cx;
             if (cx > maxx[r]) maxx[r] = cx;
+            if (cy < ylo[r]) ylo[r] = cy;
+            if (cy > yhi[r]) yhi[r] = cy;
         }
     for (int a = 0; a < GW * GH; a++) {
         if (!drawn[a]) { cell_cx[a] = INT16_MIN; continue; }
         const int r = uf_find(parent, a);
         const int x0 = minx[r] * CELL, x1 = (maxx[r] + 1) * CELL;
         cell_cx[a] = (x1 - x0 > 400) ? ENG_SCREEN_W / 2 : (int16_t)((x0 + x1) / 2);      /* a banner across the screen stays */
+        if (n_zones && cell_cx[a] != ENG_SCREEN_W / 2) {                                  /* the game's zones: outside all of them, it stays */
+            const int y0 = ylo[r] * CELL, y1 = (yhi[r] + 1) * CELL;
+            bool in = false;
+            for (int z = 0; z < n_zones && !in; z++) in = x0 >= zones[z][0] && y0 >= zones[z][1] && x1 <= zones[z][2] && y1 <= zones[z][3];
+            if (!in) cell_cx[a] = ENG_SCREEN_W / 2;
+        }
     }
     have_scan = true;
 }
@@ -135,6 +148,13 @@ void eng_hud_text_scan_rgba(const uint8_t *rgba)
     static uint8_t occ[ENG_SCREEN_W * ENG_SCREEN_H];
     for (int i = 0; i < ENG_SCREEN_W * ENG_SCREEN_H; i++) occ[i] = rgba[i * 4 + 3];
     eng_hud_text_scan(occ);
+}
+
+int eng_hud_text_px_dx(int x, int y)
+{
+    if (!g_eng_hud_e || !have_scan || x < 0 || y < 0 || x >= ENG_SCREEN_W || y >= ENG_SCREEN_H) return 0;
+    const int16_t c = cell_cx[(y / CELL) * GW + x / CELL];
+    return c == INT16_MIN ? 0 : eng_hud_dx(c);
 }
 
 void eng_hud_text_draw(void)

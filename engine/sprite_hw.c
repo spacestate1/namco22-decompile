@@ -50,6 +50,7 @@ static uint32_t *read_words(const char *path, int *nwords)
 uint8_t *g_sprite_tiles;
 size_t   g_sprite_tiles_size;
 int      g_sprite_vics_count_in_list;
+int      g_sprite_vics_aircombat;
 static uint32_t *live_spr, *live_vicsd;
 
 void sprite_free(sprite_state *st)
@@ -227,7 +228,7 @@ static void build_list_impl(const sprite_state *st)
             printf("    [SPRHDR] W0=%08x W1=%08x on=%d base=%d num=%d\n",
                    W(0), W(1), sprites_on, base, num); }
     int n = 0;
-    if (sprites_on && num > 0 && num < 0x400) {
+    if (sprites_on && num > 0 && num < 0x400 && !g_sprite_vics_aircombat) {   /* MAME: none from this list on Air Combat 22 */
         for (int i = 0; i < num && n < 4096; i++, n++) {
             for (int k = 0; k < 4; k++) g_list[n].src[k] = W(0x4000/4 + (base+i)*4 + k);
             for (int k = 0; k < 2; k++) g_list[n].att[k] = W(0x20000/4 + (base+i)*2 + k);
@@ -238,8 +239,15 @@ static void build_list_impl(const sprite_state *st)
         #define VD(i) (((i) >= 0 && (i) < vn) ? vd[i] : 0u)
         int v_on = !((st->vicsc[0x30/4] >> 24) & 1);
         const int cregs[2] = {0x48, 0x68}, aregs[2] = {0x58, 0x78}, nregs[2] = {0x40, 0x60};
-        for (int b = 0; b < 2 && v_on; b++) {
+        for (int b = 0; b < 2; b++) {
+            int on = v_on;
             int n2 = (int)((st->vicsc[nregs[b]/4] >> 4) & 0x1FF);   /* no +1 */
+            if (g_sprite_vics_aircombat && b == 1) {                 /* MAME: set 2's enable (bit 16, clear = on) and count - 1 (high half */
+                const int h = (int)(st->vicsc[cregs[0]/4] & 0xFFFF) / 4;   /* of the next word) sit at the first set's list base */
+                on = !((VD(h) >> 16) & 1);
+                n2 = (int)(VD(h + 1) >> 16) + 1;
+            }
+            if (!on) continue;
             /* MAME: "where do the games store the number of sprites to be processed by vics???" -- Dirt Dash's list starts at xxx4 and its
              * count minus one is the byte at xxx0 (the 0x4000 bit of the list base names the bank); set #2 is unused there. */
             if (g_sprite_vics_count_in_list && b == 0) n2 = (int)(VD((st->vicsc[cregs[0]/4] & 0x4000) / 4) & 0xFF) + 1;

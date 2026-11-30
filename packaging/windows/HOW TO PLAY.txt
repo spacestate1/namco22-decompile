@@ -1,4 +1,4 @@
-PROP CYCLE, RAVE RACER, TOKYO WARS, DIRT DASH, TIME CRISIS, ACE DRIVER, CYBER COMMANDO, RIDGE RACER 2, CYBER SLED, TIME CRISIS 2, CRISIS ZONE and ANGLER KING
+PROP CYCLE, RAVE RACER, TOKYO WARS, DIRT DASH, ARMADILLO RACING, AIR COMBAT 22, TIME CRISIS, ACE DRIVER, CYBER COMMANDO, RIDGE RACER 2, CYBER SLED, TIME CRISIS 2, CRISIS ZONE, ANGLER KING and MOTOCROSS GO!
 ==============================================================================================================================================================
 
 1. Put the MAME ROM sets into the "roms" folder (don't unzip them):
@@ -7,6 +7,7 @@ PROP CYCLE, RAVE RACER, TOKYO WARS, DIRT DASH, TIME CRISIS, ACE DRIVER, CYBER CO
      Tokyo Wars   tokyowar.zip
      Dirt Dash    dirtdash.zip
      Armadillo Racing  adillor.zip
+     Air Combat 22  airco22b.zip
      Time Crisis  timecris.zip
      Ace Driver   acedrive.zip  and  namcoc74.zip
      Cyber Commando  cybrcomm.zip  and  namcoc74.zip
@@ -15,8 +16,9 @@ PROP CYCLE, RAVE RACER, TOKYO WARS, DIRT DASH, TIME CRISIS, ACE DRIVER, CYBER CO
      Time Crisis 2  timecrs2.zip
      Crisis Zone  crszone.zip
      Angler King  aking.zip
+     Motocross Go!  motoxgo.zip
 
-2. Double-click PropCycle.exe, RaveRacer.exe, TokyoWars.exe, DirtDash.exe, ArmadilloRacing.exe, TimeCrisis.exe, AceDriver.exe, CyberCommando.exe, RidgeRacer2.exe, CyberSled.exe, TimeCrisis2.exe, CrisisZone.exe or AnglerKing.exe.
+2. Double-click PropCycle.exe, RaveRacer.exe, TokyoWars.exe, DirtDash.exe, ArmadilloRacing.exe, AirCombat22.exe, TimeCrisis.exe, AceDriver.exe, CyberCommando.exe, RidgeRacer2.exe, CyberSled.exe, TimeCrisis2.exe, CrisisZone.exe, AnglerKing.exe or MotocrossGo.exe.
 
 That's it. The first start takes a few seconds while it unpacks the ROMs.
 Nothing needs installing. Keep the "mesa" folder beside PropCycle.exe: it is
@@ -81,6 +83,15 @@ KEYS -- ANGLER KING
   A pad: a stick aims, A casts, B / right trigger reels, the shoulders select, Back coin, R3 the menu.
   Keep aking_subtitles.txt beside AnglerKing.exe. Its settings are in aking.cfg and its records in aking_backup.nv; the log is tc2.log.
 
+KEYS -- MOTOCROSS GO!
+---------------------
+  Left / Right (or A / D)   lean the bike (and turn the bars)     X / Up   throttle     Z / Down   brake
+  1 / Enter   start     V   view     W / S, PageUp / PageDown   the game's menu up / down
+  5   insert a coin (a game costs two)     9 service     F2 the operator's test switch     Esc menu
+  A pad: LT / RT lean (how far you pull them; the left stick works too), A or RB throttle, B or LB brake, Start start, Y view,
+  the D-pad selects, Back coin, R3 the menu. A steering wheel with pedals works too; a force-feedback wheel gets the handlebar motor
+  (Esc > Controls > Force feedback, 0 % = off). Its settings are in motoxgo.cfg and its records in motoxgo_backup.nv; the log is tc2.log.
+
 KEYS -- DIRT DASH
 -----------------
   5             insert a coin (a game costs two)     C          select (view change / confirm)
@@ -90,6 +101,13 @@ KEYS -- DIRT DASH
   Esc           menu: Display (widescreen, window mode, resolution, frame rate ...),
                 Audio (volume; front speakers / road speaker mix), Controls (rebind the keys)
   F11           fullscreen                           F12        screenshot
+
+KEYS -- AIR COMBAT 22
+---------------------
+  Arrow keys (or a pad's left stick)   fly the plane (Up = nose down)     A / Z   throttle up / down
+  Space   gun     X   missile     1 / Enter   start, view change     5   insert a coin (a game costs two)
+  F2 the operator's test switch     Esc menu.  A pad: left stick flies, A gun, B missile, right stick or RT / LT throttle.
+  Its settings are in ac_controls.cfg; the log is airco22.log.
 
 KEYS -- ARMADILLO RACING
 ------------------------
@@ -178,7 +196,7 @@ PROBLEMS?
 "Windows protected your PC"     Click "More info", then "Run anyway".
                                 (The games are not signed.)
 
-Slow or stuttering              Open the game's log (raveracer.log, tokyowars.log, dirtdash.log, adillor.log, timecris.log, acedriver.log, cybrcomm.log, ridgeracer2.log, cybsled.log,
+Slow or stuttering              Open the game's log (raveracer.log, tokyowars.log, dirtdash.log, adillor.log, airco22.log, timecris.log, acedriver.log, cybrcomm.log, ridgeracer2.log, cybsled.log,
                                 propcycl.log beside the .exe). The line "[HOST] OpenGL: ..." says which
                                 graphics chip is used: on a laptop with two of them it must be the
                                 fast one (NVIDIA / AMD card). If not, set it by hand: Windows Settings >
@@ -192,7 +210,7 @@ Black screen or won't start     Update your graphics driver. In a virtual
                                 PropCycle.exe.
 
 Something else                  Each game writes a log beside it, from its
-                                last start: propcycl.log / raveracer.log / tokyowar.log / dirtdash.log / adillor.log / timecris.log / acedriver.log / cybrcomm.log / ridgeracer2.log / cybsled.log.
+                                last start: propcycl.log / raveracer.log / tokyowar.log / dirtdash.log / adillor.log / airco22.log / timecris.log / acedriver.log / cybrcomm.log / ridgeracer2.log / cybsled.log.
                                 It says what went wrong.
 
 Settings on the command line (a shortcut's "Target", after the .exe): --set KEY=VALUE for any line of

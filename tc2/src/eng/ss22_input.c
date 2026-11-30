@@ -330,6 +330,15 @@ void ss22_input_motor(uint8_t b)
     ffb_apply();
 }
 
+/* a cabinet whose board gives the motor's force directly (Motocross Go!'s AMC: src/tc2_amc.c), -1..1 -- once a frame */
+void ss22_input_motor_force(double f)
+{
+    if (!game || !game->wheel_motor) return;
+    if (f > 1) f = 1; if (f < -1) f = -1;
+    force = f;
+    ffb_apply();
+}
+
 /* Explicit button bindings also accept standard game controllers. */
 static SDL_Joystick *button_device(SDL_JoystickID id)
 {
@@ -866,6 +875,20 @@ void ss22_input_update(void)
         }
     }
 
+    /* pad buttons on an axis action (a pedal or a wheel direction on a button: Motocross Go!'s A = throttle, B = brake) */
+    for (int i = 0; i < MAX_DEV; i++) {
+        SDL_GameController *c = pads[i].gc; if (!c) continue;
+        for (int a = 0; a < game->n; a++) {
+            const ss22_action *ac = &game->actions[a];
+            if (!ac->axis || !ac->pad) continue;
+            for (int b = 0; b < SDL_CONTROLLER_BUTTON_MAX; b++)
+                if ((ac->pad >> b & 1u) && SDL_GameControllerGetButton(c, (SDL_GameControllerButton)b)) {
+                    if (ac->axis == SS22_AX_WHEEL_LEFT) left = 1; else if (ac->axis == SS22_AX_WHEEL_RIGHT) right = 1;
+                    else if (ac->axis == SS22_AX_PEDAL1) pk[0] = 1; else if (ac->axis == SS22_AX_PEDAL2) pk[1] = 1;
+                    break;
+                }
+        }
+    }
     const int dir = right - left;
     const unsigned centre = (unsigned)((game->wheel_min + game->wheel_max) / 2);
     const unsigned wt = (unsigned)((int)centre + dir * game->wheel_key_span);
@@ -886,11 +909,17 @@ void ss22_input_update(void)
         }
         const int rt = SDL_GameControllerGetAxis(c, SDL_CONTROLLER_AXIS_TRIGGERRIGHT);
         const int lt = SDL_GameControllerGetAxis(c, SDL_CONTROLLER_AXIS_TRIGGERLEFT);
-        if (rt > 2000) {
+        if (game->triggers_steer) {                     /* the triggers steer: RT one way, LT the other, as far as each is pulled */
+            const int d = (rt > 2000 ? rt : 0) - (lt > 2000 ? lt : 0);
+            if (d) {
+                const int w = (int)centre + (int)((long long)d * game->wheel_key_span / 32767);
+                if (!stick || abs(w - (int)centre) > abs((int)stick_wheel - (int)centre)) { stick_wheel = (unsigned)w; stick = true; }
+            }
+        } else if (rt > 2000) {
             const unsigned v = (unsigned)((double)rt * game->pedal_max[0] / 32767);
             if (v > pedal[0]) pedal[0] = v;
         }
-        if (lt > 2000) {
+        if (lt > 2000 && !game->triggers_steer) {
             const unsigned v = (unsigned)((double)lt * game->pedal_max[1] / 32767);
             if (v > pedal[1]) pedal[1] = v;
         }

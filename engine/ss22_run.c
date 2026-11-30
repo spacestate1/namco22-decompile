@@ -189,7 +189,7 @@ static void update_inputs(void)
         return;
     }
     if (start_name && g_ss22_game->start) {
-        uint16_t p = 0; unsigned wheel = 0x200, pedal1 = 0, pedal2 = 0;
+        uint16_t p = 0; unsigned wheel = 0x200, pedal1 = g_ss22_game->input->pedal_rest[0], pedal2 = g_ss22_game->input->pedal_rest[1];
         start_on = g_ss22_game->start(start_name, (long)rr_frame - start_base, &p, &wheel, &pedal1, &pedal2);
         if (start_on) { ss22_snd_inputs(p, wheel, pedal1, pedal2); return; }
         start_name = NULL;                               /* over: the player has the cabinet */
@@ -197,7 +197,7 @@ static void update_inputs(void)
     if (ss22_host_active() && !autoplay && !npress && pedal_from < 0) return;      /* the window's keys drive the cabinet (ss22_host_frame) */
     long n = (long)rr_frame - input_offset;
     if (clock_addr) n = (long)rr_read((uint32_t)clock_addr, 4);
-    uint16_t p = 0; unsigned wheel = 0x200, pedal1 = 0, pedal2 = 0;
+    uint16_t p = 0; unsigned wheel = 0x200, pedal1 = g_ss22_game->input->pedal_rest[0], pedal2 = g_ss22_game->input->pedal_rest[1];
     for (int i = 0; i < npress; i++) if (n >= presses[i].from && n < presses[i].from + presses[i].len) p |= presses[i].bit;
     if (pedal_from >= 0 && n >= pedal_from) pedal1 = g_ss22_game->pedal_full[0];
     if (autoplay) g_ss22_game->autoplay(n, &p, &wheel, &pedal1, &pedal2);

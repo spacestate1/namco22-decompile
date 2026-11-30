@@ -100,7 +100,7 @@ static int             frames;
 static bool            hud_on;               /* the game is showing its race HUD (widescreen moves it to the edges) */
 static const eng_hud_cfg *hud_cfg;           /* the game's HUD description, set by its board host (NULL = the HUD stays put) */
 
-void ss22_gl_set_hud(const eng_hud_cfg *h) { hud_cfg = h; }
+void ss22_gl_set_hud(const eng_hud_cfg *h) { hud_cfg = h; eng_hud_set_text_zones(h ? h->text_zones : NULL, h ? h->n_text_zones : 0); }
 
 /* THE GUN SHOT FLASH (Time Crisis): a light-gun cabinet whitens the whole screen for the frame after the trigger so the gun's
  * photodiode can find the beam -- the mixer's screen fade at full strength in white, switched on for ONE frame with no ramp
@@ -259,7 +259,9 @@ static void draw_sprite(const sprite_item *it)
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
     /* widescreen: a HUD sprite goes out to its side (a sprite that is deep in the world, a billboard, stays where the 3D puts it) */
-    const int dx = (g_eng_hud_e && hud_cfg && (int)(it->z & 0x1FFFFF) <= hud_cfg->sprite_zmax) ? eng_hud_dx(it->x0 + it->w / 2.0) : 0;
+    bool hud_spr = hud_cfg && (int)(it->z & 0x1FFFFF) <= hud_cfg->sprite_zmax;
+    for (int i = 0; hud_cfg && !hud_spr && i < hud_cfg->n_sprite_tiles; i++) hud_spr = (int)it->tile == hud_cfg->sprite_tiles[i];
+    const int dx = (g_eng_hud_e && hud_spr) ? eng_hud_dx(it->x0 + it->w / 2.0) : 0;
     glBegin(GL_QUADS);
     glTexCoord2f(0,  0);  glVertex2f((float)(it->x0 + dx),          (float)it->y0);
     glTexCoord2f(su, 0);  glVertex2f((float)(it->x0 + it->w + dx), (float)it->y0);
@@ -455,7 +457,8 @@ static void draw_text(void)
     /* the texture already holds this text under this mask: a race's HUD sprites mask it every frame, and re-sending the same 1.2 MB each
      * time cost ~2 ms a frame on Windows */
     static uint8_t last_mask[SPR_W * SPR_H];
-    const bool mask_changed = prio_any != tex_masked || (prio_any && memcmp(prio_mask, last_mask, sizeof last_mask) != 0);
+    static int last_e;                                              /* the HUD's shift decides which text pixel a sprite covers */
+    const bool mask_changed = prio_any != tex_masked || (prio_any && (memcmp(prio_mask, last_mask, sizeof last_mask) != 0 || last_e != g_eng_hud_e));
     if (txt_dirty || mask_changed || split != tex_split) {          /* upload: the text as rendered, less what a sprite over the text layer covers */
         static uint8_t *masked;
         const uint8_t *src = split ? only_buf : txt_buf, *src2 = split ? shd_buf : NULL;
@@ -463,7 +466,15 @@ static void draw_text(void)
             if (!masked && !(masked = malloc((size_t)SPR_W * SPR_H * 4))) masked = NULL;
             if (masked) {
                 memcpy(masked, src, (size_t)SPR_W * SPR_H * 4);
-                for (long i = 0; i < (long)SPR_W * SPR_H; i++) if (prio_mask[i]) masked[i * 4 + 3] = 0;
+                if (!g_eng_hud_e)
+                    for (long i = 0; i < (long)SPR_W * SPR_H; i++) { if (prio_mask[i]) masked[i * 4 + 3] = 0; }
+                else                                     /* widescreen: a text pixel is hidden where the sprite covers the place it is DRAWN
+                                                          * (a moved HUD piece, the radar box, must not carry a hole of a sprite that stayed) */
+                    for (int y = 0; y < SPR_H; y++)
+                        for (int x = 0; x < SPR_W; x++) {
+                            const int sx = x + eng_hud_text_px_dx(x, y);
+                            if (sx >= 0 && sx < SPR_W && prio_mask[(size_t)y * SPR_W + sx]) masked[((size_t)y * SPR_W + x) * 4 + 3] = 0;
+                        }
                 src = masked;
             }
             /* the shade gets NO such hole while the HUD moves: it stays put, and the sprite (and the text piece its hole belongs to) has gone out to its side --
@@ -477,6 +488,7 @@ static void draw_text(void)
             glBindTexture(GL_TEXTURE_2D, txt_tex);
         }
         if (prio_any) memcpy(last_mask, prio_mask, sizeof last_mask);
+        last_e = g_eng_hud_e;
         tex_masked = prio_any; tex_split = split; txt_dirty = false;
     }
     glEnable(GL_TEXTURE_2D);

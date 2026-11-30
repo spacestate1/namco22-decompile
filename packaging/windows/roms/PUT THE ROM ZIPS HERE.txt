@@ -5,6 +5,7 @@ Put the MAME ROM sets in this folder, still zipped:
   Tokyo Wars   tokyowar.zip
   Dirt Dash    dirtdash.zip
   Armadillo Racing  adillor.zip
+  Air Combat 22  airco22b.zip
   Time Crisis  timecris.zip
   Ace Driver   acedrive.zip  and  namcoc74.zip
   Cyber Commando  cybrcomm.zip  and  namcoc74.zip
@@ -13,4 +14,5 @@ Put the MAME ROM sets in this folder, still zipped:
   Time Crisis 2  timecrs2.zip
   Crisis Zone  crszone.zip
   Angler King  aking.zip
+  Motocross Go!  motoxgo.zip
 

@@ -8,10 +8,13 @@
  * What the cabinet reads goes through the I/O board (the H8/3334 JVS program, to be translated): tc2_inputs holds it until then.
  */
 #include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <stdbool.h>
 #include <SDL2/SDL.h>
 #include "eng/ss22_input.h"
 #include "eng/ss22_board.h"
+#include "eng/eng_cfg.h"
 
 uint16_t g_ss22_gun_x, g_ss22_gun_y;           /* the game's port range (include/tc2_game.h): centred at start-up below */
 __attribute__((constructor)) static void gun_centre(void) { g_ss22_gun_x = (uint16_t)(TC2_GUN_X0 + TC2_GUN_XW / 2); g_ss22_gun_y = (uint16_t)(TC2_GUN_Y0 + TC2_GUN_YH / 2); }
@@ -76,6 +79,62 @@ const ss22_input_game ak_input_game = {
     IN_TEST, IN_SERVICE,
     false,
     true,                                     /* the pointer aims the rod */
+};
+
+/* MOTOCROSS GO! (tc2_game.controls = TC2_CTL_BIKE; the ASCA-3's JVS inputs as MAME's motoxgo ports): the WHEEL axis (arrows / A D, either
+ * stick, a raw wheel) LEANS the bike -- JVS_ANALOG_INPUT4 Bank -- and turns the handlebar a little with it -- JVS 1 Steering. MEASURED in a race
+ * (2026-11-29): Bank is what turns the bike, Steering barely changes its line; a quarter of Bank's range (0xA000) is a firm, controllable turn at
+ * 50-64 km/h, half (0xC000) already slews the bike sideways down to ~30 km/h, and Steering on top makes it worse. So a full stick is
+ * `bike_lean` % of Bank's range (the settings file's bike_lean, default 30) and Steering half that -- the whole range made the lean violent
+ * ("all over the place"). Pedal 1 the THROTTLE (JVS 2: 0x8000 rest ..
+ * 0xFFFF), pedal 2 the BRAKE (JVS 3: 0x8000 rest .. 0x0000). Start, View, Select Up / Down on JVS_PLAYER1 (src/tc2_h8.c asca3_switches). */
+#define IN_VIEW      0x0200
+static const ss22_action mx_actions[] = {
+    { "Insert coin",   "coin",        SDL_SCANCODE_5,      SDL_SCANCODE_6,        IN_COIN,      0,                   SS22_PAD(SDL_CONTROLLER_BUTTON_BACK) },
+    { "Start",         "start",       SDL_SCANCODE_1,      SDL_SCANCODE_RETURN,   IN_TRIGGER,   0,                   SS22_PAD(SDL_CONTROLLER_BUTTON_START) },
+    { "View",          "view",        SDL_SCANCODE_V,      SDL_SCANCODE_C,        IN_VIEW,      0,                   SS22_PAD(SDL_CONTROLLER_BUTTON_Y) },
+    { "Lean left",     "wheel_left",  SDL_SCANCODE_LEFT,   SDL_SCANCODE_A,        0,            SS22_AX_WHEEL_LEFT,  0 },
+    { "Lean right",    "wheel_right", SDL_SCANCODE_RIGHT,  SDL_SCANCODE_D,        0,            SS22_AX_WHEEL_RIGHT, 0 },
+    { "Throttle",      "gas",         SDL_SCANCODE_X,      SDL_SCANCODE_UP,       0,            SS22_AX_PEDAL1,      SS22_PAD(SDL_CONTROLLER_BUTTON_A) | SS22_PAD(SDL_CONTROLLER_BUTTON_RIGHTSHOULDER) },
+    { "Brake",         "brake",       SDL_SCANCODE_Z,      SDL_SCANCODE_DOWN,     0,            SS22_AX_PEDAL2,      SS22_PAD(SDL_CONTROLLER_BUTTON_B) | SS22_PAD(SDL_CONTROLLER_BUTTON_LEFTSHOULDER) },
+    { "Select up",     "op_up",       SDL_SCANCODE_PAGEUP,   SDL_SCANCODE_W,      IN_USR_UP,    0,                   SS22_PAD(SDL_CONTROLLER_BUTTON_DPAD_UP) },
+    { "Select down",   "op_down",     SDL_SCANCODE_PAGEDOWN, SDL_SCANCODE_S,      IN_USR_DOWN,  0,                   SS22_PAD(SDL_CONTROLLER_BUTTON_DPAD_DOWN) },
+    { "Service",       "service",     SDL_SCANCODE_9,      SDL_SCANCODE_UNKNOWN,  IN_SERVICE,   0,                   0 },
+    { "Test",          "test",        SDL_SCANCODE_F2,     SDL_SCANCODE_UNKNOWN,  IN_TEST,      0,                   0 },
+};
+#define MX_PEDAL_MAX 64
+static void mx_send_inputs(uint16_t pressed, unsigned wheel, unsigned gas, unsigned brake)
+{
+    tc2_inputs = pressed;
+    static int lean = -1;
+    if (lean < 0) { lean = eng_cfg_int("bike_lean", 30); if (lean < 5) lean = 5; if (lean > 100) lean = 100; }
+    const int w = (int)wheel - 0x1FF;                                        /* -0x1FE .. +0x200 */
+    const long full = (long)w * 0x7FFF / 0x200;                               /* the stick, -0x7FFF..0x7FFF */
+    tc2_analog_in[3] = (uint16_t)(0x8000 + full * lean / 100);              /* Bank: the lean that turns the bike */
+    tc2_analog_in[0] = (uint16_t)(0x8000 + full * lean / 200);              /* Steering: the handlebar, half as much */
+    { static int dbg = -1, n; if (dbg < 0) dbg = getenv("MX_INPUTLOG") != NULL;     /* MX_INPUTLOG=1: what the game is fed, and the pads, once a second */
+      if (dbg && ++n % 60 == 0) {
+          fprintf(stderr, "[MXIN] wheel %03X gas %2u brake %2u -> Steering %04X Bank %04X Throttle %04X Brake %04X buttons %04X", wheel, gas, brake,
+                  tc2_analog_in[0], tc2_analog_in[3], (unsigned)(0x8000 + gas * 0x7FFFu / MX_PEDAL_MAX), (unsigned)(0x8000 - brake * 0x8000u / MX_PEDAL_MAX), pressed);
+          for (int j = 0; j < SDL_NumJoysticks(); j++) if (SDL_IsGameController(j)) { SDL_GameController *c = SDL_GameControllerFromInstanceID(SDL_JoystickGetDeviceInstanceID(j));
+              if (c) fprintf(stderr, "  pad%d LX %d LY %d RX %d LT %d RT %d", j, SDL_GameControllerGetAxis(c, SDL_CONTROLLER_AXIS_LEFTX), SDL_GameControllerGetAxis(c, SDL_CONTROLLER_AXIS_LEFTY),
+                             SDL_GameControllerGetAxis(c, SDL_CONTROLLER_AXIS_RIGHTX), SDL_GameControllerGetAxis(c, SDL_CONTROLLER_AXIS_TRIGGERLEFT), SDL_GameControllerGetAxis(c, SDL_CONTROLLER_AXIS_TRIGGERRIGHT)); }
+          fprintf(stderr, "\n"); } }
+    tc2_analog_in[1] = (uint16_t)(0x8000 + gas * 0x7FFFu / MX_PEDAL_MAX);   /* Throttle */
+    tc2_analog_in[2] = (uint16_t)(0x8000 - brake * 0x8000u / MX_PEDAL_MAX); /* Brake */
+}
+const ss22_input_game mx_input_game = {
+    mx_actions, (int)(sizeof mx_actions / sizeof *mx_actions),
+    0x001, 0x3FF, 0x1FF, 12,
+    { MX_PEDAL_MAX, MX_PEDAL_MAX }, 8,
+    { "Enter, then press the new key (Esc cancels)",
+      "Arrows / A D / either stick lean (and steer); X or Up = throttle, Z or Down = brake; 1 / Enter = start, V = view. bike_lean = lean range %",
+      "Pad: LT / RT lean left / right (the left stick too), A or RB throttle, B or LB brake, Start start, Y view, D-pad select. 5 = coin, F2 = test" },
+    mx_send_inputs,
+    IN_TEST, IN_SERVICE,
+    true,                                     /* the handlebar motor (the AMC board's PPG, src/tc2_amc.c) on a force-feedback wheel: Controls page */
+    false,
+    .triggers_steer = true,                   /* the pad's triggers LEAN the bike (the player's choice, 2026-11-29); throttle / brake on A / B */
 };
 
 const ss22_input_game tc2_input_game = {

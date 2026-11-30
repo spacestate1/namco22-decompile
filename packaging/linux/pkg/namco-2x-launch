@@ -1,10 +1,11 @@
 #!/bin/sh
-# Installed-package launcher for the Namco System 2x decompilations (System 22 / Super 22; Cyber Sled is System 21, Time Crisis 2 and Crisis Zone System 23, Angler King Super System 23).
+# Installed-package launcher for the Namco System 2x decompilations (System 22 / Super 22; Cyber Sled is System 21, Time Crisis 2, Crisis Zone and Motocross Go! System 23, Angler King Super System 23).
 #   namco-2x-launch prop [0-3] [args]     Prop Cycle (a number = straight to that level)
 #   namco-2x-launch rave [1-9] [args]     Rave Racer (a number = window scale)
 #   namco-2x-launch tokyo [1-9] [args]    Tokyo Wars (a number = window scale)
 #   namco-2x-launch dirt [1-9] [args]     Dirt Dash (a number = window scale)
 #   namco-2x-launch am [1-9] [args]       Armadillo Racing (a number = window scale; the mouse is the trackball)
+#   namco-2x-launch ac [1-9] [args]       Air Combat 22 (a number = window scale)
 #   namco-2x-launch tc [1-9] [args]       Time Crisis (a number = window scale; the mouse is the gun)
 #   namco-2x-launch ace [1-9] [args]      Ace Driver (a number = window scale)
 #   namco-2x-launch cc [1-9] [args]       Cyber Commando (a number = window scale)
@@ -13,6 +14,7 @@
 #   namco-2x-launch tc2 [1-9] [args]      Time Crisis 2 (a number = window scale; the mouse is the gun)
 #   namco-2x-launch csz [1-9] [args]      Crisis Zone (a number = window scale; the mouse is the gun)
 #   namco-2x-launch ak [1-9] [args]       Angler King (a number = window scale; the mouse aims the rod)
+#   namco-2x-launch mx [1-9] [args]       Motocross Go! (a number = window scale)
 # Options for any game (GitHub #85), with or without the window-scale number:
 #   --fullscreen                          start fullscreen
 #   --set KEY=VALUE                       any setting of the game's settings file, for this run only, e.g.
@@ -37,6 +39,7 @@ case "$game" in
     dirt|dirtdash|dd) title="Dirt Dash"; dir=dirtdash; zips="dirtdash.zip"; extra="dirtdasha.zip" ;;   # a SPLIT MAME set keeps the
                                                     # DT2 Ver.A program chips (dt2vera.1/.2) in dirtdasha.zip (GitHub #8)
     am|adillor|armadillo|armadilloracing) title="Armadillo Racing"; dir=adillor; zips="adillor.zip" ;;
+    ac|airco22|aircombat|aircombat22) title="Air Combat 22"; dir=airco22; zips="airco22b.zip" ;;
     tc|timecris|timecrisis|crisis) title="Time Crisis"; dir=timecris; zips="timecris.zip" ;;
     ace|acedriver|ad) title="Ace Driver"; dir=acedriver; zips="acedrive.zip namcoc74.zip" ;;
     cc|cybrcomm|cybercommando|commando) title="Cyber Commando"; dir=cybrcomm; zips="cybrcomm.zip namcoc74.zip" ;;
@@ -45,7 +48,8 @@ case "$game" in
     tc2|timecrs2|timecrisis2|crisis2) title="Time Crisis 2"; dir=tc2; zips="timecrs2.zip"; extra="namco_tssio.zip" ;;
     csz|crszone|crisiszone|zone) title="Crisis Zone"; dir=crszone; zips="crszone.zip"; extra="namco_csz1.zip" ;;
     ak|aking|anglerking|angler) title="Angler King"; dir=aking; zips="aking.zip" ;;
-    *) sed -n '2,26p' "$0" | sed 's/^# \?//'; exit 1 ;;
+    mx|motoxgo|motocrossgo|motocross) title="Motocross Go!"; dir=motoxgo; zips="motoxgo.zip" ;;
+    *) sed -n '2,28p' "$0" | sed 's/^# \?//'; exit 1 ;;
 esac
 # $APPIMAGE is the .AppImage's own path (set by the AppImage runtime, also with --appimage-extract-and-run)
 appdir=""; [ -n "${APPIMAGE:-}" ] && appdir=$(dirname "$APPIMAGE")
@@ -146,6 +150,9 @@ case "$dir" in
     adillor)
         [ "$PLAY" = 1 ] && eval "exec \"\$LIB/am\" extracted --window $SCALE $ARGS"
         exec "$LIB/am" extracted "$@" ;;
+    airco22)
+        [ "$PLAY" = 1 ] && eval "exec \"\$LIB/ac\" extracted --window $SCALE $ARGS"
+        exec "$LIB/ac" extracted "$@" ;;
     timecris)
         [ "$PLAY" = 1 ] && eval "exec \"\$LIB/tc\" extracted --window $SCALE $ARGS"
         exec "$LIB/tc" extracted "$@" ;;
@@ -170,4 +177,7 @@ case "$dir" in
     aking)                                          # the same host (aking_subtitles.txt beside the binary)
         [ "$PLAY" = 1 ] && eval "exec \"\$LIB/aking\" --window $SCALE $ARGS 2>\"\$data/aking.log\""
         exec "$LIB/aking" "$@" ;;
+    motoxgo)                                        # the same host
+        [ "$PLAY" = 1 ] && eval "exec \"\$LIB/motoxgo\" --window $SCALE $ARGS 2>\"\$data/motoxgo.log\""
+        exec "$LIB/motoxgo" "$@" ;;
 esac

@@ -28,6 +28,7 @@
 #include "eng/c352.h"
 #include "tc2_host.h"
 #include "tc2_game.h"
+#include "tc2_amc.h"
 
 static int dbg(const char *name) { return getenv(name) != NULL; }   /* dev logs: asked once each, at their first use */
 #define DBG(name) ({ static int v_ = -1; if (v_ < 0) v_ = dbg(name); v_; })
@@ -155,17 +156,25 @@ static uint8_t sub_sync_rx(void *u, int ch)
     }
     return b;
 }
-static void sub_sci_tx(void *u, int ch, uint8_t byte, int64_t at)   /* the JVS link: to the I/O board */
+/* THE JVS BUS (RS-485, MAME jvs_port_device): whoever drives it is heard by every other board -- the sub-CPU (the master), the ASCA-3 and,
+ * on Motocross Go!, the AMC behind it (src/tc2_amc.c; it drives the bus only while its RS-485 driver is on) */
+static void sub_sci_tx(void *u, int ch, uint8_t byte, int64_t at)   /* the JVS link: to the I/O board(s) */
 {
     (void)u;
-    if (ch == 0) h8p_sci_receive(&iop, 0, byte, io_from_sub(at));
+    if (ch == 0) { h8p_sci_receive(&iop, 0, byte, io_from_sub(at)); tc2_amc_rx(byte, io_from_sub(at)); }
     if (DBG("TC2_JVSLOG")) fprintf(stderr, "[JVS] sub->io %02X frame %u line %llu\n", byte, rr_frame, (unsigned long long)line_k);
 }
 static void io_sci_tx(void *u, int ch, uint8_t byte, int64_t at)
 {
     (void)u;
-    if (ch == 0) h8p_sci_receive(&subp, 0, byte, sub_from_io(at));
+    if (ch == 0) { h8p_sci_receive(&subp, 0, byte, sub_from_io(at)); tc2_amc_rx(byte, at); }
     if (DBG("TC2_JVSLOG")) fprintf(stderr, "[JVS] io->sub %02X frame %u line %llu\n", byte, rr_frame, (unsigned long long)line_k);
+}
+static void amc_tx(uint8_t byte, int64_t at)                       /* the AMC on the bus: heard by the sub-CPU and the ASCA-3 */
+{
+    h8p_sci_receive(&subp, 0, byte, sub_from_io(at));
+    h8p_sci_receive(&iop, 0, byte, at);
+    if (DBG("TC2_JVSLOG")) fprintf(stderr, "[JVS] amc->sub %02X frame %u line %llu\n", byte, rr_frame, (unsigned long long)line_k);
 }
 
 static uint8_t sub_rd8(void *u, uint32_t a)
@@ -212,6 +221,7 @@ static void sub_wr16(void *u, uint32_t a, uint16_t v)
 #define IN_USR_UP 0x0040
 #define IN_USR_DOWN 0x0080
 #define IN_USR_ENTER 0x0100
+#define IN_VIEW 0x0200
 static const uint8_t io_dsw = 0xFF, io_sw = 0x03;                  /* DIP switches all off; SW2 / SW3 unpopulated (high) */
 extern uint32_t rr_frame;
 static uint8_t io_port_in_(void *u, int port);
@@ -228,7 +238,9 @@ static uint8_t io_port_in_(void *u, int port)
     (void)u;
     const int service1 = (tc2_inputs & (IN_SERVICE | IN_USR_ENTER)) != 0;
     switch (port) {
-    case 4: return (uint8_t)(0x80 | (io_dsw & 3) << 5 | 0 << 4 | 1 << 3 | 1 << 2 | 1 << 1 | 1);   /* no board behind it: sense None */
+    case 4: {                                                     /* bits 4/3: the board behind it -- present / not initialised (none: 0 / 1) */
+        const int s = tc2_amc_sense();
+        return (uint8_t)(0x80 | (io_dsw & 3) << 5 | (s != TC2_AMC_SENSE_NONE) << 4 | (s != TC2_AMC_SENSE_INIT) << 3 | 1 << 2 | 1 << 1 | 1); }
     case 5: return 0xFF;
     case 6: return (uint8_t)(0x80 | 3 << 5 | ((!service1) & (io_sw >> 1 & 1)) << 4 | 3 << 2 | (io_dsw >> 2 & 1) << 1 | (io_sw & 1));
     case 9: return (uint8_t)(0x80 | 0x40 | 7 << 3 | 3 << 1 | (io_dsw >> 3 & 1));
@@ -295,7 +307,8 @@ static uint8_t asca3_switches_(int n)
      * bit 7 "counter disconnected" (0). in_r 0: ~(p13 << 7 | p14 << 6 | p15 << 5 | p0 << 4 | p1 << 3 | p4 << 2 | p5 << 1 | test);
      * 2: ~(coin << 3 | p10 << 2 | p11 << 1 | p12); 3: ~(coin2 << 3 | !counter2 disc. << 1 | !counter1 disc.); 1: buttons Angler King has none of */
     const uint16_t in = tc2_inputs;
-    if (n == 0) return (uint8_t)~((!!(in & IN_TRIGGER)) << 3 | (!!(in & IN_USR_DOWN)) << 2 | (!!(in & IN_USR_UP)) << 1 | (!!(in & IN_TEST)));
+    /* Motocross Go! (MAME motoxgo JVS_PLAYER1): 0x02 Start (IN_TRIGGER here), 0x01 View (p0, IN_VIEW), 0x10 Select Down, 0x20 Select Up */
+    if (n == 0) return (uint8_t)~((!!(in & IN_VIEW)) << 4 | (!!(in & IN_TRIGGER)) << 3 | (!!(in & IN_USR_DOWN)) << 2 | (!!(in & IN_USR_UP)) << 1 | (!!(in & IN_TEST)));
     if (n == 2) return (uint8_t)~((!!(in & IN_COIN)) << 3);
     if (n == 3) return (uint8_t)~(1 << 1 | 1 << 0);
     return 0xFF;
@@ -396,6 +409,7 @@ static void irq1_set(int on)
 static void run_all(uint64_t main_cycles)
 {
     if (io_ok) run_to(&io, &iop, io_target(main_cycles), tc2io_run);
+    tc2_amc_run(io_target(main_cycles));                          /* the AMC (Motocross Go!): its clock is the I/O board's, 14.7456 MHz */
     if (sub_ok) {
         if (sub_running) run_to(&sub, &subp, sub_target(main_cycles), tc2sub_run);
         else { sub.cycles = sub_target(main_cycles); subp.now = sub.cycles; }
@@ -421,6 +435,7 @@ void tc2_h8_run(uint64_t main_cycles)
 
 void tc2_h8_report(void)
 {
+    tc2_amc_report();
     for (int k = 0; k < 2; k++) {
         const h8_cpu *c = k ? &io : &sub;
         fprintf(stderr, "[H8] %s: PC %06X CCR %02X%s, %lld states; interrupts:", k ? "I/O board" : "sub-CPU", c->pc, c->ccr, c->sleeping ? " (sleeping)" : "", (long long)c->cycles);
@@ -485,6 +500,13 @@ void tc2_h8_init(const char *extracted)
         h8_reset(&io); io.ccr = H8_I;
         io_ok = 1;
     } else fprintf(stderr, "[H8] no tssioprog.ic3: no I/O board\n");
+    for (int k = 0; k < 8; k++) if (tc2_game.analog_init[k]) tc2_analog_in[k] = tc2_game.analog_init[k];
+    if (tc2_game.rom_amc) {                                          /* Motocross Go!'s AMC board behind the ASCA-3 */
+        static uint8_t amc_rom[0x20000];
+        if (tc2_game.rom_amc(extracted, amc_rom, sizeof amc_rom) && tc2_amc_init(amc_rom, sizeof amc_rom, io.cycles, amc_tx))
+            fprintf(stderr, "[H8] the AMC board is on the JVS bus behind the I/O board\n");
+        else fprintf(stderr, "[H8] no AMC board: the game will not take a coin or a control\n");
+    }
     wave = calloc(1, 0x1000000);
     char p[1024];
     snprintf(p, sizeof p, "%s/%s", extracted, tc2_game.wave[0]); if (!load(p, wave, 0x800000)) fprintf(stderr, "[H8] cannot read %s: the C352 is silent\n", p);

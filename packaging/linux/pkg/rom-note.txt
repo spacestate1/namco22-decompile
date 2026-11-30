@@ -1,6 +1,6 @@
 
  ==================================================================
-  Prop Cycle / Rave Racer / Tokyo Wars / Dirt Dash / Armadillo Racing / Time Crisis / Ace Driver / Cyber Commando / Ridge Racer 2 / Cyber Sled / Time Crisis 2 / Crisis Zone / Angler King are installed.  THE GAMES NEED ROM FILES.
+  Prop Cycle / Rave Racer / Tokyo Wars / Dirt Dash / Armadillo Racing / Air Combat 22 / Time Crisis / Ace Driver / Cyber Commando / Ridge Racer 2 / Cyber Sled / Time Crisis 2 / Crisis Zone / Angler King / Motocross Go! are installed.  THE GAMES NEED ROM FILES.
  ==================================================================
   No game data is included. Put the MAME ROM sets here:
 
@@ -18,6 +18,9 @@
 
     Armadillo Racing: adillor.zip
                  -> ~/.local/share/namco-2x-systems/adillor/roms/
+
+    Air Combat 22:  airco22b.zip
+                 -> ~/.local/share/namco-2x-systems/airco22/roms/
 
     Time Crisis: timecris.zip
                  -> ~/.local/share/namco-2x-systems/timecris/roms/
@@ -43,11 +46,14 @@
     Angler King:  aking.zip  (and namco_fca10.zip, if your MAME set has it)
                  -> ~/.local/share/namco-2x-systems/aking/roms/
 
+    Motocross Go!:  motoxgo.zip
+                 -> ~/.local/share/namco-2x-systems/motoxgo/roms/
+
   (Folders from an older namco22 install, ~/.local/share/namco22/, are used as they are.)
 
   (Each user has their own folder. Starting a game once creates it
    and opens it for you. Zips already in ~/Downloads are found
-   automatically.)  Then start "Prop Cycle", "Rave Racer", "Tokyo Wars", "Dirt Dash", "Armadillo Racing", "Time Crisis", "Ace Driver", "Cyber Commando", "Ridge Racer 2", "Cyber Sled", "Time Crisis 2", "Crisis Zone" or "Angler King"
-  from the applications menu, or run:  propcycle / raveracer / tokyowars / dirtdash / armadilloracing / timecrisis / acedriver / cybercommando / ridgeracer2 / cybersled / timecrisis2 / crisiszone / anglerking
+   automatically.)  Then start "Prop Cycle", "Rave Racer", "Tokyo Wars", "Dirt Dash", "Armadillo Racing", "Air Combat 22", "Time Crisis", "Ace Driver", "Cyber Commando", "Ridge Racer 2", "Cyber Sled", "Time Crisis 2", "Crisis Zone", "Angler King" or "Motocross Go!"
+  from the applications menu, or run:  propcycle / raveracer / tokyowars / dirtdash / armadilloracing / aircombat22 / timecrisis / acedriver / cybercommando / ridgeracer2 / cybersled / timecrisis2 / crisiszone / anglerking / motocrossgo
  ==================================================================
 

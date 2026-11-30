@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Air Combat 22
+Comment=Namco's 1995 arcade flight combat game (decompiled engine)
+Exec=aircombat22
+Icon=aircombat22
+Terminal=false
+Categories=Game;ArcadeGame;

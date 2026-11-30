@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Motocross Go!
+Comment=Namco's 1997 arcade motocross game (decompiled engine)
+Exec=motocrossgo
+Icon=motocrossgo
+Terminal=false
+Categories=Game;ArcadeGame;

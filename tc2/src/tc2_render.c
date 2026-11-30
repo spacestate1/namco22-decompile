@@ -62,7 +62,8 @@ void tc2_render_init(const char *dir)
     ok &= load(dir, tc2_game.ccrl, raw, 0x400000);
     for (uint32_t k = 0; k < 0x200000; k++) tmlrom[k] = (uint16_t)(raw[2 * k] | raw[2 * k + 1] << 8);   /* ROM_REGION16_LE */
     ok &= load(dir, tc2_game.ccrh, tmhrom, 0x200000);
-    for (int c = 0; c < 4; c++) ok &= load(dir, tc2_game.cg[c], texrom + c * 0x800000, 0x800000);
+    for (int c = 0; c < 4; c++)                       /* a NULL chip (Motocross Go! has three) reads 0xFF: MAME's ROMREGION_ERASEFF */
+        if (tc2_game.cg[c]) ok &= load(dir, tc2_game.cg[c], texrom + c * 0x800000, 0x800000); else memset(texrom + c * 0x800000, 0xFF, 0x800000);
     tm_decoded = malloc(4u * (tileid_mask | 0xFF) + 4); tattr_decoded = malloc((tileid_mask | 0xFF) + 1);
     for (uint32_t id = 0; id <= (tileid_mask | 0xFF); id++) {
         uint8_t a = tmhrom[id >> 1]; a = (id & 1) ? (a & 15) : (a >> 4);

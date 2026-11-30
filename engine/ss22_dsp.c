@@ -191,7 +191,11 @@ void ss22_dsp_run(long steps)
 #ifdef SS22_ORACLE
     if (lockstep) memcpy(shadow_poly, m[0]->poly, sizeof shadow_poly);   /* the 68K's writes since last slice */
 #endif
-    if (nm == 1) {                        /* the shipped game: same result as `steps` calls of c71_step, a halted DSP fast-forwarded */
+    int single_step = 0;
+#ifdef SS22_ORACLE
+    { static int on = -1; if (on < 0) on = getenv("SS22_DSPBP") != NULL; single_step = on; }      /* the DSP breakpoint below needs every step */
+#endif
+    if (nm == 1 && !single_step) {        /* the shipped game: same result as `steps` calls of c71_step, a halted DSP fast-forwarded */
         if (!c71_run(m[0], steps)) {
             fprintf(stderr, "[DSP] master stopped at %04X: %s\n", m[0]->cur_pc, m[0]->error);
             fprintf(stderr, "[DSP] program memory 0x4000:");            /* which uploaded program: search the 68K ROM for these words */
@@ -214,6 +218,24 @@ void ss22_dsp_run(long steps)
                      uint32_t *keep = m[1]->poly; bool (*x)(c71_t *, int) = m[1]->xlat; *m[1] = *m[0]; m[1]->poly = keep; m[1]->xlat = x; }
         }
         last_pc = m[0]->pc;
+        {   /* SS22_DSPBP=<hex pc>[:<times>]: when the master is about to run that address, say so -- frame, the first polygon words, the
+             * address and polygon word each of the last instructions before it ran at */
+            static long bp = -2, left; static uint16_t ring[1024]; static unsigned ri;
+            if (bp == -2) { const char *e = getenv("SS22_DSPBP"); bp = e ? strtol(e, NULL, 16) : -1; const char *c = e ? strchr(e, ':') : NULL; left = c ? atol(c + 1) : 3; }
+            if (bp >= 0 && !m[0]->idle) {
+                if (m[0]->pc == (uint16_t)bp && left > 0) {
+                    left--;
+                    fprintf(stderr, "[DSPBP] frame %u pc %04lX poly 0..7:", rr_frame, bp);
+                    for (int k = 0; k < 8; k++) fprintf(stderr, " %06X", (unsigned)m[0]->poly[k] & 0xFFFFFF);
+                    fprintf(stderr, " | page4 213..21B:");
+                    for (int k = 0x213; k <= 0x21B; k++) fprintf(stderr, " %04X", m[0]->ram[k]);
+                    fprintf(stderr, " | last pcs (oldest first):");
+                    for (int k = 0; k < 1024; k++) fprintf(stderr, " %04X", ring[(ri + k) & 1023]);
+                    fprintf(stderr, "\n");
+                }
+                if (ring[(ri - 1) & 1023] != m[0]->pc && !(m[0]->rpt)) ring[ri++ & 1023] = m[0]->pc;
+            }
+        }
 #endif
         for (int i = 0; i < nm; i++)
             if (!c71_step(m[i])) {

@@ -15,6 +15,7 @@ where a MAME set has since renamed one (see [docs/ROM_CHECKSUMS.md](docs/ROM_CHE
 | **Tokyo Wars** | 1996 | Playable | no | `tokyowar.zip` | yes | yes |
 | **Dirt Dash** | 1995 | Playable, all five stages; optional no time limit | no | `dirtdash.zip` | yes | yes |
 | **Armadillo Racing** | 1997 | Playable; the mouse or a USB trackball is the trackball | no | `adillor.zip` | yes | yes |
+| **Air Combat 22** | 1995 | Playable (Super System 22); Japanese version | no | `airco22b.zip` | yes | yes |
 | **Time Crisis** | 1995 | Playable; mouse or light gun | no | `timecris.zip` | yes | yes |
 | **Ace Driver** | 1994 | Playable; force feedback, developer screens | no | `acedrive.zip` + `namcoc74.zip` | yes | yes |
 | **Cyber Commando** | 1994 | Playable; Japanese version | no | `cybrcomm.zip` + `namcoc74.zip` | yes | yes |
@@ -33,6 +34,7 @@ where a MAME set has since renamed one (see [docs/ROM_CHECKSUMS.md](docs/ROM_CHE
 | **Time Crisis II** | 1997 | Playable; mouse or light gun, gun recoil output, play either character ([its own README](tc2/README.md)) | **yes**, 2 players, LINK PLAY ([how](#playing-online)) | `timecrs2.zip` | yes | yes |
 | **Crisis Zone** | 1999 | Playable; mouse or light gun, gun recoil output ([its own README](crszone/README.md)) | no | `crszone.zip` | yes | yes |
 | **Angler King** | 1998 | Playable (Super System 23); English subtitles, a working reel, depth fog ([its own README](aking/README.md)) | no | `aking.zip` | yes | yes |
+| **Motocross Go!** | 1997 | Playable; pad triggers lean the bike, handlebar force feedback on a wheel -- MAME cannot play it ([its own README](motoxgo/README.md)) | no | `motoxgo.zip` | yes | yes |
 
 **Are you running the same ROMs as the authors?** The checksums of every ROM file the games use are in
 [docs/ROM_CHECKSUMS.md](docs/ROM_CHECKSUMS.md), with a list in `md5sum` format for each game.
@@ -102,10 +104,10 @@ Each release on the [Releases page](https://github.com/spacestate1/namco22-decom
 | Package | For | How to install |
 |---|---|---|
 | `namco-2x-systems_VERSION_amd64.deb` | Ubuntu 22.04 or newer, Linux Mint 21 or newer, LMDE 6, Debian 12 or newer | `sudo apt install ./namco-2x-systems_*_amd64.deb` |
-| `PropCycle-x86_64.AppImage`, `RaveRacer-...`, `TokyoWars-...`, `DirtDash-...`, `ArmadilloRacing-...`, `TimeCrisis-...`, `AceDriver-...`, `CyberCommando-...`, `RidgeRacer2-...`, `CyberSled-...`, `TimeCrisis2-...`, `CrisisZone-...`, `AnglerKing-...` | **The Steam Deck**, and any 64-bit Linux without installing anything | `chmod +x` the file and run it (on a Deck: Desktop Mode, right-click it > Add to Steam) |
+| `PropCycle-x86_64.AppImage`, `RaveRacer-...`, `TokyoWars-...`, `DirtDash-...`, `ArmadilloRacing-...`, `AirCombat22-...`, `TimeCrisis-...`, `AceDriver-...`, `CyberCommando-...`, `RidgeRacer2-...`, `CyberSled-...`, `TimeCrisis2-...`, `CrisisZone-...`, `AnglerKing-...`, `MotocrossGo-...` | **The Steam Deck**, and any 64-bit Linux without installing anything | `chmod +x` the file and run it (on a Deck: Desktop Mode, right-click it > Add to Steam) |
 | `windows-release-VERSION.zip` | Windows 10 or 11, 64-bit | Unzip it anywhere, put the game zips in its `roms` folder, double-click the game's `.exe` |
 
-On Linux, start a game from the applications menu (or type `propcycle`, `raveracer`, `tokyowars`, `dirtdash`, `armadilloracing`, `timecrisis`, `acedriver`, `cybercommando`, `ridgeracer2`, `cybersled`, `timecrisis2`, `crisiszone` or `anglerking`). The first time, it makes the folder
+On Linux, start a game from the applications menu (or type `propcycle`, `raveracer`, `tokyowars`, `dirtdash`, `armadilloracing`, `aircombat22`, `timecrisis`, `acedriver`, `cybercommando`, `ridgeracer2`, `cybersled`, `timecrisis2`, `crisiszone`, `anglerking` or `motocrossgo`). The first time, it makes the folder
 `~/.local/share/namco-2x-systems/<game>/roms`, tells you which zip is missing and copies any it finds in `~/Downloads`. To uninstall: `sudo apt remove namco-2x-systems`
 your game files, settings and scores stay in `~/.local/share/namco-2x-systems/`.
 **Upgrading from 0.6 or older:** the package was called `namco22`; the new one replaces it, and the games keep using your old
@@ -183,6 +185,11 @@ and checked, piece by piece, against the arcade machine running in
 - **Angler King**: a Namco **Super System 23** board, on the same System 23 code again. Its MIPS program is translated to C
   (`aking/gen/aking_lifted_*.c`), its two H8 programs (the sub CPU and the FCA-1 I/O board that reads the rod and reel) are turned
   into C when you build (`aking/`: see [aking/README.md](aking/README.md)).
+- **Motocross Go!**: a Namco **System 23** board, on the same System 23 code. Its MIPS program is translated to C
+  (`motoxgo/gen/motoxgo_lifted_*.c`); its two H8 programs and the **AMC board's** Fujitsu MB90611A program (the handlebar motor
+  board, without which the cabinet takes no coin) are turned into C when you build (`motoxgo/`: see [motoxgo/README.md](motoxgo/README.md)).
+- **Air Combat 22**: the Super System 22 board again; its program is translated to C (`airco22/gen/ac_lifted_*.c`), its master DSP
+  and sound programs are turned into C when you build.
 - The sound programs of all the games are turned into C when you build,
   from your own copy of the game files.
 
@@ -220,6 +227,7 @@ raverace/build.sh ~/Downloads/raverace.zip ~/Downloads/namcoc74.zip        # Rav
 tokyowar/build.sh ~/Downloads/tokyowar.zip                                 # Tokyo Wars
 dirtdash/build.sh ~/Downloads/dirtdash.zip                                 # Dirt Dash
 adillor/build.sh ~/Downloads/adillor.zip                                   # Armadillo Racing
+airco22/build.sh ~/Downloads/airco22b.zip                                  # Air Combat 22
 timecris/build.sh ~/Downloads/timecris.zip                                 # Time Crisis
 acedriver/build.sh ~/Downloads/acedrive.zip ~/Downloads/namcoc74.zip       # Ace Driver
 cybrcomm/build.sh ~/Downloads/cybrcomm.zip ~/Downloads/namcoc74.zip        # Cyber Commando
@@ -228,6 +236,7 @@ cybsled/build.sh ~/Downloads/cybsled.zip ~/Downloads/namcoc67.zip ~/Downloads/na
 tc2/build.sh ~/Downloads/timecrs2.zip                                                    # Time Crisis 2 (then tc2/launch.sh)
 crszone/build.sh ~/Downloads/crszone.zip                                                 # Crisis Zone (then crszone/launch.sh)
 aking/build.sh ~/Downloads/aking.zip                                                     # Angler King (then aking/launch.sh)
+motoxgo/build.sh ~/Downloads/motoxgo.zip                                                 # Motocross Go! (then motoxgo/launch.sh)
 ```
 
 Rave Racer's, Tokyo Wars', Dirt Dash's, Armadillo Racing's, Time Crisis', Ace Driver's, Cyber Commando's, Ridge Racer 2's and Cyber Sled's first builds take a few minutes
@@ -241,6 +250,7 @@ Then play:
 ./launch.sh tokyo     # Tokyo Wars
 ./launch.sh dirt      # Dirt Dash (`./launch.sh dirt jungle` starts in a stage: city, jungle, hill, mountain, snow)
 ./launch.sh armadillo # Armadillo Racing (the mouse is the trackball)
+./launch.sh ac        # Air Combat 22
 ./launch.sh tc        # Time Crisis (the mouse is the gun)
 ./launch.sh ad        # Ace Driver
 ./launch.sh cc        # Cyber Commando
@@ -260,8 +270,8 @@ All the games run on Windows. The Windows version is built from Linux. Type:
 This makes a `windows-release` folder. Copy it to the Windows computer.
 Put the game files in its `roms` folder: `propcycl.zip` for Prop Cycle,
 `raverace.zip` and `namcoc74.zip` for Rave Racer, `tokyowar.zip` for Tokyo
-Wars, `dirtdash.zip` for Dirt Dash, `adillor.zip` for Armadillo Racing, `timecris.zip` for Time Crisis, `acedrive.zip` and `namcoc74.zip` for Ace Driver, `cybrcomm.zip` and `namcoc74.zip` for Cyber Commando, `ridgera2.zip` and `namcoc74.zip` for Ridge Racer 2, `cybsled.zip`, `namcoc67.zip` and `namcoc68.zip` for Cyber Sled, `timecrs2.zip` for Time Crisis II, `crszone.zip` for Crisis Zone, `aking.zip` for Angler King.
-Then double-click **PropCycle.exe**, **RaveRacer.exe**, **TokyoWars.exe**, **DirtDash.exe**, **ArmadilloRacing.exe**, **TimeCrisis.exe**, **AceDriver.exe**, **CyberCommando.exe**, **RidgeRacer2.exe**, **CyberSled.exe**, **TimeCrisis2.exe**, **CrisisZone.exe** or **AnglerKing.exe**.
+Wars, `dirtdash.zip` for Dirt Dash, `adillor.zip` for Armadillo Racing, `airco22b.zip` for Air Combat 22, `timecris.zip` for Time Crisis, `acedrive.zip` and `namcoc74.zip` for Ace Driver, `cybrcomm.zip` and `namcoc74.zip` for Cyber Commando, `ridgera2.zip` and `namcoc74.zip` for Ridge Racer 2, `cybsled.zip`, `namcoc67.zip` and `namcoc68.zip` for Cyber Sled, `timecrs2.zip` for Time Crisis II, `crszone.zip` for Crisis Zone, `aking.zip` for Angler King, `motoxgo.zip` for Motocross Go!.
+Then double-click **PropCycle.exe**, **RaveRacer.exe**, **TokyoWars.exe**, **DirtDash.exe**, **ArmadilloRacing.exe**, **AirCombat22.exe**, **TimeCrisis.exe**, **AceDriver.exe**, **CyberCommando.exe**, **RidgeRacer2.exe**, **CyberSled.exe**, **TimeCrisis2.exe**, **CrisisZone.exe**, **AnglerKing.exe** or **MotocrossGo.exe**.
 
 Building on Windows itself, and what in the code is there for Windows only:
 [docs/WINDOWS.md](docs/WINDOWS.md).
@@ -386,6 +396,15 @@ pad: left stick steer, A gas, B brake, the shoulders shift, Back coin, Start or 
 `Enter` casts and selects -- it also starts a game -- and holding `R` / Left Shift (pad: B or the right trigger) reels the line in.
 `W` / `S` move through the game's menus, `F2` test mode, `9` service, `Esc` menu (**Subtitles** puts English under the Japanese captions;
 **Controls** rebinds everything). See [aking/README.md](aking/README.md).
+
+**Motocross Go!** `5` coin (a game costs two), `1` / `Enter` start, the arrow keys (or `A` / `D`) lean the bike, `X` / `Up` throttle,
+`Z` / `Down` brake, `V` view, `W` / `S` the game's menus, `F2` test mode, `Esc` menu. On a pad the **triggers lean** the bike (how far you
+pull them; the left stick works too), A / RB throttle, B / LB brake. A force-feedback wheel gets the handlebar motor (Esc > Controls >
+Force feedback). See [motoxgo/README.md](motoxgo/README.md).
+
+**Air Combat 22.** `5` coin (a game costs two), the arrow keys fly (Up = nose down), `A` / `Z` throttle, `Space` gun, `X` missile,
+`1` / `Enter` start and view change, `F2` test mode, `Esc` menu. Pad: the left stick flies, A gun, B missile, the right stick or RT / LT
+throttle.
 
 **Cyber Sled.** A tank battle with two levers. `5` coin, `1` / Enter start, the arrow keys drive (both levers: Up / Down
 forward / back, Left / Right turn on the spot, Shift + Left / Right strafe), `E` / `D` / `S` / `F` and `I` / `K` / `J` / `L` move the

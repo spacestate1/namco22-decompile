@@ -60,13 +60,14 @@ static void file_change(int r, int dir)
 static const eng_ui_page page_file = { "File", 220, 0, 0, file_n, file_val, NULL, file_text, file_change, NULL };
 
 /* ---- Display: the choices of engine/eng_display.h ------------------------------ */
-enum { D_WIDE, D_MODE, D_SIZE, D_RES, D_ASPECT, D_SCALING, D_HUD, D_FPS, D_CROSS, D_XIMG, D_N };   /* D_CROSS.. last: only light-gun games show them */
+enum { D_WIDE, D_MODE, D_SIZE, D_RES, D_ASPECT, D_SCALING, D_HUD, D_FPS, D_BRIGHT, D_CONTRAST, D_CROSS, D_XIMG, D_N };   /* D_CROSS.. last: only light-gun games show them */
 static int disp_n(void) { return g_eng_disp_light_gun ? D_N : D_CROSS; }
 static bool disp_enabled(int r)
 {
     if (r == D_SIZE) return g_eng_disp.winmode == 0;
     if (r == D_HUD) return g_eng_disp.wide;
     if (r == D_XIMG) return g_eng_disp.crosshair;
+    if (r == D_BRIGHT || r == D_CONTRAST) return g_eng_disp_adjust;
     return true;
 }
 static void disp_text(int r, char *l, size_t ln, char *v, size_t vn)
@@ -83,6 +84,8 @@ static void disp_text(int r, char *l, size_t ln, char *v, size_t vn)
     case D_SCALING: snprintf(l, ln, "Scaling"); snprintf(v, vn, "%s", eng_disp_scaling_name(g_eng_disp.scaling)); break;
     case D_HUD:     snprintf(l, ln, "Widescreen HUD"); snprintf(v, vn, "%s", g_eng_disp.hud_edges ? "at the screen edges" : "original (4:3 centre)"); break;
     case D_FPS:     snprintf(l, ln, "Frame rate"); snprintf(v, vn, "%s", eng_vsync_rate_name(g_eng_disp.fps)); break;
+    case D_BRIGHT:  snprintf(l, ln, "Brightness %+d", g_eng_disp.brightness); break;
+    case D_CONTRAST: snprintf(l, ln, "Contrast %+d", g_eng_disp.contrast); break;
     case D_CROSS:   snprintf(l, ln, "Crosshair"); snprintf(v, vn, "%s", g_eng_disp.crosshair ? "ON" : "OFF"); break;
     case D_XIMG:    snprintf(l, ln, "Crosshair image"); snprintf(v, vn, eng_xhair_count() ? "%s" : "%s (no PNG in crosshairs/)", eng_xhair_name()); break;
     }
@@ -105,6 +108,8 @@ static void disp_change(int r, int dir)
     case D_SCALING: eng_disp_set_scaling(cyc(g_eng_disp.scaling, d, 3)); break;
     case D_HUD:     eng_disp_set_hud_edges(!g_eng_disp.hud_edges); break;
     case D_FPS:     eng_disp_set_fps(eng_vsync_rate_step(g_eng_disp.fps, d)); break;
+    case D_BRIGHT:  eng_disp_set_brightness(dir ? g_eng_disp.brightness + 5 * dir : 0); break;      /* Enter: back to the board's picture */
+    case D_CONTRAST: eng_disp_set_contrast(dir ? g_eng_disp.contrast + 5 * dir : 0); break;
     case D_CROSS:   eng_disp_set_crosshair(!g_eng_disp.crosshair); break;
     case D_XIMG:    eng_xhair_step(d); break;
     }
@@ -428,6 +433,10 @@ void eng_ui_draw(bool *quit)
             } else if (is_audio(tab)) {                  /* the volume is a slider too */
                 int v = g_eng_disp.volume;
                 if (nk_slider_int(ctx, 0, &v, 100, 1) && v != g_eng_disp.volume) eng_disp_set_volume(v);
+            } else if (pg == &page_display && (i == D_BRIGHT || i == D_CONTRAST)) {
+                const int old = i == D_BRIGHT ? g_eng_disp.brightness : g_eng_disp.contrast;
+                int v = old;
+                if (nk_slider_int(ctx, -50, &v, 50, 1) && v != old) (i == D_BRIGHT ? eng_disp_set_brightness : eng_disp_set_contrast)(v);
             } else if (nk_button_label(ctx, value[0] ? value : label)) { row = i; pg->change(i, 0); }
             if (val && nk_button_symbol(ctx, NK_SYMBOL_TRIANGLE_RIGHT)) { row = i; pg->change(i, +1); }
             if (!en) nk_widget_disable_end(ctx);

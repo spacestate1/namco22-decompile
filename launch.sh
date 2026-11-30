@@ -13,6 +13,7 @@
 #   ./launch.sh dirt         Dirt Dash (add a number for the window size: dirt 3)
 #   ./launch.sh dirt jungle  Dirt Dash starting at a stage (city, jungle, hill, mountain, snow): the coins, stage and car are played for you
 #   ./launch.sh armadillo    Armadillo Racing (add a number for the window size: armadillo 2) -- the mouse is the trackball
+#   ./launch.sh ac           Air Combat 22 (add a number for the window size: ac 2)
 #   ./launch.sh tc           Time Crisis (add a number for the window size: tc 2) -- the mouse is the gun
 #   ./launch.sh ad           Ace Driver (add a number for the window size: ad 3)
 #   ./launch.sh cc           Cyber Commando (add a number for the window size: cc 3)
@@ -29,6 +30,10 @@
 #                   arrows/A D steer, Q / E shift down / up, M motion stop, P pause, Esc menu, F12 picture.
 # Armadillo Racing keys: the mouse is the trackball (captured while playing; Esc releases it), click / Enter start,
 #                   5 coin (a game costs four), arrows or the left stick roll the ball too, Esc menu, F2 test switch.
+# Air Combat 22 keys: 5 coin (a game costs two), arrows fly (Up = nose down), A / Z throttle, Space gun, X missile,
+#                   1 / Enter start / view, F2 test switch, Esc menu; pad: left stick flies, A gun, B missile, RT / LT throttle.
+# (Time Crisis 2, Crisis Zone, Angler King and Motocross Go! have their own: tc2/launch.sh, crszone/launch.sh, aking/launch.sh,
+#  motoxgo/launch.sh.)
 # Time Crisis keys: the mouse aims, left button shoots, right button / Z is the foot pedal, 5 coin (a game costs three),
 #                   F2 test switch, F8 a white border for light guns, Esc menu.
 # Ace Driver keys:  5 coin (a game costs two), X gas, Z brake, arrow keys steer, A/S shift,
@@ -136,6 +141,17 @@ case "$game" in
             exec ./build/am extracted --window $SCALE ${PARGS[@]+"${PARGS[@]}"}
         fi
         exec ./build/am extracted "$@"
+        ;;
+    ac|airco22|aircombat)
+        if [ ! -f airco22/build/CMakeCache.txt ]; then
+            echo "Air Combat 22 is not built yet. Run:  airco22/build.sh /path/to/airco22b.zip"; exit 1
+        fi
+        rebuild airco22 ac
+        cd airco22
+        if play_args "$@"; then
+            exec ./build/ac extracted --window $SCALE ${PARGS[@]+"${PARGS[@]}"}
+        fi
+        exec ./build/ac extracted "$@"
         ;;
     tc|timecris)
         if [ ! -f timecris/build/CMakeCache.txt ]; then

@@ -302,7 +302,7 @@ bool ss22_snd_init(const char *dir)
     if (genv("MCUTRAP")) cpu.pchist_on = 1;
     if (genv("SNDPHASE")) want_phase = atof(genv("SNDPHASE"));
     ready = true;
-    ss22_snd_inputs(0, 0x200, 0, 0);                      /* wheel centred, pedals up, nothing pressed */
+    ss22_snd_inputs(0, 0x200, g_ss22_game->input->pedal_rest[0], g_ss22_game->input->pedal_rest[1]);   /* wheel centred, pedals up (or at their rest), nothing pressed */
     return true;
 }
 

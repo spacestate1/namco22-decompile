@@ -24,6 +24,7 @@
 #include "eng_pad.h"
 #include "eng_pace.h"
 #include "eng_vsync.h"
+#include "post_gl.h"
 #include "tex_bake.h"
 #include "ss22_host.h"
 #include "eng_ffb.h"
@@ -64,6 +65,7 @@ bool ss22_host_open(const ss22_host_game *g, int scale, bool fs)      /* scale <
     eng_disp_load(game->cfg_file, scale, fs);                /* the saved display choices; --window N / --fullscreen override */
     if (game->aim) SDL_SetHint(SDL_HINT_MOUSE_FOCUS_CLICKTHROUGH, "1");      /* a light gun: the click that focuses the window is still a shot */
     g_eng_disp_light_gun = game->aim != NULL;
+    g_eng_disp_adjust = true;                                /* present() applies Display > Brightness / Contrast */
     win = SDL_CreateWindow(game->title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
                            eng_disp_win_w(g_eng_disp.scale), eng_disp_win_h(g_eng_disp.scale),
                            SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI |
@@ -128,6 +130,18 @@ void ss22_host_shot(const char *path)
  * into the picture rectangle; the menu, when open, goes over it. */
 static SDL_Rect pic_r, gun_r;                        /* the last picture rectangle (drawable pixels) and the 4:3 part of it the light gun aims over */
 static eng_pace *pace_log;                           /* set by present_with(): present() times the frame's work into it */
+/* Display > Brightness / Contrast: one more table over the finished picture, after the board's own gamma. 0 / 0 draws nothing. */
+static void picture_adjust(int vw, int vh)
+{
+    if (!g_eng_disp.brightness && !g_eng_disp.contrast) return;
+    static uint8_t lut[3][256];
+    const double k = 1.0 + g_eng_disp.contrast / 100.0, add = g_eng_disp.brightness * 1.28;
+    for (int v = 0; v < 256; v++) {
+        const double o = (v - 127.5) * k + 127.5 + add;
+        lut[0][v] = lut[1][v] = lut[2][v] = (uint8_t)(o < 0 ? 0 : o > 255 ? 255 : o + 0.5);
+    }
+    eng_post_lut(lut, vw, vh);
+}
 static void present(void)
 {
     int rw, rh, vw, vh;
@@ -135,6 +149,7 @@ static void present(void)
     rt_begin(win, rw, rh, &vw, &vh);
     struct timespec d0, d1; clock_gettime(CLOCK_MONOTONIC, &d0);
     ss22_draw(vw, vh);
+    picture_adjust(vw, vh);
     clock_gettime(CLOCK_MONOTONIC, &d1);
     { static int on = -1; if (on < 0) on = getenv("ENG_FTIME") != NULL;
       double ms = (d1.tv_sec - d0.tv_sec) * 1e3 + (d1.tv_nsec - d0.tv_nsec) * 1e-6;

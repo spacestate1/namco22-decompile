@@ -1,0 +1,25 @@
+# Game files are yours and never belong in git.
+/extracted/
+/roms/
+*.zip
+# Made by the build or the game.
+/build/
+/build-win/
+/windows-release/
+/boot.bin
+/prog.bin
+/sub.bin
+/io.bin
+/exio.bin
+/gen/mx_sub.c
+/gen/mx_io.c
+/gen/mx_amc.c
+/motoxgo.cfg
+/tc2.log
+/motoxgo*.log
+/motoxgo_backup.nv
+/motoxgo_backup.nv.tmp
+/motoxgo_last.rec
+/motoxgo_prev.rec
+/screenshots/
+__pycache__/

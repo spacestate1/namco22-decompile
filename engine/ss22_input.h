@@ -13,7 +13,8 @@
 
 /* a TANK game on two sticks (ss22_input_game.tank): the first four rows of its table are the two levers, forward and back */
 enum { SS22_TANK_L_FWD, SS22_TANK_L_BACK, SS22_TANK_R_FWD, SS22_TANK_R_BACK, SS22_TANK_LEVERS };
-enum { SS22_AX_NONE = 0, SS22_AX_WHEEL_LEFT, SS22_AX_WHEEL_RIGHT, SS22_AX_PEDAL1, SS22_AX_PEDAL2 };
+enum { SS22_AX_NONE = 0, SS22_AX_WHEEL_LEFT, SS22_AX_WHEEL_RIGHT, SS22_AX_PEDAL1, SS22_AX_PEDAL2,
+       SS22_AX_PEDAL1_NEG, SS22_AX_PEDAL2_NEG };      /* a CENTRED channel (pedal_rest != 0): the key that moves it toward pedal_min */
 #define SS22_PAD(b) (1u << (b))              /* an SDL_CONTROLLER_BUTTON_* in an action's pad mask */
 
 typedef struct {
@@ -58,6 +59,14 @@ typedef struct {
      * SS22_TANK_* levers first, then buttons, each pressing tank_bits[row]. NULL = not a tank game. */
     const ts_def *tank; int ntank;
     const uint16_t *tank_bits;
+    /* where the two "pedal" A-D channels sit with nothing held: 0 for pedals (every driving game); a FLIGHT cabinet's pitch axis and
+     * self-centring throttle rest at their centre (Air Combat 22: 0x200). Used by the headless runner and the sound board's reset. */
+    unsigned pedal_rest[2];
+    /* a centred channel (pedal_rest != 0) runs pedal_min..pedal_max around the rest: channel 0 is a flight yoke's PITCH (pad: left stick
+     * up / down), channel 1 its THROTTLE (right stick, RT / LT). pedal_stick_up: which end pushing the pad stick up goes to, +1 = max,
+     * -1 or 0 = min (MAME's analog-stick convention). The Controls page gets an Invert pitch row. */
+    unsigned pedal_min[2];
+    int pedal_stick_up[2];
 } ss22_input_game;
 
 void ss22_input_init(const ss22_input_game *g);         /* after the settings file is loaded: the key bindings, the pads */

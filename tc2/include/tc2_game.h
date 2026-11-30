@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "eng/romzip.h"
+struct f2mc_cpu;
+enum { TC2_CTL_DEFAULT = 0, TC2_CTL_BIKE = 2 };
 
 /* the board's interrupt SOURCES (MAME namcos23.cpp MAIN_*_IRQ); each game's table says which Cause bit (IP2..IP7) a source drives */
 enum { TC2_SRC_VBLANK, TC2_SRC_C361, TC2_SRC_SUB, TC2_SRC_C435, TC2_SRC_C422, TC2_SRC_C450, TC2_SRC_C451, TC2_SRC_RS232, TC2_SRC_TIMER, TC2_SRC_N };
@@ -72,6 +74,15 @@ typedef struct {
      * speech_bank_lo..speech_bank_hi (hi 0 = no range), is mixed as speech. Measured per game with C352_KEYLOG on a recorded session */
     uint32_t speech_voices;
     uint8_t speech_bank_lo, speech_bank_hi;
+    /* a SECOND JVS board chained behind the ASCA-3: the Motocross Go! AMC (MB90611A, src/tc2_amc.c) -- rom_amc NULL = none. Its program is the
+     * game's TRANSLATION (tools/f2mc16/f2mc_translate.py): amc_run, and amc_check(rom, size) = the ROM holds what was translated */
+    int (*rom_amc)(const char *dir, uint8_t *dst, size_t n);
+    int controls;                                 /* the cabinet's controls (src/tc2_input.c): 0 = the light gun, or Angler King's rod on an ASCA-3
+                                                   * game; TC2_CTL_BIKE = Motocross Go!'s motorbike (steering + bank, throttle, brake, start, view, select) */
+    uint16_t analog_init[8];                      /* the ASCA-3's analogue inputs at power-on where non-zero (MAME's constants: Motocross Go!'s channel 4
+                                                   * "FREEZE/RELAY", 0x200 -- below it the game reports BANK ERR) */
+    void (*amc_run)(struct f2mc_cpu *c);
+    int (*amc_check)(const uint8_t *rom, uint32_t size);
 } tc2_game_t;
 
 extern const tc2_game_t tc2_game;                 /* the one this binary was built for */
