@@ -407,7 +407,11 @@ static void quad_fixed(int32_t color, uint32_t addr, int32_t polyshift,
     q.ndv = 0;
     if (q.nrv >= 3) {
         const int64_t G16 = 4096 * 16;        /* 4096 px either side of centre */
-        int need = 0;
+        static int seam_legacy = -1;
+        if (seam_legacy < 0) seam_legacy = getenv("ENG_SEAM_LEGACY") != NULL;
+        int near_clipped = 0;
+        for (int i = 0; i < 4; i++) if (vz[i] < 1) near_clipped = 1;
+        int need = near_clipped && !seam_legacy;   /* GitHub #120: a near-clipped quad is ALWAYS drawn from the float polygon below */
         for (int i = 0; i < q.nrv; i++) {
             int64_t dx = (int64_t)q.rv[i].sx16 - (int64_t)cx * 16;
             int64_t dy = (int64_t)q.rv[i].sy16 - (int64_t)cy * 16;
@@ -416,7 +420,7 @@ static void quad_fixed(int32_t color, uint32_t addr, int32_t polyshift,
         if (need) {
             /* screen offset = X * K / Z with K = mant * 16 / 2^shift */
             double K = (double)mant * 16.0 / ldexp(1.0, shift);
-            double P[16][6], Q[16][6];
+            double P[16][7], Q[16][7];      /* x y z u v bri, + [6] = which ORIGINAL vertex this is (-1: made by a clip) */
             int np = 0;
             {
                 const int UF = 16;
@@ -429,6 +433,7 @@ static void quad_fixed(int32_t color, uint32_t addr, int32_t polyshift,
                     double dy = -((double)q.rv[i].sy16 - (double)cy * 16.0);
                     P[np][0] = dx * Z / K; P[np][1] = dy * Z / K; P[np][2] = Z;
                     P[np][3] = q.rv[i].uf; P[np][4] = q.rv[i].vf; P[np][5] = q.rv[i].bf;
+                    P[np][6] = (!seam_legacy && !near_clipped) ? i : -1;   /* an unclipped quad's rv IS its four vertices */
                     np++;
                 }
                 (void)UF;
@@ -437,6 +442,37 @@ static void quad_fixed(int32_t color, uint32_t addr, int32_t polyshift,
              * the pre-projection polygon instead when available */
             if (np == n_pre) {
                 for (int i = 0; i < np; i++) { P[i][0] = pre_x[i]; P[i][1] = pre_y[i]; }
+            }
+            /* GitHub #120 -- white dotted lines along the road near the camera. The integer near clip above lerps each edge from
+             * whichever end THIS quad reaches first and rounds the point to a whole unit ON the near plane (z = 1), where one unit is
+             * hundreds of pixels. Two quads sharing an edge walk it in opposite directions, so their clipped points can differ by a
+             * unit and the shared edge opens into a sliver of background. The drawn polygon is rebuilt here from the ORIGINAL
+             * vertices in double precision, each edge lerped from its canonical end ((z, x, y) smallest first): both quads get
+             * bit-identical points. rv (the oracle-gated polygon) is not touched. ENG_SEAM_LEGACY=1 restores the old path. */
+            if (near_clipped && !seam_legacy) {
+                const double UFS = 65536.0;
+                double O[4][7];
+                for (int i = 0; i < 4; i++) {
+                    O[i][0] = vx[i]; O[i][1] = vy[i]; O[i][2] = vz[i];
+                    O[i][3] = (double)(uv_raw[2 * i] & 0xfff) * UFS;
+                    O[i][4] = (double)(uv_raw[2 * i + 1] & 0xfff) * UFS;
+                    O[i][5] = (double)briv[i] * UFS;
+                    O[i][6] = i;
+                }
+                np = 0;
+                for (int i = 0; i < 4 && np < 16; i++) {
+                    const int j = (i + 1) & 3;
+                    const int ain = vz[i] >= 1, bin = vz[j] >= 1;
+                    if (ain) { memcpy(P[np], O[i], sizeof P[0]); np++; }
+                    if (ain != bin && np < 16) {
+                        const double *lo = O[i], *hi = O[j];
+                        if (vz[j] < vz[i] || (vz[j] == vz[i] && (vx[j] < vx[i] || (vx[j] == vx[i] && vy[j] < vy[i])))) { lo = O[j]; hi = O[i]; }
+                        const double tt = (1.0 - lo[2]) / (hi[2] - lo[2]);
+                        for (int c = 0; c < 6; c++) P[np][c] = lo[c] + (hi[c] - lo[c]) * tt;
+                        P[np][2] = 1.0; P[np][6] = -1;
+                        np++;
+                    }
+                }
             }
             for (int pl = 0; pl < 4 && np >= 3; pl++) {
                 int nq = 0;
@@ -451,12 +487,16 @@ static void quad_fixed(int32_t color, uint32_t addr, int32_t polyshift,
                     }
                     if (da <= 0 && nq < 16) { memcpy(Q[nq++], a, sizeof Q[0]); }
                     if ((da <= 0) != (db <= 0) && nq < 16) {
-                        double t = da / (da - db);
-                        for (int c = 0; c < 6; c++) Q[nq][c] = a[c] + (b[c] - a[c]) * t;
+                        /* the same canonical direction for the guard planes (#120): a shared edge gives one point */
+                        const int swp = !seam_legacy && (b[2] < a[2] || (b[2] == a[2] && (b[0] < a[0] || (b[0] == a[0] && b[1] < a[1]))));
+                        const double *lo = swp ? b : a, *hi = swp ? a : b, dl = swp ? db : da, dh = swp ? da : db;
+                        double t = dl / (dl - dh);
+                        for (int c = 0; c < 6; c++) Q[nq][c] = lo[c] + (hi[c] - lo[c]) * t;
+                        Q[nq][6] = -1;
                         nq++;
                     }
                 }
-                memcpy(P, Q, sizeof(double) * 6 * nq); np = nq;
+                memcpy(P, Q, sizeof(double) * 7 * nq); np = nq;
             }
             if (np >= 3 && np <= 10) {
                 for (int i = 0; i < np; i++) {
@@ -472,6 +512,16 @@ static void quad_fixed(int32_t color, uint32_t addr, int32_t polyshift,
                     d->v = (uint32_t)(d->vf >> 16) & 0xfff;
                     d->bri = d->bf >> 16;
                     d->valid = 1;
+                    /* #120: a corner that is one of the quad's own vertices keeps the INTEGER projection every other quad uses for
+                     * it (q.v, = rv for an unclipped vertex) -- the float one above lands up to 1/16 px away and opened a hairline
+                     * against a neighbour that was not near-clipped. Only points the clips made come from the float path. */
+                    const int ov = (int)P[i][6];
+                    if (ov >= 0 && ov < 4 && q.v[ov].valid) {
+                        d->sx16 = q.v[ov].sx16; d->sy16 = q.v[ov].sy16; d->z = q.v[ov].z;
+                        d->uf = (int32_t)((uv_raw[2 * ov] & 0xfff) << 16); d->vf = (int32_t)((uv_raw[2 * ov + 1] & 0xfff) << 16);
+                        d->bf = briv[ov] << 16;
+                        d->u = uv_raw[2 * ov] & 0xfff; d->v = uv_raw[2 * ov + 1] & 0xfff; d->bri = briv[ov];
+                    }
                 }
                 q.ndv = np;
             } else if (np < 3) {

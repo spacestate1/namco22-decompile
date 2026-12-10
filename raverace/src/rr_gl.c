@@ -98,6 +98,20 @@ static int       qn, qcap, qorder;
 static void push_quad(const geo_quad *q, void *user)
 {
     (void)user;
+    /* The guard-band-clipped draw polygon (geo_hw.c, register row 187) in place of rv, as Prop Cycle and the Super 22 engine
+     * (ss22_gl.c) draw it. System 22 drew rv, whose near-plane corners are clamped to +-2^31 in x and y SEPARATELY: the edges of
+     * every quad running under the camera bent, and two road quads sharing an edge bent differently -- the white dotted lines of
+     * GitHub #120 (Rave Racer, Ace Driver). ndv < 0: wholly outside the guard band. ENG_GUARDBAND_OFF=1: the old way (A/B). */
+    static int gb_off = -1;
+    if (gb_off < 0) gb_off = getenv("ENG_GUARDBAND_OFF") != NULL;
+    static geo_quad gq;
+    if (q->ndv != 0 && !gb_off) {
+        if (q->ndv < 0) return;
+        gq = *q;
+        memcpy(gq.rv, q->dv, sizeof(geo_vert) * (size_t)q->ndv);
+        gq.nrv = q->ndv;
+        q = &gq;
+    }
     if (qn == qcap) {
         int nc = qcap ? qcap * 2 : 8192;
         geo_quad *nb = realloc(qbuf, (size_t)nc * sizeof *qbuf);

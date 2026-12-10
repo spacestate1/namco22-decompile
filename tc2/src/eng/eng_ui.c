@@ -357,7 +357,10 @@ bool eng_ui_event(SDL_Event *e)
         case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER: k = K_TABNEXT; break;
         default: break;
         }
-    } else if (e->type == SDL_JOYHATMOTION) {           /* raw sticks: the hat navigates */
+    } else if (e->type == SDL_JOYHATMOTION
+               && !SDL_GameControllerFromInstanceID(e->jhat.which)) {   /* raw sticks: the hat navigates.
+        A pad SDL knows as a game controller sends its D-pad as BOTH a controller button and a hat;
+        taking both moved the cursor twice per press (GitHub #117). */
         if (e->jhat.value & SDL_HAT_UP) k = K_UP; else if (e->jhat.value & SDL_HAT_DOWN) k = K_DOWN;
         else if (e->jhat.value & SDL_HAT_LEFT) k = K_LEFT; else if (e->jhat.value & SDL_HAT_RIGHT) k = K_RIGHT;
     }
