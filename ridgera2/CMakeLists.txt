@@ -33,14 +33,16 @@ find_package(OpenGL REQUIRED)
 # MPU/DSP BOARD test programs (test mode, 0x2B30A..0x2BB70, each loaded by `lea block(pc),a1` at 0x2ACE4..0x2B24C) -- TRANSLATED to C by the shared ../tools/gen/c25_translate.py from the ROM files and tools/gen/c25.cov
 # (addresses + block, no ROM data: regenerate with r2_oracle RR_C25=oracle C71_COV=... over the scenarios, then --attribute).
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
-add_custom_command(OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/gen/rr_c25.c
+include(${CMAKE_CURRENT_SOURCE_DIR}/../engine/c25_split.cmake)
+namco22_c25_files(rr_c25)
+add_custom_command(OUTPUT ${C25_OUT}
   COMMAND ${Python3_EXECUTABLE} ../tools/gen/c25_translate.py --game rr --roms extracted --main-rom ridgera2_main.bin --block CA7AA
           --block 2B30A --block 2B36A --block 2B462 --block 2B5A2 --block 2B822 --block 2BB12 --block 2BB70
-          --cov tools/gen/c25.cov --out gen/rr_c25.c --func rr_c25_exec
+          --cov tools/gen/c25.cov --out gen/rr_c25.c --func rr_c25_exec --split 8
   WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
   DEPENDS ../tools/gen/c25_translate.py tools/gen/c25.cov ../engine/c25/c71_bios.inc
   COMMENT "translating Ridge Racer 2's master DSP program")
-set_source_files_properties(gen/rr_c25.c PROPERTIES COMPILE_OPTIONS "-O2;-w")
+set_source_files_properties(${C25_SRC} PROPERTIES COMPILE_OPTIONS "-O2;-w")
 
 # The sound program -- the C74 BIOS (c74.bin) + rrs1data.6r, the BIOS copying the data ROM's code from offset 0x4E to MCU RAM 0xBC00
 # (Cyber Commando's map; measured: all 138 executed RAM instructions decode to their covered length only at that offset, next best 62)
@@ -72,7 +74,7 @@ endif()
 set(R2_RD ${RR}/src/rd/rd_core.c src/r2_rd_stub.c)
 set(R2_CORE ${RR}/src/rr_romzip.c ${NAMCO22_ENGINE_DIR}/romzip.c ${RR}/src/rr_main.c ${NAMCO22_ENGINE_LIFT_SRC}
     ${RR}/src/rr_mem.c ${RR}/src/rr_hw.c ${RR}/src/rr_env.c src/r2_game.c ${RR}/src/rr_link.c ${RR}/src/rr_net.c ${NAMCO22_ENGINE_NET_SRC} ${RR}/src/rr_dsp.c
-    ${NAMCO22_ENGINE_C25_SRC} gen/rr_c25.c ${RR}/src/rr_scene.c ${RR}/src/rr_gl.c ${NAMCO22_ENGINE_GL_SRC}
+    ${NAMCO22_ENGINE_C25_SRC} ${C25_SRC} ${RR}/src/rr_scene.c ${RR}/src/rr_gl.c ${NAMCO22_ENGINE_GL_SRC}
     ${RR}/src/rr_host.c ${RR}/src/rr_ui.c ${RR}/src/rr_input.c ${NAMCO22_ENGINE_DIR}/twin_stick.c ${NAMCO22_ENGINE_FFB_SRC} ${RR}/src/rr_audio.c ${NAMCO22_ENGINE_SND_SRC}
     ${RR}/src/snd/snd_board.c gen/rr_lifted.c ${R2_RD})
 

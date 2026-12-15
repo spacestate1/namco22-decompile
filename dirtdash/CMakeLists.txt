@@ -43,13 +43,15 @@ set_source_files_properties(${DD_LIFTED} PROPERTIES COMPILE_OPTIONS "-O1;-w")
 # the interpreter oracle executed (addresses only, no ROM data; committed). The game has no C25
 # fetch/decode loop. The master program block: located in the 68K ROM at T4.
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
-add_custom_command(OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/gen/dd_c25.c
+include(${CMAKE_CURRENT_SOURCE_DIR}/../engine/c25_split.cmake)
+namco22_c25_files(dd_c25)
+add_custom_command(OUTPUT ${C25_OUT}
   COMMAND ${Python3_EXECUTABLE} ../tools/gen/c25_translate.py --game dd --roms extracted
-          --cov tools/gen/c25.cov --out gen/dd_c25.c --func dd_c25_exec
+          --cov tools/gen/c25.cov --out gen/dd_c25.c --func dd_c25_exec --split 8
   DEPENDS ../tools/gen/c25_translate.py tools/gen/c25.cov ../engine/c25/c71_bios.inc
   WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
   COMMENT "Translating the master DSP program to C")
-set_source_files_properties(gen/dd_c25.c PROPERTIES COMPILE_OPTIONS "-O2;-w")
+set_source_files_properties(${C25_SRC} PROPERTIES COMPILE_OPTIONS "-O2;-w")
 
 # The SOUND MCU program (dt1dataa.8k -- the S22-BIOS ver1.41 and the game's sound program, which also
 # reads the cabinet's ports), translated to C from the ROM file by the shared tools/gen/snd_translate.py
@@ -96,7 +98,7 @@ set(DD_CORE_SRC src/dd_game.c
 
 # THE GAME (needs the translated programs, made from the coverage the oracle build records: tools/gen/c25.cov, tools/gen/snd.cov)
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen/c25.cov AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen/snd.cov)
-set(DD_CPU_SRC ${DD_CORE_SRC} gen/dd_c25.c gen/dd_snd_driver.c)
+set(DD_CPU_SRC ${DD_CORE_SRC} ${C25_SRC} gen/dd_snd_driver.c)
 add_executable(dd ${DD_CPU_SRC})
 target_compile_options(dd PRIVATE -Wall)
 target_link_libraries(dd ${SDL2_LIBRARIES} ${DD_GL_LIB} ZLIB::ZLIB m)
@@ -110,7 +112,7 @@ if(EXISTS ${NAMCO22_TOOLS_DIR}/sndoracle/sound_oracle.c)
 # instructions it executes) -- the coverage the translators read. Before tools/gen/c25.cov exists (DD_NO_C25) the oracle IS the master;
 # afterwards the translation (gen/dd_c25.c) is linked too and DD_C25=lockstep runs it beside a shadow master on the oracle
 # (tools/c25_gate.sh).
-set(DD_C25_SRC gen/dd_c25.c)
+set(DD_C25_SRC ${C25_SRC})
 set(DD_C25_DEFS "")
 add_executable(dd_oracle ${DD_CORE_SRC} ${DD_C25_SRC} ${NAMCO22_C25_ORACLE_SRC}
     ${NAMCO22_TOOLS_DIR}/sndoracle/m37710.c ${NAMCO22_TOOLS_DIR}/sndoracle/sound_oracle.c)

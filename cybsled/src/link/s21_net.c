@@ -48,6 +48,7 @@ static void session_free_play(int on)
     else if (fp_saved >= 0) { g_s21.nvram[NV_FREEPLAY] = (uint8_t)fp_saved; fp_saved = -1; nv_checksum(); }
 }
 void s21_net_restore_settings(void) { session_free_play(0); }
+bool s21_net_settings_borrowed(void) { return fp_saved >= 0; }   /* a session's free play is in the NVRAM: do not save it */
 
 static void say(const char *t, int frames)
 {

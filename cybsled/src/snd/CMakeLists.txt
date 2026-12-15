@@ -27,13 +27,22 @@ endif()
 get_filename_component(S21_SND_CS "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
 get_filename_component(S21_SND_REPO "${S21_SND_CS}/.." ABSOLUTE)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
-set(S21_6809_GEN ${S21_SND_CS}/gen/cs_6809.c)
+if(NOT S21_GAME_DIR)                          # alone, this directory builds Cyber Sled's (../../s21.cmake sets these for another game)
+  include(${S21_SND_CS}/cs_game.cmake)
+endif()
+if(NOT TARGET s21_gametab)
+  add_library(s21_gametab STATIC ${S21_GAME_SRC})
+  target_include_directories(s21_gametab PUBLIC ${S21_SND_CS}/src/board)
+  target_compile_definitions(s21_gametab PUBLIC S21_PFX=${S21_PFX})
+  target_link_libraries(s21_gametab PUBLIC m)
+endif()
+set(S21_6809_GEN ${S21_GAME_DIR}/gen/${S21_PFX}_6809.c)
 add_custom_command(OUTPUT ${S21_6809_GEN}
-  COMMAND ${Python3_EXECUTABLE} ${S21_SND_REPO}/tools/gen/m6809_translate.py --game cs --roms extracted
-          --cov tools/gen/cs_6809.cov --out gen/cs_6809.c
-  WORKING_DIRECTORY ${S21_SND_CS}
+  COMMAND ${Python3_EXECUTABLE} ${S21_SND_REPO}/tools/gen/m6809_translate.py --game ${S21_PFX} --roms extracted
+          --cov ${S21_6809_COV} --out gen/${S21_PFX}_6809.c
+  WORKING_DIRECTORY ${S21_GAME_DIR}
   DEPENDS ${S21_SND_REPO}/tools/gen/m6809_translate.py ${S21_SND_REPO}/tools/gen/m6809_decode.py
-          ${S21_SND_CS}/tools/gen/cs_6809.cov ${S21_SND_CS}/extracted/cy1-snd0.8j
+          ${S21_6809_COV} ${S21_GAME_DIR}/extracted/${S21_SND_ROM}
   COMMENT "translating the 6809 sound program")
 set_source_files_properties(${S21_6809_GEN} PROPERTIES COMPILE_OPTIONS "-O2;-w")
 
@@ -52,7 +61,7 @@ foreach(l ${S21_SND_LIBS})
   if(S21_OPM_ORACLE)
     target_include_directories(${l} PRIVATE ${YMFM_DIR})
   endif()
-  target_link_libraries(${l} s21_sched)   # the board timeline (../io/s21_sched.c); each executable picks its C68 library (module K)
+  target_link_libraries(${l} s21_sched s21_gametab)   # the board timeline (../io/s21_sched.c); each executable picks its C68 library (module K)
   target_compile_options(${l} PRIVATE $<$<COMPILE_LANGUAGE:C>:-Wall -Wextra -Wno-misleading-indentation>)
 endforeach()
 
@@ -61,13 +70,13 @@ endforeach()
 # data) and a static walk. s21_io = the game library (no interpreter); s21_io_dev adds the oracle m37450.c (S21_C68=xlat|oracle|lockstep).
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 get_filename_component(S21_CS_ "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
-set(S21_C68_GEN ${S21_CS_}/gen/cs_c68.c)
+set(S21_C68_GEN ${S21_GAME_DIR}/gen/cs_c68.c)            # c68.bin is the same chip in every System 21 game: one coverage, one name
 add_custom_command(OUTPUT ${S21_C68_GEN}
   COMMAND ${Python3_EXECUTABLE} ${S21_CS_}/../tools/gen/m740_translate.py --rom extracted/c68.bin --base 0x8000
-          --cov tools/gen/cs_c68.cov --out gen/cs_c68.c --prefix cs_c68
-  WORKING_DIRECTORY ${S21_CS_}
+          --cov ${S21_CS_}/tools/gen/cs_c68.cov --out gen/cs_c68.c --prefix cs_c68
+  WORKING_DIRECTORY ${S21_GAME_DIR}
   DEPENDS ${S21_CS_}/../tools/gen/m740_translate.py ${S21_CS_}/../tools/gen/m740_decode.py ${S21_CS_}/tools/gen/cs_c68.cov
-          ${S21_CS_}/extracted/c68.bin
+          ${S21_GAME_DIR}/extracted/c68.bin
   COMMENT "translating the C68 I/O MCU program (c68.bin)")
 set_source_files_properties(${S21_C68_GEN} PROPERTIES COMPILE_OPTIONS "-O2;-w")
 add_library(s21_sched STATIC ../io/s21_sched.c)

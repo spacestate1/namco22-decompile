@@ -117,5 +117,15 @@ __pycache__/
 /cybsled/cs21.nv
 /cybsled/cs21.nv.tmp
 /cybsled/screenshots/
+/starblade/build/
+/starblade/extracted/
+/starblade/starblade_*.bin
+/starblade/gen/sb_c67_*.c
+/starblade/gen/sb_6809.c
+/starblade/gen/cs_c68.c
+/starblade/starblade_controls.cfg
+/starblade/starblade.nv
+/starblade/starblade.nv.tmp
+/starblade/screenshots/
 *.log
 *.ppm

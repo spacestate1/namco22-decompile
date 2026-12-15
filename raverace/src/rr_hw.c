@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include "../../engine/eng_savefile.h"
 #include "rr_mem.h"
 #include "rr_hw.h"
 #include "rr_game.h"
@@ -226,17 +227,9 @@ void rr_hw_eeprom_persist(const char *path)
 void rr_hw_eeprom_save(void)
 {
     if (!nv_on || !memcmp(nv_saved, g_rr.eeprom, RR_EEPROM_SIZE)) return;
-    char tmp[sizeof nv_path + 8];
-    snprintf(tmp, sizeof tmp, "%s.tmp", nv_path);
-    FILE *f = fopen(tmp, "wb");
-    if (!f) return;
-    bool ok = fwrite(g_rr.eeprom, 1, RR_EEPROM_SIZE, f) == RR_EEPROM_SIZE;
-    ok = (fclose(f) == 0) && ok;
-    if (!ok) { remove(tmp); return; }
-#ifdef _WIN32
-    remove(nv_path);
-#endif
-    if (rename(tmp, nv_path) == 0) memcpy(nv_saved, g_rr.eeprom, RR_EEPROM_SIZE);
+    static bool warned;                              /* a folder that cannot be written: say so once (it is tried again every 120 frames) */
+    if (eng_save_file(nv_path, g_rr.eeprom, RR_EEPROM_SIZE, false)) { memcpy(nv_saved, g_rr.eeprom, RR_EEPROM_SIZE); warned = false; }
+    else if (!warned) { fprintf(stderr, "[HW] cannot write %s: settings and records are not saved\n", nv_path); warned = true; }
 }
 
 /* STEERING MOTOR is group 3 (EEPROM 0x2C0, WRAM 0x10001060) byte 0x11: 0 = ON, 1 = OFF. OFF, the game

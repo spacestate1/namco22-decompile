@@ -1,6 +1,6 @@
-Namco 2x Systems: Prop Cycle, Rave Racer, Tokyo Wars, Dirt Dash, Armadillo Racing, Air Combat 22, Time Crisis, Ace Driver, Cyber Commando, Ridge Racer 2, Cyber Sled, Time Crisis 2, Crisis Zone, Angler King and Motocross Go!
+Namco 2x Systems: Prop Cycle, Rave Racer, Tokyo Wars, Dirt Dash, Armadillo Racing, Air Combat 22, Time Crisis, Ace Driver, Cyber Commando, Ridge Racer 2, Cyber Sled, Starblade, Time Crisis 2, Crisis Zone, Angler King and Motocross Go!
 -- decompiled engines for the Namco System 21 / 22 / 23 arcade games
-(Cyber Sled runs on Namco System 21, Time Crisis 2, Crisis Zone and Motocross Go! on System 23, Angler King on Super System 23; the other ten on System 22 / Super System 22)
+(Cyber Sled and Starblade run on Namco System 21, Time Crisis 2, Crisis Zone and Motocross Go! on System 23, Angler King on Super System 23; the other ten on System 22 / Super System 22)
 =============================================================================================================================
 
 WHERE THE ROMS GO  (do this after installing)
@@ -25,6 +25,9 @@ YOUR home folder at exactly these paths:
   Cyber Sled:   ~/.local/share/namco-2x-systems/cybsled/roms/cybsled.zip
                 ~/.local/share/namco-2x-systems/cybsled/roms/namcoc67.zip
                 ~/.local/share/namco-2x-systems/cybsled/roms/namcoc68.zip
+  Starblade:    ~/.local/share/namco-2x-systems/starblade/roms/starblad.zip
+                ~/.local/share/namco-2x-systems/starblade/roms/namcoc67.zip
+                ~/.local/share/namco-2x-systems/starblade/roms/namcoc68.zip
   Time Crisis 2: ~/.local/share/namco-2x-systems/tc2/roms/timecrs2.zip
   Crisis Zone:  ~/.local/share/namco-2x-systems/crszone/roms/crszone.zip
   Angler King:  ~/.local/share/namco-2x-systems/aking/roms/aking.zip
@@ -38,7 +41,7 @@ folder, tells you what is missing and opens the folder; copy the zip(s) in and
 start it again. Zips already in ~/Downloads are picked up automatically.
 (~/.local is a hidden folder: in a file manager press Ctrl+H to see it.)
 From a terminal:
-  mkdir -p ~/.local/share/namco-2x-systems/propcycle/roms ~/.local/share/namco-2x-systems/raverace/roms ~/.local/share/namco-2x-systems/tokyowar/roms ~/.local/share/namco-2x-systems/dirtdash/roms ~/.local/share/namco-2x-systems/adillor/roms ~/.local/share/namco-2x-systems/airco22/roms ~/.local/share/namco-2x-systems/timecris/roms ~/.local/share/namco-2x-systems/acedriver/roms ~/.local/share/namco-2x-systems/cybrcomm/roms ~/.local/share/namco-2x-systems/ridgera2/roms ~/.local/share/namco-2x-systems/cybsled/roms ~/.local/share/namco-2x-systems/tc2/roms ~/.local/share/namco-2x-systems/crszone/roms ~/.local/share/namco-2x-systems/aking/roms ~/.local/share/namco-2x-systems/motoxgo/roms
+  mkdir -p ~/.local/share/namco-2x-systems/propcycle/roms ~/.local/share/namco-2x-systems/raverace/roms ~/.local/share/namco-2x-systems/tokyowar/roms ~/.local/share/namco-2x-systems/dirtdash/roms ~/.local/share/namco-2x-systems/adillor/roms ~/.local/share/namco-2x-systems/airco22/roms ~/.local/share/namco-2x-systems/timecris/roms ~/.local/share/namco-2x-systems/acedriver/roms ~/.local/share/namco-2x-systems/cybrcomm/roms ~/.local/share/namco-2x-systems/ridgera2/roms ~/.local/share/namco-2x-systems/cybsled/roms ~/.local/share/namco-2x-systems/starblade/roms ~/.local/share/namco-2x-systems/tc2/roms ~/.local/share/namco-2x-systems/crszone/roms ~/.local/share/namco-2x-systems/aking/roms ~/.local/share/namco-2x-systems/motoxgo/roms
   cp propcycl.zip ~/.local/share/namco-2x-systems/propcycle/roms/
   cp raverace.zip namcoc74.zip ~/.local/share/namco-2x-systems/raverace/roms/
   cp tokyowar.zip ~/.local/share/namco-2x-systems/tokyowar/roms/
@@ -50,6 +53,7 @@ From a terminal:
   cp cybrcomm.zip namcoc74.zip ~/.local/share/namco-2x-systems/cybrcomm/roms/
   cp ridgera2.zip namcoc74.zip ~/.local/share/namco-2x-systems/ridgera2/roms/
   cp cybsled.zip namcoc67.zip namcoc68.zip ~/.local/share/namco-2x-systems/cybsled/roms/
+  cp starblad.zip namcoc67.zip namcoc68.zip ~/.local/share/namco-2x-systems/starblade/roms/
   cp timecrs2.zip ~/.local/share/namco-2x-systems/tc2/roms/
   cp crszone.zip ~/.local/share/namco-2x-systems/crszone/roms/
   cp aking.zip ~/.local/share/namco-2x-systems/aking/roms/
@@ -99,6 +103,9 @@ Cyber Sled:  5 coin, 1 / Enter start, arrow keys drive (Shift + Left/Right straf
              Z gun, X missile, C view, F2 test switch, Esc menu (Online: a battle against a friend; Debug), F12 picture.
              Pad: the two sticks are the two levers, A gun, B missile, Y view. Esc -> Controls binds every direction of both
              levers and every button to keys, a pad or two joysticks.   `cybersled 2` = window scale 2.
+Starblade:   5 coin (a game costs two), 1 / Enter start; the mouse, the arrow keys or the left stick move the sight; the mouse
+             buttons, Left Ctrl, Z, Space or A fire; F2 test switch, 9 service, Esc menu (Controls: mouse, stick sensitivity,
+             up / down), F12 picture.   Pad: left stick aim, A / RT fire, Back coin, Start start, R3 menu.   `starblade 2` = window scale 2.
 Time Crisis 2: 5 coin, the mouse / a light gun aims, left button shoots, right button (or Z / X) the pedal, R reload,
              F2 test switch, F8 a white border for light guns, Esc menu, F12 picture.   `timecrisis2 2` = window scale 2.
 Crisis Zone: the same keys as Time Crisis 2 (`crisiszone 2` = window scale 2).

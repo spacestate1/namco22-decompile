@@ -14,6 +14,7 @@
 #include <string.h>
 #include "s21_video.h"
 #include "s21_video_int.h"
+#include "s21_game.h"
 __attribute__((weak)) uint32_t s21_frame_no(void) { return 0; }   /* the board's frame count (src/board/s21_board.c); 0 without a board */
 
 /* ---- the board's RAM (s21_video_bind) ---- */
@@ -46,13 +47,15 @@ static bool slurp(const char *dir, const char *name, uint8_t *dst, size_t n)
 }
 bool s21_video_init(const char *romdir)
 {
-    static const char *obj[8] = { "cy1-obj0.5s", "cy1-obj1.5x", "cy1-obj2.3s", "cy1-obj3.3x",
-                                  "cy1-obj4.4s", "cy1-obj5.4x", "cy1-obj6.2s", "cy1-obj7.2x" };
-    if (!tiles) tiles = malloc(TILE_BYTES);
+    if (!tiles) tiles = calloc(1, TILE_BYTES);
     uint8_t *chip = malloc(0x80000);
     if (!tiles || !chip) return false;
     for (int i = 0; i < 8; i++) {
-        if (!slurp(romdir, obj[i], chip, 0x80000)) { free(chip); return false; }
+        if (!g_s21_game.obj[i]) {                         /* no second bank (Starblade: obj0..3 only, 0x2000 tiles): tile codes wrap round the */
+            if (i == 4) memcpy(tiles + 0x200000, tiles, 0x200000);   /* ROM there is (MAME: code % elements), i.e. the first bank again */
+            continue;
+        }
+        if (!slurp(romdir, g_s21_game.obj[i], chip, 0x80000)) { free(chip); return false; }
         uint8_t *base = tiles + (i >= 4 ? 0x200000 : 0) + (i & 3);
         for (int k = 0; k < 0x80000; k++) base[k * 4] = chip[k];
     }
@@ -276,26 +279,20 @@ static void zoomdraw_to(uint16_t *bm, int stride, int xoff, int cx0, int cx1, in
 
 /* THE HUD AT THE SCREEN EDGES (widescreen, Display > Widescreen HUD "at the screen edges" = g_eng_hud_edges_on, the Super 22 games'
  * option). System 21 has no HUD layer: the battle HUD is C355 sprites among the game's other sprites. It is recognised by its FORMAT
- * entries -- measured over 24,000 frames of play and a random walk (CS_SPRLIST): these formats sit at <= 3 screen positions (the HUD
+ * entries (the game table's hud_fmt; Cyber Sled's: src/board/cs_game.c) -- measured over 24,000 frames of play and a random walk (CS_SPRLIST): these formats sit at <= 3 screen positions (the HUD
  * and its slide-in), where the effects (fmt 65-89, 927, 940-961 ...) are drawn at dozens. A HUD sprite left of the board's centre band
  * moves left by the strip width, right of it moves right (its clip window with it); the radar, crosshair and messages in the middle
  * stay. They are drawn into the wide picture after the board (prepare_gl), not into the 4:3 board picture. Off, 4:3 or the software
  * picture: nothing here runs. */
 __attribute__((weak)) int g_eng_hud_edges_on = 0;        /* src/host/s21_glutil.c (engine/eng_display.c sets it) */
 static int wide_e;
-static int hud_fmt(int f)
-{
-    return (f >= 904 && f <= 905) || f == 921 || (f >= 923 && f <= 926) || (f >= 930 && f <= 934) || f == 937 || f == 939
-        || (f >= 943 && f <= 946) || (f >= 951 && f <= 953) || f == 955 || f == 957 || f == 958 || f == 962 || f == 963
-        || (f >= 986 && f <= 989) || (f >= 994 && f <= 997) || f == 1002 || f == 1107 || f == 1108 || f == 884;
-}
 static int hud_shift[256];                                /* per sprite this frame: -E / 0 / +E (0 = drawn into the board as always) */
 static void sprite_extent(const c355_spr *s, int *x0, int *x1);
 static void hud_classify(void)
 {
     for (int k = 0; k < nspl; k++) {
         const c355_spr *s = &spl[k]; hud_shift[k] = 0;
-        if (!wide_e || !g_eng_hud_edges_on || s->disable || s->pri != 3 || !hud_fmt(s->fmt)) continue;
+        if (!wide_e || !g_eng_hud_edges_on || s->disable || s->pri != 3 || !g_s21_game.hud_fmt || !g_s21_game.hud_fmt(s->fmt)) continue;
         int x0, x1; sprite_extent(s, &x0, &x1);
         if (x0 > x1) { x0 = s->cx0; x1 = s->cx1; }            /* no tile placed (a clipped content sprite): its clip window */
         const int c = (x0 + x1) / 2;

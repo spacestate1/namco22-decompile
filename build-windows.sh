@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the WINDOWS versions of Prop Cycle, Rave Racer, Tokyo Wars, Dirt Dash, Armadillo Racing, Time Crisis, Ace Driver and Cyber Sled, from Linux.
+# Build the WINDOWS versions of Prop Cycle, Rave Racer, Tokyo Wars, Dirt Dash, Armadillo Racing, Time Crisis, Ace Driver, Cyber Sled and Starblade, from Linux.
 #
 #   ./build-windows.sh
 #
@@ -128,6 +128,10 @@ cmake --build build-win/r2 --target r2 -j1
 cmake -S cybsled -B build-win/cs -DCMAKE_TOOLCHAIN_FILE="$TOP/build-win/toolchain.cmake" \
       -DCMAKE_BUILD_TYPE=Release >/dev/null
 cmake --build build-win/cs --target cs21 -j1
+# Starblade (starblade/, System 21): Cyber Sled's runtime with its own two lifted 68000 programs, the same way, from starblade/extracted/
+cmake -S starblade -B build-win/sb -DCMAKE_TOOLCHAIN_FILE="$TOP/build-win/toolchain.cmake" \
+      -DCMAKE_BUILD_TYPE=Release >/dev/null
+cmake --build build-win/sb --target starblade -j1
 
 # --- package: windows-release/ ---------------------------------------------------
 # Everything Windows needs, in one folder. The instructions and the roms/
@@ -148,12 +152,13 @@ cp build-win/ad/ad.exe "$REL/AceDriver.exe"
 cp build-win/cc/cc.exe "$REL/CyberCommando.exe"
 cp build-win/r2/r2.exe "$REL/RidgeRacer2.exe"
 cp build-win/cs/cs21.exe "$REL/CyberSled.exe"
+cp build-win/sb/starblade.exe "$REL/Starblade.exe"
 mkdir -p "$REL/mesa"
 cp "$MESA/opengl32.dll" "$MESA/libgallium_wgl.dll" "$REL/mesa/"
-x86_64-w64-mingw32-strip "$REL/PropCycle.exe" "$REL/RaveRacer.exe" "$REL/TokyoWars.exe" "$REL/DirtDash.exe" "$REL/ArmadilloRacing.exe" "$REL/AirCombat22.exe" "$REL/TimeCrisis.exe" "$REL/AceDriver.exe" "$REL/CyberCommando.exe" "$REL/RidgeRacer2.exe" "$REL/CyberSled.exe"
+x86_64-w64-mingw32-strip "$REL/PropCycle.exe" "$REL/RaveRacer.exe" "$REL/TokyoWars.exe" "$REL/DirtDash.exe" "$REL/ArmadilloRacing.exe" "$REL/AirCombat22.exe" "$REL/TimeCrisis.exe" "$REL/AceDriver.exe" "$REL/CyberCommando.exe" "$REL/RidgeRacer2.exe" "$REL/CyberSled.exe" "$REL/Starblade.exe"
 # the .exe must need nothing beside it: every DLL it imports must ship with Windows
 # (OPENGL32.dll does -- it hands over to the installed GPU driver and is never bundled)
-for exe in PropCycle.exe RaveRacer.exe TokyoWars.exe DirtDash.exe ArmadilloRacing.exe AirCombat22.exe TimeCrisis.exe AceDriver.exe CyberCommando.exe RidgeRacer2.exe CyberSled.exe; do
+for exe in PropCycle.exe RaveRacer.exe TokyoWars.exe DirtDash.exe ArmadilloRacing.exe AirCombat22.exe TimeCrisis.exe AceDriver.exe CyberCommando.exe RidgeRacer2.exe CyberSled.exe Starblade.exe; do
     bad=$(x86_64-w64-mingw32-objdump -p "$REL/$exe" | awk '/DLL Name/ {print $3}' |
           grep -viE '^(kernel32|user32|gdi32|opengl32|advapi32|shell32|ole32|oleaut32|imm32|setupapi|version|winmm|dinput8|ws2_32|api-ms-win-crt-.*)\.dll$' || true)
     [ -z "$bad" ] || { echo "$exe needs DLLs Windows does not ship: $bad"; exit 1; }

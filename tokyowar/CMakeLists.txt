@@ -46,15 +46,17 @@ set_source_files_properties(${TW_LIFTED} PROPERTIES COMPILE_OPTIONS "-O1;-w")
 # Namco board tests as Time Crisis's 0xB91C4, 7 of them word for word) and 0x12C070 (uploaded by 0x124C52). Without them the
 # translated master stopped in test mode (no translation at 400B..413E).
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
-add_custom_command(OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/gen/tw_c25.c
+include(${CMAKE_CURRENT_SOURCE_DIR}/../engine/c25_split.cmake)
+namco22_c25_files(tw_c25)
+add_custom_command(OUTPUT ${C25_OUT}
   COMMAND ${Python3_EXECUTABLE} ../tools/gen/c25_translate.py --game tw --roms extracted
           --block 127816 --block 125280 --block 125284 --block 12529E --block 12543A --block 1255C2 --block 1256B2
           --block 1258B4 --block 125D5E --block 125DEC --block 1261CA --block 126630 --block 126EC2 --block 12C070
-          --cov tools/gen/c25.cov --out gen/tw_c25.c --func tw_c25_exec
+          --cov tools/gen/c25.cov --out gen/tw_c25.c --func tw_c25_exec --split 8
   DEPENDS ../tools/gen/c25_translate.py tools/gen/c25.cov ../engine/c25/c71_bios.inc
   WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
   COMMENT "Translating the master DSP program to C")
-set_source_files_properties(gen/tw_c25.c PROPERTIES COMPILE_OPTIONS "-O2;-w")
+set_source_files_properties(${C25_SRC} PROPERTIES COMPILE_OPTIONS "-O2;-w")
 
 # The SOUND MCU program (tw1data.8k -- the S22-BIOS ver1.41 and the game's sound program, which also
 # reads the cabinet's ports), translated to C from the ROM file by the shared tools/gen/snd_translate.py
@@ -97,7 +99,7 @@ endif()
 set(TW_CORE_SRC src/tw_game.c src/tw_net.c ${NAMCO22_ENGINE_NET_SRC}
     ${NAMCO22_ENGINE_LIFT_SRC} ${NAMCO22_ENGINE_C25_SRC} ${NAMCO22_ENGINE_SND_SRC}
     ${NAMCO22_ENGINE_GL_SRC} ${NAMCO22_ENGINE_SS22_SRC} ${NAMCO22_ENGINE_SS22_HOST_SRC} ${NAMCO22_ENGINE_UI_SRC} ${NAMCO22_ENGINE_ROMZIP_SRC} ${TW_GL_SRC}
-    gen/tw_c25.c ${TW_LIFTED})
+    ${C25_SRC} ${TW_LIFTED})
 set(TW_CPU_SRC ${TW_CORE_SRC} gen/tw_snd_driver.c)
 
 add_executable(tw ${TW_CPU_SRC})

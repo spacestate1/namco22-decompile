@@ -271,6 +271,7 @@ void s21_input_update(void)
     s21_io_set_inputs(&in);
 }
 
+bool s21_input_hide_pointer(void) { return false; }
 void s21_input_set_test(int on) { if (test_on != !!on) fprintf(stderr, "[INPUT] test switch %s\n", on ? "ON" : "OFF"); test_on = !!on; }
 
 void s21_input_neutral(void)

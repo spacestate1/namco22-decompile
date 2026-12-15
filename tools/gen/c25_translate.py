@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""c25_translate.py --game pc|rr|tw|dd|tc|cs|am --roms DIR --cov FILE [--cov FILE...] --out FILE --func NAME
+"""c25_translate.py --game pc|rr|tw|dd|tc|cs|sb|am --roms DIR --cov FILE [--cov FILE...] --out FILE --func NAME
                    [--block ADDR ...]
 
 Translate a System 22 / Super System 22 MASTER DSP program -- the C71 BIOS
@@ -38,7 +38,7 @@ chips run different programs at the same addresses, so cybsled generates one fun
 import argparse, os, re, sys
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--game', required=True, choices=['pc', 'rr', 'tw', 'dd', 'tc', 'cs', 'am', 'ac'])
+ap.add_argument('--game', required=True, choices=['pc', 'rr', 'tw', 'dd', 'tc', 'cs', 'sb', 'am', 'ac'])
 ap.add_argument('--roms', required=True)
 ap.add_argument('--cov', action='append', default=[])
 ap.add_argument('--out')
@@ -47,6 +47,9 @@ ap.add_argument('--func')
 # variant's semantics (c25_exec is always_inline), so memory grows with a file's variants: Air Combat 22's 6,757 in one file pass
 # 3.4 GB at any -O level. N = 1 (the default) writes the one file, as ever.
 ap.add_argument('--split', type=int, default=1)
+# --chain N: ALSO the running form <OUT stem>_chain.c + N files: the same instructions with each one running straight into the next
+# (engine/c25/c25_chain.h). The step form stays: interrupts, timer events, IDLE and whatever the running form leaves go through it.
+ap.add_argument('--chain', type=int, default=0)
 ap.add_argument('--attribute', nargs='+', help='DEV: C71_COV triple files -> the committed "ADDR TAG" coverage on stdout')
 ap.add_argument('--main-rom', help='rr: the assembled 68K program (raverace_main.bin)')
 ap.add_argument('--block', action='append', default=[], help='count-word address of a program block (hex); default: the game program')
@@ -70,6 +73,16 @@ if a.game == 'cs':
     u = open(os.path.join(a.roms, 'cy1-data-u.3a'), 'rb').read(); l = open(os.path.join(a.roms, 'cy1-data-l.1a'), 'rb').read()
     rom = bytearray(2 * len(u)); rom[0::2] = u; rom[1::2] = l
     main_block = 0x0
+    prog_base = 0x8000
+elif a.game == 'sb':
+    # Starblade (System 21, the same C67 board): the two uploaded programs sit in the MASTER 68000's program ROM -- the master DSP's
+    # count word at 0x20468 (0xE43 words), the slave DSP's right after it at 0x220F0 (0xE44 words, word for word Cyber Sled's slave
+    # program); both land at program 0x8000, the count is the number of words (starblade/PLAN.md "The DSP programs").
+    b = open(os.path.join(a.roms, 'c67.bin'), 'rb').read()
+    bios_img = {i: w for i, w in enumerate(words_be(b[:0x2000]))}
+    u = open(os.path.join(a.roms, 'st2_mpu.mpru'), 'rb').read(); l = open(os.path.join(a.roms, 'st2_mpl.mprl'), 'rb').read()
+    rom = bytearray(2 * len(u)); rom[0::2] = u; rom[1::2] = l
+    main_block = 0x20468
     prog_base = 0x8000
 elif a.game == 'dd':
     # Dirt Dash (Super System 22): two 2 MB chips, MAME ROM_LOAD32_WORD_SWAP -- dt2vera.2 the high word of every long, dt2vera.1 the
@@ -126,7 +139,7 @@ blocks = [int(b, 16) for b in a.block] or [main_block]
 
 images = {'bios': bios_img}                  # tag -> {program address: word}
 for ca in blocks:
-    cnt = ((rom[ca] << 8) | rom[ca + 1]) + (0 if a.game == 'cs' else 1)
+    cnt = ((rom[ca] << 8) | rom[ca + 1]) + (0 if a.game in ('cs', 'sb') else 1)
     if not 0 < cnt <= 0xC000: sys.exit(f'bad master program size {cnt} at {ca:X}')
     images[f'{ca:X}'] = {prog_base + i: w for i, w in enumerate(words_be(rom[ca + 2: ca + 2 + 2 * cnt]))}
 cnt = len(images[f'{main_block:X}']) if f'{main_block:X}' in images else 0
@@ -241,7 +254,7 @@ dispatch = []
 for tag, img in images.items():
     seeds = set(cov[tag])
     if tag == 'bios': seeds |= {0x0000, 0x0002, 0x0004, 0x0006, 0x0018, 0x001A, 0x001C, 0x001E}
-    elif a.game == 'cs':
+    elif a.game in ('cs', 'sb'):
         # the C67 BIOS enters an uploaded program at its first word, and forwards the chip's vectors (INT0/1/2 at 2/4/6, TINT/RINT/
         # XINT/TRAP at 0x18..0x1E) to `B` entries at program+2..+0xE: a per-image walk cannot follow the BIOS's jumps there
         seeds |= {prog_base + 2 * k for k in range(8)}
@@ -336,6 +349,68 @@ else:
         w(f'    if (pc < 0x{nxt:04X}) return {a.func}_{k}(d, pc);')
     w(f'    return {a.func}_{len(groups) - 1}(d, pc);')
     w('}')
+# ---- the running form --------------------------------------------------------------
+def stores(op):                              # may write data / program space or a port: the bus may ask the chain to stop (d->brk)
+    hi = op >> 8
+    return hi in (0x58, 0x59, 0x56, 0x3F, 0x7A, 0x5C, 0x7C, 0x7D, 0x78, 0x79, 0xFC, 0xFD) or 0x60 <= hi <= 0x77 or 0x80 <= hi <= 0x8F or 0xE0 <= hi <= 0xEF
+def stops(op):                               # LST, EINT, IDLE: what may be interrupted changes, so the stepper looks next
+    return (op >> 8) == 0x50 or op in (0xCE00, 0xCE1F)
+def branches(op):
+    hi, lo = op >> 8, op & 0xFF
+    return hi in (0x5E, 0x5F) or (lo & 0x80 and (hi == 0xFF or hi == 0xFE or 0xF0 <= hi <= 0xFB))
+if a.chain:
+    one = {pc: next(iter(v)) for pc, v in variants.items() if len(v) == 1}        # an address with two programs' words stays with the stepper
+    after_rpt = {(pc + 1) & 0xFFFF for pc, (op, _) in one.items() if op >> 8 in (0x4B, 0xCB)}
+    # the BIOS (chip ROM) and the uploaded program never share a part: the BIOS may run while a program is still being loaded (d->ch_rom)
+    rom_pcs = sorted(pc for pc in one if pc < prog_base); pcs = sorted(pc for pc in one if pc >= prog_base)
+    nrom = max(1, round(a.chain * len(rom_pcs) / len(one))) if rom_pcs else 0; groups = []
+    for lst, cnt_ in ((rom_pcs, nrom), (pcs, a.chain - nrom)):
+        size = max(1, -(-len(lst) // max(1, cnt_))); groups += [lst[k:k + size] for k in range(0, len(lst), size)]
+    while len(groups) < a.chain: groups.append([])
+    stem = os.path.splitext(a.out)[0]
+    for k, g in enumerate(groups):
+        here = set(g); b = []; e = b.append
+        e(f'/* GENERATED by tools/gen/c25_translate.py --game {a.game} --chain {a.chain}: the running form, part {k}. ROM-derived: do not edit or commit. */')
+        e('#include "c25_chain.h"'); e(f'bool {a.func}_chain_{k}(c71_t *d, long *left)'); e('{'); e('    CHAIN_BEGIN')
+        e('dispatch:'); e('    switch (d->pc) {')
+        for pc in g: e(f'    case 0x{pc:04X}: goto L{pc:04X};')
+        e('    default: goto out;'); e('    }')
+        def to(t, frm):
+            near = f'CHAIN_NEAR(0x{t:04X}); ' if t < frm and frm - t <= 8 else ''
+            return '{ ' + near + (f'goto L{t:04X};' if t in here else f'd->pc = 0x{t:04X}; goto out;') + ' }'
+        for pc in g:
+            op, op2 = one[pc]; hi = op >> 8; nxt = (pc + length(op)) & 0xFFFF
+            dyn = hi == 0xCE and (op & 0xFF) in (0x1E, 0x24, 0x25, 0x26)
+            e(f'L{pc:04X}: CHAIN_HEAD(0x{pc:04X})')
+            if op2 is not None: e(f'    {{ static const uint16_t o[2] = {{ 0x{op:04X}, 0x{op2:04X} }}; d->ops = o; d->pc = 0x{(pc + 1) & 0xFFFF:04X};')
+            else: e('    {' + (f' d->pc = 0x{nxt:04X};' if dyn else ''))
+            e(f'    CHAIN_{"RPT" if pc in after_rpt else "EXEC"}(0x{pc:04X}, 0x{op:04X}) }}')
+            if dyn: e('    goto dispatch;')
+            elif branches(op):
+                tgt = op2
+                if hi in (0xFF, 0xFE): e('    ' + to(tgt, pc))
+                else: e(f'    if (d->pc == 0x{tgt:04X}) {to(tgt, pc)}'); e('    ' + to(nxt, pc))
+            elif stops(op): e(f'    d->brk = 1; d->pc = 0x{nxt:04X}; goto out;')
+            else:
+                if stores(op): e(f'    if (d->brk) {{ d->pc = 0x{nxt:04X}; goto out; }}')
+                e('    ' + to(nxt, pc))
+        e('    CHAIN_END'); e('}')
+        parts.append((f'{stem}_chain_{k:02d}.c', '\n'.join(b) + '\n'))
+    b = []; e = b.append
+    e(f'/* GENERATED by tools/gen/c25_translate.py --game {a.game} --chain {a.chain}: the running form. ROM-derived: do not edit or commit. */')
+    e('#include "c25.h"')
+    for k in range(len(groups)): e(f'bool {a.func}_chain_{k}(c71_t *d, long *left);')
+    e('/* runs up to *left instructions from d->pc; stops early for d->brk or an address it does not hold */')
+    e(f'bool {a.func}_chain(c71_t *d, long *left)'); e('{'); e('    while (*left > 0 && !d->brk) {'); e(f'        if (d->ch_rom && d->pc >= 0x{prog_base:04X}) break;'); e('        const long was = *left; bool ok;')
+    for k, g in enumerate(groups[:-1]):
+        nx = next((x[0] for x in groups[k + 1:] if x), 0x10000); e(f'        {"else " if k else ""}if (d->pc < 0x{nx:04X}) ok = {a.func}_chain_{k}(d, left);')
+    e(f'        {"else " if len(groups) > 1 else ""}ok = {a.func}_chain_{len(groups) - 1}(d, left);'); e('        if (!ok) return false;'); e('        if (*left == was) break;'); e('    }'); e('    return true;'); e('}')
+    e('/* program memory holds the words this was translated from */')
+    e('static const uint16_t words[][2] = {')
+    ws = sorted({(pc, op) for pc, (op, _) in one.items()} | {((pc + 1) & 0xFFFF, o2) for pc, (_, o2) in one.items() if o2 is not None})
+    for k in range(0, len(ws), 8): e('    ' + ' '.join(f'{{0x{p:04X},0x{v:04X}}},' for p, v in ws[k:k + 8]))
+    e('};'); e(f'bool {a.func}_chain_ok(const c71_t *d)'); e('{'); e('    for (unsigned i = 0; i < sizeof words / sizeof words[0]; i++) if (d->prog[words[i][0]] != words[i][1]) return false;'); e('    return true;'); e('}')
+    parts.append((f'{stem}_chain.c', '\n'.join(b) + '\n'))
 os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
 open(a.out, 'w').write('\n'.join(out) + '\n')
 for path, text in parts: open(path, 'w').write(text)

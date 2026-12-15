@@ -190,12 +190,13 @@ void ts_load_from(const char *(*get)(const char *))
 }
 
 /* ---- the state ------------------------------------------------------------------------------------------------------------------ */
+static bool no_dz;                                       /* ts_lever_raw */
 static double axis_frac(int v, int rest, int sign)       /* 0..1 past the deadzone, the way `sign` points from `rest` */
 {
     const int range = sign > 0 ? 32767 - rest : rest + 32768, d = (v - rest) * sign;
     if (range <= 0 || d <= 0) return 0;
     double f = (double)d / range;
-    const double dz = deadzone / 100.0;
+    const double dz = no_dz ? 0 : deadzone / 100.0;
     f = f > dz ? (f - dz) / (1 - dz) : 0;
     return f > 1 ? 1 : f;
 }
@@ -258,6 +259,11 @@ double ts_lever(int neg, int pos, bool *digital)
     *digital = d != 0;
     if (d) return d;
     return ts_analog(pos) - ts_analog(neg);
+}
+double ts_lever_raw(int neg, int pos)
+{
+    no_dz = true; const double v = ts_analog(pos) - ts_analog(neg); no_dz = false;
+    return v;
 }
 
 /* ---- the Controls page ---------------------------------------------------------------------------------------------------------- */

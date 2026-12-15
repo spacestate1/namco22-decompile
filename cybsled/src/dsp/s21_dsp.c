@@ -25,6 +25,7 @@
 #include "c25.h"
 #include "s21_dsp.h"
 #include "wide_cull.h"
+#include "s21_game.h"
 #ifdef C25_DEV_HOOKS
 #include "c25_oracle.h"
 void (*c25_hook_acc)(int kind, int space, uint32_t a, uint32_t v);
@@ -38,8 +39,14 @@ void (*c25_hook_post)(c71_t *d);
  * (addresses only). The master and slave run different programs at the same program addresses (0x8000..): one function per chip.
  * An address with no translation, or program memory not holding the words a case was translated from, TRAPS (the chip stops,
  * s21_dsp_error() names the address) -- PLAN.md "Module E" says how to regrow the coverage. */
-bool cs_c67_master(c71_t *d, int pc);
-bool cs_c67_slave(c71_t *d, int pc);
+bool S21_PROG(c67_master)(c71_t *d, int pc);       /* cs_c67_master, sb_c67_master, ...: one set per game (s21_game.h) */
+bool S21_PROG(c67_slave)(c71_t *d, int pc);
+/* the same programs in the running form (engine/c25/c25_chain.h) */
+#define S21_CHAIN(x) S21_PROG(x)
+bool S21_CHAIN(c67_master_chain)(c71_t *d, long *left);
+bool S21_CHAIN(c67_slave_chain)(c71_t *d, long *left);
+bool S21_CHAIN(c67_master_chain_ok)(const c71_t *d);
+bool S21_CHAIN(c67_slave_chain_ok)(const c71_t *d);
 
 #define DSP_BUF_MAX  (4096 * 12)      /* the IDC FIFO and the direct-draw buffer */
 #define SOUT_MAX     4096             /* slave output record buffer */
@@ -321,6 +328,7 @@ static void kickstart(void)
 #ifdef C25_DEV_HOOKS
     if (LS.on) c71_irq(LS.sh[0], 1);
 #endif
+    B.s.brk = 1;
     B.slave_reset_pending = 1;          /* applied after the slave's current instruction (it may be the caller) */
 }
 
@@ -336,14 +344,10 @@ static int is_master(const c71_t *d)
 
 static uint16_t cuskey_r(c71_t *d)
 {
-    /* the Cyber Sled master program's key check: the value the custom key chip returns to each of its three reads. The reads
+    /* the master program's key check (the game's table; Cyber Sled's is described here): the value the custom key chip returns to each of its three reads. The reads
      * are the one-word LACs at 0x8060 / 0x8068 / 0x806F; MAME keys its table on the CPU's PC AFTER the fetch (0x8061, ...). */
-    switch ((uint16_t)(d->cur_pc + 1)) {
-    case 0x8061: return 0xFE95;
-    case 0x8069: return 0xFFFF;
-    case 0x8070: return 0x016A;
-    default: return 0;
-    }
+    for (int i = 0; i < 3; i++) if (g_s21_game.cuskey[i][0] && g_s21_game.cuskey[i][0] == (uint16_t)(d->cur_pc + 1)) return g_s21_game.cuskey[i][1];
+    return 0;
 }
 
 /* WIDESCREEN (Hor+, PLAN.md "Module H"). Every 3D frame the master program writes the slave's scene header to DSP RAM 0x400
@@ -421,6 +425,7 @@ void c25_dw(c71_t *d, uint32_t a, uint32_t v)
         else P.bad = 1;
     }
     if (a < 6) {
+        d->brk = 1;
         if (a == 2) d->tim = v; else if (a == 3) d->prd = v; else if (a == 4) d->imr = v; else d->ram[a] = v;
     } else if (a >= 0x60 && a < 0x80) d->ram[a] = v;
     else if (a >= 0x200 && a < 0x300) {
@@ -462,6 +467,7 @@ void c25_pw(c71_t *d, uint16_t a, uint16_t v)
     if (a >= 0xFF00) { if (d->cnf) { d->prog[a] = v; d->ram[0x200 + (a - 0xFF00)] = v; } }
     else if (a >= 0x8000 && a < (is_master(d) ? 0xC000 : 0x9000)) {
         if (dbg_on() > 2 && !is_master(d) && a < 0x8004) fprintf(stderr, "[PW] slave prog %04X = %04X at pc %04X\n", a, v, d->cur_pc);
+        if (d->prog[a] != v) { d->prog_ok = 0; d->prog_wait = 4096; d->brk = 1; }
         d->prog[a] = v;
     }
 }
@@ -773,6 +779,41 @@ static bool ff_try(c71_t *d, int w, long *left)
     return true;
 }
 
+/* THE RUNNING FORM. Executes as many of `*left` instructions as can pass without anything c71_step would have to look at: no interrupt that can be
+ * taken (nothing raises one inside a block but the chip itself, and then d->brk ends the run), not halted, not between RPT and its instruction, and not
+ * the step of a timer event (TIM == PRD after it, same rule as tim_skip). Leaves the rest to c71_step. S21DSP_NOCHAIN=1 turns it off. */
+static int chain_mode = -1;
+static bool chain_run(c71_t *d, int w, long *left)
+{
+    if (d->idle || d->rpt || (!d->intm && (d->tint_pend || (d->ifr & d->imr & 0x3F)))) return true;
+    if (chain_mode < 0) chain_mode = getenv("S21DSP_NOCHAIN") ? 0 : 1;
+    if (!chain_mode) return true;
+#ifdef C25_DEV_HOOKS
+    if (d->xlat == c25_interp_exec || c25_hook_pre || c25_hook_post || c25_hook_iter || c25_hook_acc) return true;
+#endif
+    if (!d->prog_ok) {                   /* the BIOS is loading a program: one comparison when it has been quiet for a while */
+        if (d->prog_wait && --d->prog_wait) goto rom_only;
+        if (!(w ? S21_CHAIN(c67_slave_chain_ok)(d) : S21_CHAIN(c67_master_chain_ok)(d))) { d->prog_wait = 4096; goto rom_only; }
+        d->prog_ok = 1;
+    }
+    d->ch_rom = 0;
+    if (0) {
+rom_only:                                /* nothing writes the chip's ROM (c25_pw): the BIOS runs while it loads the program */
+        if (d->pc >= 0x1000) return true;
+        d->ch_rom = 1;
+    }
+    const long event = d->tim > d->prd ? (long)d->tim - d->prd : (long)d->tim + 1;      /* the step that leaves TIM == PRD */
+    long n = *left < event - 1 ? *left : event - 1;
+    if (n <= 0) return true;
+    const long n0 = n;
+    d->brk = 0; d->ff_fail = ff_fail[w]; d->ch_base = (uint16_t)(d->tim - n0); d->ch_n = (uint32_t)n0;
+    const bool ok = w ? S21_CHAIN(c67_slave_chain)(d, &n) : S21_CHAIN(c67_master_chain)(d, &n);
+    d->tim = (uint16_t)(d->ch_base + n);
+    d->steps += (uint64_t)(n0 - n);
+    *left -= n0 - n;
+    return ok;
+}
+
 /* the master's block: c71_run, with the loop fast-forward */
 static bool master_run(long n)
 {
@@ -780,8 +821,9 @@ static bool master_run(long n)
     if (!ff_on(d)) return c71_run(d, n);
     while (n > 0) {
         if (d->idle) return c71_run(d, n);       /* the engine's halted fast-forward */
-        if (!c71_step(d)) return false;
-        n--;
+        const long was = n;
+        if (!chain_run(d, 0, &n)) return false;
+        if (n == was) { if (!c71_step(d)) return false; n--; }
         if (d->pc < d->cur_pc && d->cur_pc - d->pc <= 8 && n > 1 && !ff_try(d, 0, &n)) return false;
     }
     return true;
@@ -802,8 +844,8 @@ bool s21_dsp_run(long cycles)
         const int sff = ff_on(&B.s);
         for (long k = n * 4; k > 0;) {
             const long k0 = k;
-            if (!c71_step(&B.s)) return chip_fault(&B.s, "slave");
-            k--;
+            if (sff && !chain_run(&B.s, 1, &k)) return chip_fault(&B.s, "slave");
+            if (k == k0) { if (!c71_step(&B.s)) return chip_fault(&B.s, "slave"); k--; }
             if (sff && !B.slave_reset_pending && B.s.pc < B.s.cur_pc && B.s.cur_pc - B.s.pc <= 8 && k > 1 && !ff_try(&B.s, 1, &k))
                 return chip_fault(&B.s, "slave");
 #ifdef C25_DEV_HOOKS
@@ -842,13 +884,11 @@ bool s21_dsp_init(const char *romdir)
     if (!load_file(romdir, "c67.bin", rom, sizeof rom)) return false;
     for (int i = 0; i < 0x1000; i++) B.rom[i] = (uint16_t)(rom[i * 2] << 8 | rom[i * 2 + 1]);   /* BE16 words */
     B.ptrom = calloc(PTROM_WORDS, sizeof *B.ptrom);
-    static const char *chips[2][3] = { { "cy1-poi-h1.2f", "cy1-poi-lu1.2k", "cy1-poi-ll1.2n" },
-                                       { "cy1-poi-h2.2j", "cy1-poi-lu2.2l", "cy1-poi-ll2.2p" } };
     uint8_t *buf = malloc(0x80000);
     if (!B.ptrom || !buf) return false;
     for (int bank = 0; bank < 2; bank++)
         for (int c = 0; c < 3; c++) {
-            if (!load_file(romdir, chips[bank][c], buf, 0x80000)) { free(buf); return false; }
+            if (!load_file(romdir, g_s21_game.poi[bank][c], buf, 0x80000)) { free(buf); return false; }
             for (uint32_t i = 0; i < 0x80000; i++) B.ptrom[bank * 0x80000 + i] |= (uint32_t)buf[i] << (16 - 8 * c);
         }
     free(buf);
@@ -856,7 +896,7 @@ bool s21_dsp_init(const char *romdir)
         c71_t *d = k ? &B.s : &B.m;
         memcpy(d->prog, B.rom, sizeof B.rom);
         chip_reset(d);
-        d->xlat = k ? cs_c67_slave : cs_c67_master;   /* the translated programs (s21_dsp_use_oracle: the interpreter, dev) */
+        d->xlat = k ? S21_PROG(c67_slave) : S21_PROG(c67_master);   /* the translated programs (s21_dsp_use_oracle: the interpreter, dev) */
     }
     board_reset();
     B.held = 1;                         /* the board comes up with the DSPs held (machine reset asserts the system reset) */
@@ -875,7 +915,7 @@ bool s21_dsp_lockstep(void)
 {
 #ifdef C25_DEV_HOOKS
     if (LS.on) return true;
-    B.m.xlat = cs_c67_master; B.s.xlat = cs_c67_slave;
+    B.m.xlat = S21_PROG(c67_master); B.s.xlat = S21_PROG(c67_slave);
     for (int w = 0; w < 2; w++) {
         LS.sh[w] = malloc(sizeof *LS.sh[w]);
         if (!LS.sh[w]) return false;

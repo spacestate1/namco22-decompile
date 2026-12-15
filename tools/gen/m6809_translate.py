@@ -34,7 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from m6809_decode import decode, disasm
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--game', required=True, choices=['cs'])
+ap.add_argument('--game', required=True, choices=['cs', 'sb'])
 ap.add_argument('--roms', required=True)
 ap.add_argument('--cov', action='append', default=[])
 ap.add_argument('--out')
@@ -45,17 +45,18 @@ ap.add_argument('--list', help='DEV: write a disassembly listing of every transl
 a = ap.parse_args()
 
 # ---- the memory map of the program -------------------------------------------------------------------------------
-if a.game == 'cs':
+if a.game in ('cs', 'sb'):
     # Cyber Sled (Namco System 21) sound CPU, MAME namcos21_c67 sound map: cy1-snd0.8j (128 KB); ROM offset 0 fixed at
     # 0xC000-0xFFFF; 0x0000-0x3FFF a window onto 8 banks of 16 KB, bank = (write to 0xC001) >> 4, taken modulo 8.
-    rom = open(os.path.join(a.roms, 'cy1-snd0.8j'), 'rb').read()
+    # Starblade (sb): the same board and an earlier build of the same sound program, st1-snd0.bin.
+    rom = open(os.path.join(a.roms, 'cy1-snd0.8j' if a.game == 'cs' else 'st1-snd0.bin'), 'rb').read()
     FIXED_LO, FIXED_HI, FIXED_OFF = 0xC000, 0x10000, 0
     BANK_LO, BANK_HI, BANK_SIZE, NBANK = 0x0000, 0x4000, 0x4000, 8
-    prefix = a.prefix or 'cs_6809'
+    prefix = a.prefix or a.game + '_6809'
     # the two bytecode interpreters' opcode tables (music 0xD44E, sequences 0xDE5E: `LDX #table ; ABX ; LDD 2,X ; STD
     # <handler ; ... JSR [handler]`): 4-byte entries, the handler address at +2, the table ending where the first
     # handler begins (0x23 opcodes each). A static walk cannot see through the RAM pointer: these are its seeds.
-    TABLES = [(0xD4F5, 4, 2), (0xDEFE, 4, 2)]
+    TABLES = [(0xD4F5, 4, 2), (0xDEFE, 4, 2)] if a.game == 'cs' else [(0xD4E9, 4, 2), (0xDEEC, 4, 2)]   # sb: 0xD442 / 0xDE4C, 35 each
 
 
 def src(pc, bank, n=6):

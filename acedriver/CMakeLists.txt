@@ -25,13 +25,15 @@ set_source_files_properties(gen/rr_lifted.c PROPERTIES COMPILE_OPTIONS "-O1;-w")
 # no ROM data: regenerate with ad_oracle RR_C25=oracle C71_COV=... over the scenarios, then --attribute). Test mode uploads
 # no other master program (measured: every executed address is the BIOS or 3BE24).
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
-add_custom_command(OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/gen/rr_c25.c
+include(${CMAKE_CURRENT_SOURCE_DIR}/../engine/c25_split.cmake)
+namco22_c25_files(rr_c25)
+add_custom_command(OUTPUT ${C25_OUT}
   COMMAND ${Python3_EXECUTABLE} ../tools/gen/c25_translate.py --game rr --roms extracted --main-rom acedriver_main.bin --block 3BE24
-          --cov tools/gen/c25.cov --out gen/rr_c25.c --func rr_c25_exec
+          --cov tools/gen/c25.cov --out gen/rr_c25.c --func rr_c25_exec --split 8
   WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
   DEPENDS ../tools/gen/c25_translate.py tools/gen/c25.cov ../engine/c25/c71_bios.inc
   COMMENT "translating Ace Driver's master DSP program")
-set_source_files_properties(gen/rr_c25.c PROPERTIES COMPILE_OPTIONS "-O2;-w")
+set_source_files_properties(${C25_SRC} PROPERTIES COMPILE_OPTIONS "-O2;-w")
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(SDL2 REQUIRED sdl2)
 if(WIN32)
@@ -74,7 +76,7 @@ set_source_files_properties(gen/snd_driver.c PROPERTIES COMPILE_OPTIONS "-O1;-w"
 # everything but the sound program and the dev-only oracles
 set(AD_CORE ${RR}/src/rr_romzip.c ${NAMCO22_ENGINE_DIR}/romzip.c ${RR}/src/rr_main.c ${NAMCO22_ENGINE_LIFT_SRC}
     ${RR}/src/rr_mem.c ${RR}/src/rr_hw.c ${RR}/src/rr_env.c src/ad_game.c ${RR}/src/rr_link.c ${RR}/src/rr_net.c ${NAMCO22_ENGINE_NET_SRC} ${RR}/src/rr_dsp.c
-    ${NAMCO22_ENGINE_C25_SRC} gen/rr_c25.c ${RR}/src/rr_scene.c ${RR}/src/rr_gl.c ${NAMCO22_ENGINE_GL_SRC}
+    ${NAMCO22_ENGINE_C25_SRC} ${C25_SRC} ${RR}/src/rr_scene.c ${RR}/src/rr_gl.c ${NAMCO22_ENGINE_GL_SRC}
     ${RR}/src/rr_host.c ${RR}/src/rr_ui.c ${RR}/src/rr_input.c ${NAMCO22_ENGINE_DIR}/twin_stick.c ${NAMCO22_ENGINE_FFB_SRC} ${RR}/src/rr_audio.c ${NAMCO22_ENGINE_SND_SRC}
     ${RR}/src/snd/snd_board.c gen/rr_lifted.c ${AD_RD})
 

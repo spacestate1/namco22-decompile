@@ -12,11 +12,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#ifdef _WIN32
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>                      /* MoveFileExA (the EEPROM save) */
-#undef IN                                 /* windows.h defines IN empty; this file has its own IN(base, len) */
-#endif
+#include "eng_savefile.h"
 #include "ss22_board.h"
 #include "ss22_game.h"
 #include "ss22_link.h"
@@ -482,19 +478,7 @@ void ss22_eeprom_persist(const char *path)
 void ss22_eeprom_save(void)
 {
     if (!nv_on || !memcmp(nv_saved, g_ss22.eeprom, SS22_EEPROM_SIZE)) return;
-    char tmp[sizeof nv_path + 8];
-    snprintf(tmp, sizeof tmp, "%s.tmp", nv_path);
     static bool warned;                              /* a folder that cannot be written: say so once (it is retried every 120 frames) */
-    FILE *f = fopen(tmp, "wb");
-    if (!f) { if (!warned) fprintf(stderr, "[EEPROM] cannot write %s: options and records will not be saved\n", tmp); warned = true; return; }
-    bool ok = fwrite(g_ss22.eeprom, 1, SS22_EEPROM_SIZE, f) == SS22_EEPROM_SIZE;
-    ok = (fclose(f) == 0) && ok;
-    if (!ok) { remove(tmp); if (!warned) fprintf(stderr, "[EEPROM] writing %s failed: options and records not saved\n", tmp); warned = true; return; }
-#ifdef _WIN32
-    const bool moved = MoveFileExA(tmp, nv_path, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;   /* one step: never no file at all */
-#else
-    const bool moved = rename(tmp, nv_path) == 0;
-#endif
-    if (moved) { memcpy(nv_saved, g_ss22.eeprom, SS22_EEPROM_SIZE); warned = false; }
-    else if (!warned) { fprintf(stderr, "[EEPROM] cannot replace %s: options and records not saved\n", nv_path); warned = true; }
+    if (eng_save_file(nv_path, g_ss22.eeprom, SS22_EEPROM_SIZE, false)) { memcpy(nv_saved, g_ss22.eeprom, SS22_EEPROM_SIZE); warned = false; }
+    else if (!warned) { fprintf(stderr, "[EEPROM] cannot write %s: options and records not saved\n", nv_path); warned = true; }
 }

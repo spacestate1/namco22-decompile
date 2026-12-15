@@ -31,14 +31,16 @@ set_source_files_properties(${AM_LIFTED} PROPERTIES COMPILE_OPTIONS "-O1;-w")
 # --block 208E8E: the TEST-MODE master program (1,332 words; the operator menu's DSP test uploads it -- without it the translated master
 # stopped at 0x4519, 2026-10-08). Its coverage: oracle test-mode walks, `c25_translate.py --attribute` (as Time Crisis).
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
-add_custom_command(OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/gen/am_c25.c
+include(${CMAKE_CURRENT_SOURCE_DIR}/../engine/c25_split.cmake)
+namco22_c25_files(am_c25)
+add_custom_command(OUTPUT ${C25_OUT}
   COMMAND ${Python3_EXECUTABLE} ../tools/gen/c25_translate.py --game am --roms extracted --block 204634 --block 208E8E --block 20C50A --block 20C50E --block 20C528 --block 20C6C4 --block 20C84C --block 20C93C --block 20CB3E
           --block 20CFE8 --block 20D076 --block 20D454 --block 20D8BA --block 20E14C
-          --cov tools/gen/c25.cov --out gen/am_c25.c --func am_c25_exec
+          --cov tools/gen/c25.cov --out gen/am_c25.c --func am_c25_exec --split 8
   DEPENDS ../tools/gen/c25_translate.py tools/gen/c25.cov ../engine/c25/c71_bios.inc
   WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
   COMMENT "Translating the master DSP program to C")
-set_source_files_properties(gen/am_c25.c PROPERTIES COMPILE_OPTIONS "-O2;-w")
+set_source_files_properties(${C25_SRC} PROPERTIES COMPILE_OPTIONS "-O2;-w")
 
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(SDL2 REQUIRED sdl2)
@@ -74,7 +76,7 @@ set_source_files_properties(gen/am_snd_driver.c PROPERTIES COMPILE_OPTIONS "-O1;
 set(AM_CORE_SRC src/am_game.c
     ${NAMCO22_ENGINE_LIFT_SRC} ${NAMCO22_ENGINE_C25_SRC} ${NAMCO22_ENGINE_SND_SRC}
     ${NAMCO22_ENGINE_GL_SRC} ${NAMCO22_ENGINE_SS22_SRC} ${NAMCO22_ENGINE_SS22_HOST_SRC} ${NAMCO22_ENGINE_UI_SRC} ${NAMCO22_ENGINE_ROMZIP_SRC} ${AM_GL_SRC}
-    ${AM_LIFTED} gen/am_c25.c)
+    ${AM_LIFTED} ${C25_SRC})
 
 # THE GAME: the 68K lifted, the master DSP and the sound MCU translated -- no interpreter anywhere (HARD RULE 1/2)
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen/snd.cov)

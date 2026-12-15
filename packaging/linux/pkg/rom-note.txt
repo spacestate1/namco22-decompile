@@ -1,6 +1,6 @@
 
  ==================================================================
-  Prop Cycle / Rave Racer / Tokyo Wars / Dirt Dash / Armadillo Racing / Air Combat 22 / Time Crisis / Ace Driver / Cyber Commando / Ridge Racer 2 / Cyber Sled / Time Crisis 2 / Crisis Zone / Angler King / Motocross Go! are installed.  THE GAMES NEED ROM FILES.
+  Prop Cycle / Rave Racer / Tokyo Wars / Dirt Dash / Armadillo Racing / Air Combat 22 / Time Crisis / Ace Driver / Cyber Commando / Ridge Racer 2 / Cyber Sled / Starblade / Time Crisis 2 / Crisis Zone / Angler King / Motocross Go! are installed.  THE GAMES NEED ROM FILES.
  ==================================================================
   No game data is included. Put the MAME ROM sets here:
 
@@ -36,6 +36,9 @@
 
     Cyber Sled:  cybsled.zip  AND  namcoc67.zip  AND  namcoc68.zip
                  -> ~/.local/share/namco-2x-systems/cybsled/roms/
+
+    Starblade:   starblad.zip  AND  namcoc67.zip  AND  namcoc68.zip
+                 -> ~/.local/share/namco-2x-systems/starblade/roms/
 
     Time Crisis 2:  timecrs2.zip
                  -> ~/.local/share/namco-2x-systems/tc2/roms/

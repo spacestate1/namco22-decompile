@@ -91,6 +91,8 @@ find_package(ZLIB REQUIRED)
 include(${CMAKE_CURRENT_SOURCE_DIR}/engine/engine.cmake)
 
 # Prop Cycle sources shared by the game binary and the standalone rig viewer.
+include(${CMAKE_CURRENT_SOURCE_DIR}/engine/c25_split.cmake)
+namco22_c25_files(pc_c25)
 set(PROPCYCL_ENGINE_SRC
     src/master_dsp.c
     src/memory.c
@@ -145,7 +147,7 @@ set(PROPCYCL_ENGINE_SRC
     ${NAMCO22_ENGINE_SS22_SRC}
     ${NAMCO22_ENGINE_SND_SRC}
     ${NAMCO22_ENGINE_C25_SRC}
-    gen/pc_c25.c
+    ${C25_SRC}
 )
 
 
@@ -165,13 +167,13 @@ include_directories(src/snd)
 # 0x4000), translated to C from the ROM files by tools/gen/c25_translate.py --
 # the tool Rave Racer uses too. tools/gen/c25_pc.cov: the addresses the
 # interpreter oracle executed (addresses only; committed).
-add_custom_command(OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/gen/pc_c25.c
+add_custom_command(OUTPUT ${C25_OUT}
   COMMAND ${Python3_EXECUTABLE} tools/gen/c25_translate.py --game pc --roms extracted
-          --cov tools/gen/c25_pc.cov --out gen/pc_c25.c --func pc_c25_exec
+          --cov tools/gen/c25_pc.cov --out gen/pc_c25.c --func pc_c25_exec --split 8
   DEPENDS tools/gen/c25_translate.py tools/gen/c25_pc.cov engine/c25/c71_bios.inc
   WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
   COMMENT "Translating the master DSP program to C")
-set_source_files_properties(gen/pc_c25.c PROPERTIES COMPILE_OPTIONS "-O2;-w")
+set_source_files_properties(${C25_SRC} PROPERTIES COMPILE_OPTIONS "-O2;-w")
 
 add_executable(propcycl
     src/main.c

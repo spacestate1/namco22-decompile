@@ -8,6 +8,7 @@
  *        [--glgate EVERY [DIR]]                          the GL picture at 496x480 against the software one, same frame: per
  *                                                        frame mean error and % identical pixels (DIR: both pictures + a diff)
  *   dev: [--only master|slave] [--env-m FILE] [--env-s FILE] (cs21_trace: replay MAME's environment, tools/t3_run.sh)
+ *        [--script play|test]                           the game's own scripted session (s21_game.script)
  *        [--ipf N] [--slices N] [--stats EVERY] [--coin F] [--start F] [--play F] (headless scripted cabinet)
  * Settings: cs21_controls.cfg; the NVRAM (settings, calibration, high scores) in cs21.nv beside it, interactive runs only.
  */
@@ -18,6 +19,7 @@
 #include "eng_args.h"
 #include "s21_board.h"
 #include "s21_cpu.h"
+#include "s21_game.h"                  /* the game this binary is: Cyber Sled, Starblade (../starblade), ... */
 #ifdef S21_WITH_HOST
 #include "ss22_host.h"
 #include "audio_out.h"
@@ -90,11 +92,9 @@ static void glgate_summary(void)
 }
 static int snd_live;
 static void snd_set_output(bool live) { snd_live = live; }
-static const ss22_host_game game = {
-    .title = "Cyber Sled", .cfg_file = "cs21_controls.cfg", .tag = "CS", .shot_prefix = "cs",
+static ss22_host_game game = {             /* title, files, tag: from the game table, in main() */
     .input_init = s21_input_init, .input_page = s21_input_page, .input_event = s21_input_event,
-    .input_update = s21_input_update, .input_neutral = s21_input_neutral, .snd_set_output = snd_set_output,
-    .extra_page = s21_debug_page,
+    .input_update = s21_input_update, .input_neutral = s21_input_neutral, .snd_set_output = snd_set_output, .hide_pointer = s21_input_hide_pointer,
     .paused_tick = s21_net_paused,                  /* online keepalive while the menu is open (src/link/s21_net.c) */
 };
 /* the sound board makes 48 kHz stereo (src/snd); engine/audio_out.c takes the C352's 85,333 Hz four-channel stream, so it is
@@ -118,6 +118,14 @@ static void audio_frame(void)
     last[0] = in[2 * (n - 1)]; last[1] = in[2 * (n - 1) + 1];
     if (snd_live) eng_audio_push(out, m);
 }
+/* the NVRAM (settings, records) to its file every 10 s when it changed, so a crash or a kill loses little; the rest at exit */
+static void nvram_autosave(void)
+{
+    static uint8_t last[sizeof g_s21.nvram]; static int have, said;
+    if (s21_net_settings_borrowed() || (have && !memcmp(last, g_s21.nvram, sizeof last))) return;
+    if (s21_nvram_save(g_s21_game.nv_file, false)) { memcpy(last, g_s21.nvram, sizeof last); have = 1; }
+    else if (!said) { said = 1; fprintf(stderr, "[cs21] cannot write %s: settings and records will not be saved\n", g_s21_game.nv_file); }
+}
 #endif
 
 extern int g_eng_disp_native_default;
@@ -128,7 +136,7 @@ int main(int argc, char **argv)
     g_eng_disp_native_default = 1;    /* the board is 496x480: draw at the window's size, so the picture is resized once (s21_glutil.c) */
 #endif
 #ifdef S21_WITH_HOST
-    eng_win_startup("cybsled.log");     /* Windows: the program's own folder, the log beside the .exe, real pixel sizes (a no-op elsewhere) */
+    eng_win_startup(g_s21_game.log_file);     /* Windows: the program's own folder, the log beside the .exe, real pixel sizes (a no-op elsewhere) */
     static char *dflt[] = { NULL, "extracted", "--window", NULL };
     if (argc == 1) { dflt[0] = argv[0]; argv = dflt; argc = 3; }   /* no arguments (a double-click, the Windows how-to): play, in a window */
 #endif
@@ -138,7 +146,7 @@ int main(int argc, char **argv)
     }
     const char *romdir = argv[1], *env_m = NULL, *env_s = NULL, *shots = NULL, *glshots = NULL, *glgate_dir = NULL;
     int glshot_every = 0, glshot_w = 496, glshot_h = 480, glgate = 0, gldraw = 0;
-    int coin_f = -1, start_f = -1, play_f = -1;
+    int coin_f = -1, start_f = -1, play_f = -1, script = 0;
     int frames = -1, stats = 0, onlyc = -1, window = 0, scale = 0, fs = 0, every = 60;
     for (int i = 2; i < argc; i++) {
         if (!strcmp(argv[i], "--frames") && i + 1 < argc) frames = atoi(argv[++i]);
@@ -163,6 +171,7 @@ int main(int argc, char **argv)
         else if (!strcmp(argv[i], "--coin") && i + 1 < argc) coin_f = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--start") && i + 1 < argc) start_f = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--play") && i + 1 < argc) play_f = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--script") && i + 1 < argc) { i++; script = !strcmp(argv[i], "test") ? 2 : 1; }
         else { fprintf(stderr, "unknown option %s\n", argv[i]); return 2; }
     }
     if (frames < 0) frames = window ? 0x7FFFFFFF : 600;
@@ -183,9 +192,11 @@ int main(int argc, char **argv)
     { const char *e = getenv("CS_NVRAM");             /* tests: a headless run from a given NVRAM file (read only) */
       if (!window && e && s21_nvram_load(e)) fprintf(stderr, "[cs21] NVRAM from %s (not saved)\n", e); }
     if (window) {
-        if (s21_nvram_load("cs21.nv")) fprintf(stderr, "[cs21] NVRAM from cs21.nv\n");
+        if (s21_nvram_load(g_s21_game.nv_file)) fprintf(stderr, "[cs21] NVRAM from %s\n", g_s21_game.nv_file);
+        game.title = g_s21_game.title; game.cfg_file = g_s21_game.cfg_file; game.tag = g_s21_game.tag; game.shot_prefix = g_s21_game.shot_prefix;
+        if (g_s21_game.debug_page) game.extra_page = s21_debug_page;
         if (!ss22_host_open(&game, scale, fs)) return 1;
-        s21_net_window_init();                      /* the Online page (src/link/s21_net.c): inert until the player connects */
+        if (g_s21_game.link) s21_net_window_init();                      /* the Online page (src/link/s21_net.c): inert until the player connects */
     } else if (glshots || glgate || gldraw) {
         if (glgate) { glshot_w = S21_W; glshot_h = S21_H; }
         if (!eng_gl_open_headless(glshot_w, glshot_h)) return 1;
@@ -220,7 +231,11 @@ int main(int argc, char **argv)
             s21_debug_frame(&in);
             s21_io_set_inputs(&in);
         }
-        if (!window && getenv("CS_FUZZ")) {      /* tests (coverage of the translated 6809 / C68): a seeded random walk over every cabinet
+        if (!window && script && g_s21_game.script) {   /* the game's scripted session, the twin of its MAME script */
+            s21_inputs in; s21_io_default_inputs(&in);
+            g_s21_game.script(f, frames, script == 2, &in);
+            s21_io_set_inputs(&in);
+        } else if (!window && getenv("CS_FUZZ")) {      /* tests (coverage of the translated 6809 / C68): a seeded random walk over every cabinet
                                                     input -- buttons held for random spans, coin / service pulses, levers anywhere, the Test
                                                     switch ON over CS_FUZZ_TEST=from:to (the operator test mode); CS_FUZZ=<seed> */
             static uint32_t rng; static int init, tf = -1, tt = -1, hold_left; static s21_inputs held;
@@ -280,6 +295,7 @@ int main(int argc, char **argv)
             char p[1024]; snprintf(p, sizeof p, "%s/f%05d.ppm", shots, f + 1);
             s21_video_write_ppm(p);
         }
+        if (window && (f + 1) % 600 == 0) nvram_autosave();
         if (window && !ss22_host_frame()) break;
 #endif
         if (stats && (f + 1) % stats == 0)
@@ -291,7 +307,8 @@ int main(int argc, char **argv)
     glgate_summary();
     if (window) {
         s21_net_restore_settings();
-        if (s21_nvram_save("cs21.nv")) fprintf(stderr, "[cs21] NVRAM saved to cs21.nv\n");
+        if (s21_nvram_save(g_s21_game.nv_file, true)) fprintf(stderr, "[cs21] NVRAM saved to %s\n", g_s21_game.nv_file);
+        else fprintf(stderr, "[cs21] NVRAM NOT saved: cannot write %s\n", g_s21_game.nv_file);
         ss22_host_close();
     }
 #endif

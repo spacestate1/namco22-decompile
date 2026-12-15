@@ -26,6 +26,7 @@ where a MAME set has since renamed one (see [docs/ROM_CHECKSUMS.md](docs/ROM_CHE
 | Game | Year | Status | Online play | Game files you need | Linux | Windows |
 |---|---|---|---|---|---|---|
 | **Cyber Sled** | 1993 | Playable; developer test mode, widescreen with the HUD at the edges | **yes**, 2 players ([how](#playing-online)) | `cybsled.zip` + `namcoc67.zip` + `namcoc68.zip` | yes | yes |
+| **Starblade** | 1991 | Playable; mouse, stick or keyboard aiming; 4:3 picture as on the cabinet | no | `starblad.zip` + `namcoc67.zip` + `namcoc68.zip` | yes | yes |
 
 ### System 23
 
@@ -75,6 +76,10 @@ Cyber Sled:
 
 ![Cyber Sled: a battle, in widescreen](docs/images/cybsled-widescreen.png)
 
+Starblade:
+
+![Starblade: the fleet battle over the planet](docs/images/starblade-gameplay.png)
+
 Time Crisis II:
 
 ![Time Crisis II: the first stage's street, in widescreen](docs/images/timecrisis2-gameplay.png)
@@ -104,10 +109,10 @@ Each release on the [Releases page](https://github.com/spacestate1/namco22-decom
 | Package | For | How to install |
 |---|---|---|
 | `namco-2x-systems_VERSION_amd64.deb` | Ubuntu 22.04 or newer, Linux Mint 21 or newer, LMDE 6, Debian 12 or newer | `sudo apt install ./namco-2x-systems_*_amd64.deb` |
-| `PropCycle-x86_64.AppImage`, `RaveRacer-...`, `TokyoWars-...`, `DirtDash-...`, `ArmadilloRacing-...`, `AirCombat22-...`, `TimeCrisis-...`, `AceDriver-...`, `CyberCommando-...`, `RidgeRacer2-...`, `CyberSled-...`, `TimeCrisis2-...`, `CrisisZone-...`, `AnglerKing-...`, `MotocrossGo-...` | **The Steam Deck**, and any 64-bit Linux without installing anything | `chmod +x` the file and run it (on a Deck: Desktop Mode, right-click it > Add to Steam) |
+| `PropCycle-x86_64.AppImage`, `RaveRacer-...`, `TokyoWars-...`, `DirtDash-...`, `ArmadilloRacing-...`, `AirCombat22-...`, `TimeCrisis-...`, `AceDriver-...`, `CyberCommando-...`, `RidgeRacer2-...`, `CyberSled-...`, `Starblade-...`, `TimeCrisis2-...`, `CrisisZone-...`, `AnglerKing-...`, `MotocrossGo-...` | **The Steam Deck**, and any 64-bit Linux without installing anything | `chmod +x` the file and run it (on a Deck: Desktop Mode, right-click it > Add to Steam) |
 | `windows-release-VERSION.zip` | Windows 10 or 11, 64-bit | Unzip it anywhere, put the game zips in its `roms` folder, double-click the game's `.exe` |
 
-On Linux, start a game from the applications menu (or type `propcycle`, `raveracer`, `tokyowars`, `dirtdash`, `armadilloracing`, `aircombat22`, `timecrisis`, `acedriver`, `cybercommando`, `ridgeracer2`, `cybersled`, `timecrisis2`, `crisiszone`, `anglerking` or `motocrossgo`). The first time, it makes the folder
+On Linux, start a game from the applications menu (or type `propcycle`, `raveracer`, `tokyowars`, `dirtdash`, `armadilloracing`, `aircombat22`, `timecrisis`, `acedriver`, `cybercommando`, `ridgeracer2`, `cybersled`, `starblade`, `timecrisis2`, `crisiszone`, `anglerking` or `motocrossgo`). The first time, it makes the folder
 `~/.local/share/namco-2x-systems/<game>/roms`, tells you which zip is missing and copies any it finds in `~/Downloads`. To uninstall: `sudo apt remove namco-2x-systems`
 your game files, settings and scores stay in `~/.local/share/namco-2x-systems/`.
 **Upgrading from 0.6 or older:** the package was called `namco22`; the new one replaces it, and the games keep using your old
@@ -175,6 +180,10 @@ and checked, piece by piece, against the arcade machine running in
   instruction by instruction against MAME's; the five DSP programs, the sound program and the I/O program are turned into
   C when you build, each checked against the interpreter it was made from. The sound chip (YM2151) is this project's own
   code. Online play links two cabinets the way the arcade's own cable did.
+- **Starblade**: the same **System 21** board and the same code as Cyber Sled, with one table and its own controls
+  (`starblade/src/`). Its two 68000 programs (`starblade/gen/sm_lifted.c`, `ss_lifted.c`) were checked instruction by instruction
+  against MAME over 4,500 frames with a game played in them (153 million instructions); its DSP, sound and I/O programs are turned into C when you build, and
+  the 3D records they produce were compared with MAME's, all 453,322 of them.
 - **Time Crisis II**: a Namco **System 23** board (a MIPS main CPU, an H8 sound / sub CPU, an H8 on the gun I/O board). The MIPS
   program is translated to C (`tc2/gen/tc2_lifted_*.c`) and was checked instruction by instruction against MAME's; the two H8
   programs are turned into C when you build. The 3D chips, the text layer, the C352 sound chip and the JVS link are its own code
@@ -233,13 +242,14 @@ acedriver/build.sh ~/Downloads/acedrive.zip ~/Downloads/namcoc74.zip       # Ace
 cybrcomm/build.sh ~/Downloads/cybrcomm.zip ~/Downloads/namcoc74.zip        # Cyber Commando
 ridgera2/build.sh ~/Downloads/ridgera2.zip ~/Downloads/namcoc74.zip        # Ridge Racer 2
 cybsled/build.sh ~/Downloads/cybsled.zip ~/Downloads/namcoc67.zip ~/Downloads/namcoc68.zip   # Cyber Sled
+starblade/build.sh ~/Downloads/starblad.zip ~/Downloads/namcoc67.zip ~/Downloads/namcoc68.zip   # Starblade
 tc2/build.sh ~/Downloads/timecrs2.zip                                                    # Time Crisis 2 (then tc2/launch.sh)
 crszone/build.sh ~/Downloads/crszone.zip                                                 # Crisis Zone (then crszone/launch.sh)
 aking/build.sh ~/Downloads/aking.zip                                                     # Angler King (then aking/launch.sh)
 motoxgo/build.sh ~/Downloads/motoxgo.zip                                                 # Motocross Go! (then motoxgo/launch.sh)
 ```
 
-Rave Racer's, Tokyo Wars', Dirt Dash's, Armadillo Racing's, Time Crisis', Ace Driver's, Cyber Commando's, Ridge Racer 2's and Cyber Sled's first builds take a few minutes
+Rave Racer's, Tokyo Wars', Dirt Dash's, Armadillo Racing's, Time Crisis', Ace Driver's, Cyber Commando's, Ridge Racer 2's, Cyber Sled's and Starblade's first builds take a few minutes
 (Cyber Commando's needs about 4.5 GB of free memory; give Ridge Racer 2 the same, or build it with `JOBS=1`).
 
 Then play:
@@ -256,6 +266,7 @@ Then play:
 ./launch.sh cc        # Cyber Commando
 ./launch.sh r2        # Ridge Racer 2
 ./launch.sh cs        # Cyber Sled
+./launch.sh sb        # Starblade (the mouse aims)
 ./launch.sh           # the list of games and options
 ```
 
@@ -270,8 +281,8 @@ All the games run on Windows. The Windows version is built from Linux. Type:
 This makes a `windows-release` folder. Copy it to the Windows computer.
 Put the game files in its `roms` folder: `propcycl.zip` for Prop Cycle,
 `raverace.zip` and `namcoc74.zip` for Rave Racer, `tokyowar.zip` for Tokyo
-Wars, `dirtdash.zip` for Dirt Dash, `adillor.zip` for Armadillo Racing, `airco22b.zip` for Air Combat 22, `timecris.zip` for Time Crisis, `acedrive.zip` and `namcoc74.zip` for Ace Driver, `cybrcomm.zip` and `namcoc74.zip` for Cyber Commando, `ridgera2.zip` and `namcoc74.zip` for Ridge Racer 2, `cybsled.zip`, `namcoc67.zip` and `namcoc68.zip` for Cyber Sled, `timecrs2.zip` for Time Crisis II, `crszone.zip` for Crisis Zone, `aking.zip` for Angler King, `motoxgo.zip` for Motocross Go!.
-Then double-click **PropCycle.exe**, **RaveRacer.exe**, **TokyoWars.exe**, **DirtDash.exe**, **ArmadilloRacing.exe**, **AirCombat22.exe**, **TimeCrisis.exe**, **AceDriver.exe**, **CyberCommando.exe**, **RidgeRacer2.exe**, **CyberSled.exe**, **TimeCrisis2.exe**, **CrisisZone.exe**, **AnglerKing.exe** or **MotocrossGo.exe**.
+Wars, `dirtdash.zip` for Dirt Dash, `adillor.zip` for Armadillo Racing, `airco22b.zip` for Air Combat 22, `timecris.zip` for Time Crisis, `acedrive.zip` and `namcoc74.zip` for Ace Driver, `cybrcomm.zip` and `namcoc74.zip` for Cyber Commando, `ridgera2.zip` and `namcoc74.zip` for Ridge Racer 2, `cybsled.zip`, `namcoc67.zip` and `namcoc68.zip` for Cyber Sled, `starblad.zip` and the same two for Starblade, `timecrs2.zip` for Time Crisis II, `crszone.zip` for Crisis Zone, `aking.zip` for Angler King, `motoxgo.zip` for Motocross Go!.
+Then double-click **PropCycle.exe**, **RaveRacer.exe**, **TokyoWars.exe**, **DirtDash.exe**, **ArmadilloRacing.exe**, **AirCombat22.exe**, **TimeCrisis.exe**, **AceDriver.exe**, **CyberCommando.exe**, **RidgeRacer2.exe**, **CyberSled.exe**, **Starblade.exe**, **TimeCrisis2.exe**, **CrisisZone.exe**, **AnglerKing.exe** or **MotocrossGo.exe**.
 
 Building on Windows itself, and what in the code is there for Windows only:
 [docs/WINDOWS.md](docs/WINDOWS.md).
@@ -415,6 +426,12 @@ a server, then Ready / Start battle in the lobby -- the two machines restart lin
 takes over ("WAITING FOR YOUR OPPONENT"); T opens the chat during play. Settings live in `cybsled/cs21_controls.cfg`, the operator
 settings and high scores in `cybsled/cs21.nv`.
 
+**Starblade.** A space shooter on rails: you are the gunner. `5` coin (a game costs two), `1` / Enter start. The **mouse** moves
+the sight and its buttons fire; the arrow keys and a pad's left stick aim too, and Left Ctrl, `Z`, `Space` or A / RT fire. Shoot
+down enemy shots before they reach your shield. `F2` test mode, `9` service, `Esc` menu; **Controls** has every key, the mouse on / off, the
+stick's sensitivity and its up / down direction. Settings live in `starblade/starblade_controls.cfg`, the operator settings and high
+scores in `starblade/starblade.nv`.
+
 #### Two sticks (Cyber Sled and Cyber Commando)
 
 Both cabinets have two sticks, and **Esc -> Controls** binds every part of them: each stick's **up, down, left and right**
@@ -528,7 +545,7 @@ e.g. `TimeCrisis2.exe --set widescreen=1 --fullscreen`.
 - **"can't be used"**: the zip is the wrong game or version (compare your files with
   [docs/ROM_CHECKSUMS.md](docs/ROM_CHECKSUMS.md)). Prop Cycle
   needs the one called `propcycl`; Rave Racer needs `raverace` and
-  `namcoc74`; Tokyo Wars needs `tokyowar`; Dirt Dash needs `dirtdash`; Armadillo Racing needs `adillor` (World, AM2 Ver.A); Time Crisis needs `timecris` (World, TS2 Ver.B); Ace Driver needs `acedrive` (World, AD2) and `namcoc74`; Cyber Commando needs `cybrcomm` (Japan, CY1) and `namcoc74`; Ridge Racer 2 needs `ridgera2` (World, RRS2) and `namcoc74`; Cyber Sled needs `cybsled` (World, CY2), `namcoc67` and `namcoc68`; Time Crisis II needs `timecrs2` (US, TSS3 Ver.B); Crisis Zone needs `crszone` (World, CSZO4 Ver.B); Angler King needs `aking` (Japan, AG1 Ver.A).
+  `namcoc74`; Tokyo Wars needs `tokyowar`; Dirt Dash needs `dirtdash`; Armadillo Racing needs `adillor` (World, AM2 Ver.A); Time Crisis needs `timecris` (World, TS2 Ver.B); Ace Driver needs `acedrive` (World, AD2) and `namcoc74`; Cyber Commando needs `cybrcomm` (Japan, CY1) and `namcoc74`; Ridge Racer 2 needs `ridgera2` (World, RRS2) and `namcoc74`; Cyber Sled needs `cybsled` (World, CY2), `namcoc67` and `namcoc68`; Starblade needs `starblad` (World, ST2) and the same two; Time Crisis II needs `timecrs2` (US, TSS3 Ver.B); Crisis Zone needs `crszone` (World, CSZO4 Ver.B); Angler King needs `aking` (Japan, AG1 Ver.A).
 - **"still missing dt2vera.1"** (Dirt Dash): the program chips `dt2vera.1` and `dt2vera.2` were not found
   in `dirtdash.zip`. They can be at the top of the zip, in a `dirtdasha/` folder or in any other folder, or
   in a separate `dirtdasha.zip` beside it. If the message says the chip "cannot be used", it says why (wrong
@@ -536,7 +553,7 @@ e.g. `TimeCrisis2.exe --set widescreen=1 --fullscreen`.
 - **"c71.bin is missing"**: that message is from an older version. The DSP's BIOS is built in now, so
   `c71.bin` and `namcoc71.zip` are not needed; update to a current build.
 - **Black or white screen**: update your graphics driver.
-- **Slow, or the picture stutters.** Open the game's log (`raveracer.log`, `tokyowar.log`, `dirtdash.log`, `adillor.log`, `timecris.log`, `acedriver.log`, `cybrcomm.log`, `ridgeracer2.log`, `tc2.log` (on Windows also Crisis Zone's and Angler King's), `crszone.log`, `aking.log`,
+- **Slow, or the picture stutters.** Open the game's log (`raveracer.log`, `tokyowar.log`, `dirtdash.log`, `adillor.log`, `timecris.log`, `acedriver.log`, `cybrcomm.log`, `ridgeracer2.log`, `starblade.log`, `tc2.log` (on Windows also Crisis Zone's and Angler King's), `crszone.log`, `aking.log`,
   `propcycl.log` beside the `.exe` on Windows; the terminal window on Linux) and look at these lines:
   - `[HOST] OpenGL: ...` (Prop Cycle: `OpenGL: ...`) names the graphics chip the game is using. It should be
     your graphics card, for example *NVIDIA GeForce RTX 3050 Ti*. If a laptop with **two** graphics chips shows the

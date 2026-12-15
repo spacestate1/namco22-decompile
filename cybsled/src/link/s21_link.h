@@ -87,5 +87,6 @@ void   s21_link_net_poll_on(void);                       /* s21_net.c: the frame
 #define S21_NET_FRAME 432                                /* 1 + 4 packets x (1 + 94 + 12): a frame carries <= 2 in a two-cabinet ring */
 void   s21_net_window_init(void);                        /* after ss22_host_open: eng_net_init + the Online menu page */
 void   s21_net_restore_settings(void);               /* before saving cs21.nv: the cabinet's own FREE PLAY back (a session sets it) */
+bool   s21_net_settings_borrowed(void);              /* a session has changed the NVRAM: it must not be written to the file now */
 void   s21_net_paused(void);                             /* the host's menu/pause loop: keepalive */                         
 #endif

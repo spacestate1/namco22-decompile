@@ -19,6 +19,7 @@
 #   ./launch.sh cc           Cyber Commando (add a number for the window size: cc 3)
 #   ./launch.sh r2           Ridge Racer 2 (add a number for the window size: r2 3)
 #   ./launch.sh cs           Cyber Sled (add a number for the window size: cs 2)
+#   ./launch.sh sb           Starblade (add a number for the window size: sb 2) -- the mouse aims
 #
 # Prop Cycle keys:  5 coin, Enter start, arrow keys steer, Space pedal,
 #                   P pause, Esc menu, F12 picture.
@@ -45,6 +46,8 @@
 #                   Pad: left stick steer, A gas, B brake, shoulders shift, Back coin, Start or R3 menu.
 # Cyber Sled keys:  5 coin, 1/Enter start, arrow keys drive, E/D/S/F + I/K/J/L the two levers, Z gun, X missile,
 #                   C view, F2 test switch, Esc menu (Online: play against a friend), F12 picture.
+# Starblade keys:   5 coin (a game costs two), 1/Enter start, the mouse / arrow keys / left stick aim, mouse buttons / Left Ctrl / Z /
+#                   Space fire, F2 test switch, Esc menu, F12 picture.
 
 # THE PLAY OPTIONS (GitHub #85): when every argument is one of these the game starts in its window with them -- a window-scale
 # number, --fullscreen, --set KEY=VALUE (any line of the game's settings file, this run only). Anything else passes to the program.
@@ -212,7 +215,22 @@ case "$game" in
         fi
         exec ./build/cs21 extracted "$@"
         ;;
+    sb|starblade|starblad)
+        if [ ! -f starblade/build/CMakeCache.txt ]; then
+            echo "Starblade is not built yet. Run:  starblade/build.sh /path/to/starblad.zip /path/to/namcoc67.zip /path/to/namcoc68.zip"; exit 1
+        fi
+        # its runtime is Cyber Sled's (cybsled/src), so that is watched too; one file at a time (-j1), as for Cyber Sled
+        if [ ! -x starblade/build/starblade ] || [ -n "$(find starblade/src starblade/CMakeLists.txt cybsled/src cybsled/s21.cmake -newer starblade/build/starblade -print -quit 2>/dev/null)" ]; then
+            echo "Rebuilding..."
+            cmake --build starblade/build --target starblade -j1 >/dev/null
+        fi
+        cd starblade
+        if play_args "$@"; then
+            exec ./build/starblade extracted --window $SCALE ${PARGS[@]+"${PARGS[@]}"}
+        fi
+        exec ./build/starblade extracted "$@"
+        ;;
     *)
-        sed -n '2,42p' "$0" | sed 's/^# \?//'
+        sed -n '2,45p' "$0" | sed 's/^# \?//'
         ;;
 esac

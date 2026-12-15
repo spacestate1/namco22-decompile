@@ -198,6 +198,20 @@ It checks all 30 chip files by name, size and CRC and copies them into `cybsled/
 do this themselves the first time the game starts, from the three zips in the game's `roms` folder. The first build compiles the two
 68000 programs one at a time (about 3 GB of RAM for the larger). Compare your files with [ROM_CHECKSUMS.md](ROM_CHECKSUMS.md).
 
+## Starblade
+
+Starblade (Namco System 21) needs three MAME sets: `starblad.zip` (Starblade, World ST2) and the two Cyber Sled uses, `namcoc67.zip` and
+`namcoc68.zip`. Give them to the build script:
+
+```bash
+starblade/build.sh /path/to/starblad.zip /path/to/namcoc67.zip /path/to/namcoc68.zip
+```
+
+It checks every chip file by name, size and CRC and copies them into `starblade/extracted/`; the two 68000 programs are the chip pairs
+`st2_mpu.mpru` / `st2_mpl.mprl` (master) and `st1-sp-u.bin` / `st1-sp-l.bin` (slave). An older zip without `starblad.nv` (MAME's default
+settings file) works too: the game writes its own defaults. The installed packages and the Windows version unpack the zips themselves the
+first time the game starts, from the game's `roms` folder. Compare your files with [ROM_CHECKSUMS.md](ROM_CHECKSUMS.md).
+
 ## Time Crisis II
 
 Time Crisis II (Namco System 23) needs one MAME set: `timecrs2.zip` (US, TSS3 Ver.B). Give it to the build script:

@@ -7,597 +7,6 @@ int rd_hook(uint32_t ep);
 extern int rd_stop_on;
 int rd_jump_stop(uint32_t t, uint32_t at);   /* src/rd: stop a checked run at its tail jump */
 
-/* ---- FUN_0002e76c @ 0x02E76C ---- */
-void L_2E76C_at(uint32_t pc_)
-{
-  uint64_t uf200 = 0;
-  uint64_t uf300 = 0;
-  uint64_t u10400 = 0;
-  uint64_t u10500 = 0;
-  uint64_t u49b00 = 0;
-  uint64_t u49c00 = 0;
-  if (pc_ == 0x2E76CU && rd_on && rd_hook(0x2E76CU)) return;
-resume_:
-  switch (pc_) {
-  case 0x2E76CU: goto A_2E76C;
-  case 0x2E776U: goto A_2E776;
-  case 0x2E77CU: goto A_2E77C;
-  case 0x2E784U: goto A_2E784;
-  default: rr_jump(pc_, pc_); return;   /* another function owns it */
-  }
-A_2E76C: RR_INS(0x2E76CU); /* move.l #0xf0,(0x00e10048).l */
-  P_2E76C_0: u49c00 = (0xF0ULL) & 0xFFFFFFFFULL;
-  P_2E76C_1: MWR4(0xE10048U, (u49c00 & 0xFFFFFFFFULL));
-  P_2E76C_2: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_2E76C_3: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_2E76C_4: RS1(0x46, 0x0ULL);
-  P_2E76C_5: RS1(0x47, 0x0ULL);
-  A_END_2E76C: ;
-A_2E776: RR_INS(0x2E776U); /* move.w #0x4,(-0x5a86,A6) */
-  P_2E776_0: u49b00 = (0x4ULL) & 0xFFFFULL;
-  P_2E776_1: u10400 = (RG4(0x38) + 0xFFFFA57AULL) & 0xFFFFFFFFULL;
-  P_2E776_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E776_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E776_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E776_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E776_6: RS1(0x46, 0x0ULL);
-  P_2E776_7: RS1(0x47, 0x0ULL);
-  A_END_2E776: ;
-A_2E77C: RR_INS(0x2E77CU); /* move.l #0x2e786,(0x6,A5) */
-  P_2E77C_0: u49c00 = (0x2E786ULL) & 0xFFFFFFFFULL;
-  P_2E77C_1: uf200 = (RG4(0x34) + 0x6ULL) & 0xFFFFFFFFULL;
-  P_2E77C_2: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_2E77C_3: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_2E77C_4: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_2E77C_5: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_2E77C_6: RS1(0x46, 0x0ULL);
-  P_2E77C_7: RS1(0x47, 0x0ULL);
-  A_END_2E77C: ;
-A_2E784: RR_INS(0x2E784U); /* rts */
-  P_2E784_0: RS4(0x50, (uint64_t)MRD4((uint32_t)RG4(0x3C)));
-  P_2E784_1: RS4(0x3C, RG4(0x3C) + 0x4ULL);
-  P_2E784_2: { uint32_t t_ = (uint32_t)RG4(0x50); if (rr_return(t_)) return; RR_POLL(); if (t_ >= 0x2E76CU && t_ <= 0x2E784U) { pc_ = t_; goto resume_; } rr_jump(t_, 0x2E784U); return; }
-  A_END_2E784: ;
-  if (rd_stop_on && rd_jump_stop(0x2E786U, 0x2E784U)) return;
-  L_2E786(); return;
-}
-
-/* ---- FUN_0002e786 @ 0x02E786 ---- */
-void L_2E786_at(uint32_t pc_)
-{
-  if (pc_ == 0x2E786U && rd_on && rd_hook(0x2E786U)) return;
-resume_:
-  switch (pc_) {
-  case 0x2E786U: goto A_2E786;
-  default: rr_jump(pc_, pc_); return;   /* another function owns it */
-  }
-A_2E786: RR_INS(0x2E786U); /* rts */
-  P_2E786_0: RS4(0x50, (uint64_t)MRD4((uint32_t)RG4(0x3C)));
-  P_2E786_1: RS4(0x3C, RG4(0x3C) + 0x4ULL);
-  P_2E786_2: { uint32_t t_ = (uint32_t)RG4(0x50); if (rr_return(t_)) return; RR_POLL(); if (t_ >= 0x2E786U && t_ <= 0x2E786U) { pc_ = t_; goto resume_; } rr_jump(t_, 0x2E786U); return; }
-  A_END_2E786: ;
-  rr_trap(0x2E786U, 0x2E788U, "fell off function end");
-}
-
-/* ---- FUN_0002e894 @ 0x02E894 ---- */
-void L_2E894_at(uint32_t pc_)
-{
-  uint64_t ua500 = 0;
-  uint64_t ua600 = 0;
-  uint64_t uf200 = 0;
-  uint64_t uf300 = 0;
-  uint64_t u10400 = 0;
-  uint64_t u10500 = 0;
-  uint64_t u49b00 = 0;
-  uint64_t u49c00 = 0;
-  if (pc_ == 0x2E894U && rd_on && rd_hook(0x2E894U)) return;
-resume_:
-  switch (pc_) {
-  case 0x2E894U: goto A_2E894;
-  case 0x2E89AU: goto A_2E89A;
-  case 0x2E8A0U: goto A_2E8A0;
-  case 0x2E8A6U: goto A_2E8A6;
-  case 0x2E8AAU: goto A_2E8AA;
-  case 0x2E8B0U: goto A_2E8B0;
-  case 0x2E8B6U: goto A_2E8B6;
-  default: rr_jump(pc_, pc_); return;   /* another function owns it */
-  }
-A_2E894: RR_INS(0x2E894U); /* move.w #0x2,(-0x5a86,A6) */
-  P_2E894_0: u49b00 = (0x2ULL) & 0xFFFFULL;
-  P_2E894_1: u10400 = (RG4(0x38) + 0xFFFFA57AULL) & 0xFFFFFFFFULL;
-  P_2E894_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E894_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E894_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E894_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E894_6: RS1(0x46, 0x0ULL);
-  P_2E894_7: RS1(0x47, 0x0ULL);
-  A_END_2E894: ;
-A_2E89A: RR_INS(0x2E89AU); /* move.w #0xf,(-0x5a82,A6) */
-  P_2E89A_0: u49b00 = (0xFULL) & 0xFFFFULL;
-  P_2E89A_1: u10400 = (RG4(0x38) + 0xFFFFA57EULL) & 0xFFFFFFFFULL;
-  P_2E89A_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E89A_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E89A_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E89A_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E89A_6: RS1(0x46, 0x0ULL);
-  P_2E89A_7: RS1(0x47, 0x0ULL);
-  A_END_2E89A: ;
-A_2E8A0: RR_INS(0x2E8A0U); /* move.w #0x8,(-0x5a80,A6) */
-  P_2E8A0_0: u49b00 = (0x8ULL) & 0xFFFFULL;
-  P_2E8A0_1: u10400 = (RG4(0x38) + 0xFFFFA580ULL) & 0xFFFFFFFFULL;
-  P_2E8A0_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8A0_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E8A0_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E8A0_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E8A0_6: RS1(0x46, 0x0ULL);
-  P_2E8A0_7: RS1(0x47, 0x0ULL);
-  A_END_2E8A0: ;
-A_2E8A6: RR_INS(0x2E8A6U); /* clr.w (-0x59a6,A6) */
-  P_2E8A6_0: ua500 = (RG4(0x38) + 0xFFFFA65AULL) & 0xFFFFFFFFULL;
-  P_2E8A6_1: ua600 = (0x0ULL) & 0xFFFFULL;
-  P_2E8A6_2: MWR2((uint32_t)(ua500 & 0xFFFFFFFFULL), (ua600 & 0xFFFFULL));
-  P_2E8A6_3: RS1(0x44, 0x0ULL);
-  P_2E8A6_4: RS1(0x45, 0x1ULL);
-  P_2E8A6_5: RS1(0x46, 0x0ULL);
-  P_2E8A6_6: RS1(0x47, 0x0ULL);
-  A_END_2E8A6: ;
-A_2E8AA: RR_INS(0x2E8AAU); /* move.w #0x3c,(-0x59a4,A6) */
-  P_2E8AA_0: u49b00 = (0x3CULL) & 0xFFFFULL;
-  P_2E8AA_1: u10400 = (RG4(0x38) + 0xFFFFA65CULL) & 0xFFFFFFFFULL;
-  P_2E8AA_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8AA_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E8AA_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E8AA_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E8AA_6: RS1(0x46, 0x0ULL);
-  P_2E8AA_7: RS1(0x47, 0x0ULL);
-  A_END_2E8AA: ;
-A_2E8B0: RR_INS(0x2E8B0U); /* move.w #0x12c,(0x4,A5) */
-  P_2E8B0_0: u49b00 = (0x12CULL) & 0xFFFFULL;
-  P_2E8B0_1: u10400 = (RG4(0x34) + 0x4ULL) & 0xFFFFFFFFULL;
-  P_2E8B0_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8B0_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E8B0_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E8B0_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E8B0_6: RS1(0x46, 0x0ULL);
-  P_2E8B0_7: RS1(0x47, 0x0ULL);
-  A_END_2E8B0: ;
-A_2E8B6: RR_INS(0x2E8B6U); /* move.l #0x2e8be,(0x6,A5) */
-  P_2E8B6_0: u49c00 = (0x2E8BEULL) & 0xFFFFFFFFULL;
-  P_2E8B6_1: uf200 = (RG4(0x34) + 0x6ULL) & 0xFFFFFFFFULL;
-  P_2E8B6_2: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_2E8B6_3: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_2E8B6_4: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_2E8B6_5: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_2E8B6_6: RS1(0x46, 0x0ULL);
-  P_2E8B6_7: RS1(0x47, 0x0ULL);
-  A_END_2E8B6: ;
-  if (rd_stop_on && rd_jump_stop(0x2E8BEU, 0x2E8B6U)) return;
-  L_2E8BE(); return;
-}
-
-/* ---- FUN_0002e8be @ 0x02E8BE ---- */
-void L_2E8BE_at(uint32_t pc_)
-{
-  uint64_t ua500 = 0;
-  uint64_t ua600 = 0;
-  uint64_t uf200 = 0;
-  uint64_t uf300 = 0;
-  uint64_t u10400 = 0;
-  uint64_t u10500 = 0;
-  uint64_t u15100 = 0;
-  uint64_t u15300 = 0;
-  uint64_t u17500 = 0;
-  uint64_t u17600 = 0;
-  uint64_t u17800 = 0;
-  uint64_t u49b00 = 0;
-  uint64_t u49c00 = 0;
-  if (pc_ == 0x2E8BEU && rd_on && rd_hook(0x2E8BEU)) return;
-resume_:
-  switch (pc_) {
-  case 0x2E8BEU: goto A_2E8BE;
-  case 0x2E8C4U: goto A_2E8C4;
-  case 0x2E8C8U: goto A_2E8C8;
-  case 0x2E8CAU: goto A_2E8CA;
-  case 0x2E8CCU: goto A_2E8CC;
-  case 0x2E8D2U: goto A_2E8D2;
-  case 0x2E8D8U: goto A_2E8D8;
-  case 0x2E8DEU: goto A_2E8DE;
-  case 0x2E8E4U: goto A_2E8E4;
-  case 0x2E8EAU: goto A_2E8EA;
-  case 0x2E8F0U: goto A_2E8F0;
-  case 0x2E8F6U: goto A_2E8F6;
-  case 0x2E8FCU: goto A_2E8FC;
-  case 0x2E902U: goto A_2E902;
-  case 0x2E90AU: goto A_2E90A;
-  case 0x2E912U: goto A_2E912;
-  case 0x2E91AU: goto A_2E91A;
-  case 0x2E922U: goto A_2E922;
-  case 0x2E92AU: goto A_2E92A;
-  case 0x2E932U: goto A_2E932;
-  case 0x2E938U: goto A_2E938;
-  case 0x2E93EU: goto A_2E93E;
-  case 0x2E944U: goto A_2E944;
-  case 0x2E94CU: goto A_2E94C;
-  default: rr_jump(pc_, pc_); return;   /* another function owns it */
-  }
-A_2E8BE: RR_INS(0x2E8BEU); /* jsr 0x00036d68.l */
-  P_2E8BE_0: RS4(0x3C, RG4(0x3C) - 0x4ULL);
-  P_2E8BE_1: MWR4((uint32_t)RG4(0x3C), 0x2E8C4ULL);
-  P_2E8BE_2: { int j_ = rr_call_push(0x2E8C4U); RR_POLL(); L_36D68(); if (rr_after_call(j_)) return; if (rr_ret_to >= 0x2E8BEU && rr_ret_to <= 0x2E94CU) { pc_ = rr_ret_to; goto resume_; } rr_jump(rr_ret_to, 0x2E8BEU); return; }
-  A_END_2E8BE: ;
-A_2E8C4: RR_INS(0x2E8C4U); /* subq.w #0x1,(0x4,A5) */
-  P_2E8C4_0: ua500 = (RG4(0x34) + 0x4ULL) & 0xFFFFFFFFULL;
-  P_2E8C4_1: u17500 = (0x1ULL) & 0xFFFFULL;
-  P_2E8C4_2: ua600 = ((uint64_t)MRD2((uint32_t)(ua500 & 0xFFFFFFFFULL))) & 0xFFFFULL;
-  P_2E8C4_3: u17600 = ((ua600 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8C4_4: RS1(0x47, ((u17600 & 0xFFFFULL) < (u17500 & 0xFFFFULL)));
-  P_2E8C4_5: RS1(0x46, SBORROW((u17600 & 0xFFFFULL), (u17500 & 0xFFFFULL), 2));
-  P_2E8C4_6: RS1(0x43, RG1(0x47));
-  P_2E8C4_7: u17800 = ((u17600 & 0xFFFFULL) - (u17500 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8C4_8: ua600 = ((u17800 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8C4_9: MWR2((uint32_t)(ua500 & 0xFFFFFFFFULL), (ua600 & 0xFFFFULL));
-  P_2E8C4_10: RS1(0x44, (SX2((u17800 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E8C4_11: RS1(0x45, ((u17800 & 0xFFFFULL) == 0x0ULL));
-  A_END_2E8C4: ;
-A_2E8C8: RR_INS(0x2E8C8U); /* ble.b 0x0002e8cc */
-  P_2E8C8_0: u15100 = ((RG1(0x46) != RG1(0x44))) & 0xFFULL;
-  P_2E8C8_1: u15300 = (RG1(0x45) | (u15100 & 0xFFULL)) & 0xFFULL;
-  P_2E8C8_2: if ((u15300 & 0xFFULL)) { goto A_2E8CC; }
-  A_END_2E8C8: ;
-A_2E8CA: RR_INS(0x2E8CAU); /* rts */
-  P_2E8CA_0: RS4(0x50, (uint64_t)MRD4((uint32_t)RG4(0x3C)));
-  P_2E8CA_1: RS4(0x3C, RG4(0x3C) + 0x4ULL);
-  P_2E8CA_2: { uint32_t t_ = (uint32_t)RG4(0x50); if (rr_return(t_)) return; RR_POLL(); if (t_ >= 0x2E8BEU && t_ <= 0x2E94CU) { pc_ = t_; goto resume_; } rr_jump(t_, 0x2E8CAU); return; }
-  A_END_2E8CA: ;
-A_2E8CC: RR_INS(0x2E8CCU); /* move.w #0x5,(-0x5a86,A6) */
-  P_2E8CC_0: u49b00 = (0x5ULL) & 0xFFFFULL;
-  P_2E8CC_1: u10400 = (RG4(0x38) + 0xFFFFA57AULL) & 0xFFFFFFFFULL;
-  P_2E8CC_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8CC_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E8CC_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E8CC_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E8CC_6: RS1(0x46, 0x0ULL);
-  P_2E8CC_7: RS1(0x47, 0x0ULL);
-  A_END_2E8CC: ;
-A_2E8D2: RR_INS(0x2E8D2U); /* move.w #0x8,(-0x5a82,A6) */
-  P_2E8D2_0: u49b00 = (0x8ULL) & 0xFFFFULL;
-  P_2E8D2_1: u10400 = (RG4(0x38) + 0xFFFFA57EULL) & 0xFFFFFFFFULL;
-  P_2E8D2_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8D2_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E8D2_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E8D2_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E8D2_6: RS1(0x46, 0x0ULL);
-  P_2E8D2_7: RS1(0x47, 0x0ULL);
-  A_END_2E8D2: ;
-A_2E8D8: RR_INS(0x2E8D8U); /* move.w #0x9,(-0x5a80,A6) */
-  P_2E8D8_0: u49b00 = (0x9ULL) & 0xFFFFULL;
-  P_2E8D8_1: u10400 = (RG4(0x38) + 0xFFFFA580ULL) & 0xFFFFFFFFULL;
-  P_2E8D8_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8D8_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E8D8_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E8D8_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E8D8_6: RS1(0x46, 0x0ULL);
-  P_2E8D8_7: RS1(0x47, 0x0ULL);
-  A_END_2E8D8: ;
-A_2E8DE: RR_INS(0x2E8DEU); /* move.w #0x0,(-0x59b6,A6) */
-  P_2E8DE_0: u49b00 = (0x0ULL) & 0xFFFFULL;
-  P_2E8DE_1: u10400 = (RG4(0x38) + 0xFFFFA64AULL) & 0xFFFFFFFFULL;
-  P_2E8DE_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8DE_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E8DE_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E8DE_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E8DE_6: RS1(0x46, 0x0ULL);
-  P_2E8DE_7: RS1(0x47, 0x0ULL);
-  A_END_2E8DE: ;
-A_2E8E4: RR_INS(0x2E8E4U); /* move.w #0x6,(-0x59b4,A6) */
-  P_2E8E4_0: u49b00 = (0x6ULL) & 0xFFFFULL;
-  P_2E8E4_1: u10400 = (RG4(0x38) + 0xFFFFA64CULL) & 0xFFFFFFFFULL;
-  P_2E8E4_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8E4_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E8E4_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E8E4_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E8E4_6: RS1(0x46, 0x0ULL);
-  P_2E8E4_7: RS1(0x47, 0x0ULL);
-  A_END_2E8E4: ;
-A_2E8EA: RR_INS(0x2E8EAU); /* move.w #0x6,(-0x59b2,A6) */
-  P_2E8EA_0: u49b00 = (0x6ULL) & 0xFFFFULL;
-  P_2E8EA_1: u10400 = (RG4(0x38) + 0xFFFFA64EULL) & 0xFFFFFFFFULL;
-  P_2E8EA_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8EA_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E8EA_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E8EA_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E8EA_6: RS1(0x46, 0x0ULL);
-  P_2E8EA_7: RS1(0x47, 0x0ULL);
-  A_END_2E8EA: ;
-A_2E8F0: RR_INS(0x2E8F0U); /* move.w #0x0,(-0x59b0,A6) */
-  P_2E8F0_0: u49b00 = (0x0ULL) & 0xFFFFULL;
-  P_2E8F0_1: u10400 = (RG4(0x38) + 0xFFFFA650ULL) & 0xFFFFFFFFULL;
-  P_2E8F0_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8F0_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E8F0_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E8F0_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E8F0_6: RS1(0x46, 0x0ULL);
-  P_2E8F0_7: RS1(0x47, 0x0ULL);
-  A_END_2E8F0: ;
-A_2E8F6: RR_INS(0x2E8F6U); /* move.w #0x3,(-0x59ae,A6) */
-  P_2E8F6_0: u49b00 = (0x3ULL) & 0xFFFFULL;
-  P_2E8F6_1: u10400 = (RG4(0x38) + 0xFFFFA652ULL) & 0xFFFFFFFFULL;
-  P_2E8F6_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8F6_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E8F6_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E8F6_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E8F6_6: RS1(0x46, 0x0ULL);
-  P_2E8F6_7: RS1(0x47, 0x0ULL);
-  A_END_2E8F6: ;
-A_2E8FC: RR_INS(0x2E8FCU); /* move.w #0x3,(-0x59ac,A6) */
-  P_2E8FC_0: u49b00 = (0x3ULL) & 0xFFFFULL;
-  P_2E8FC_1: u10400 = (RG4(0x38) + 0xFFFFA654ULL) & 0xFFFFFFFFULL;
-  P_2E8FC_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E8FC_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E8FC_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E8FC_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E8FC_6: RS1(0x46, 0x0ULL);
-  P_2E8FC_7: RS1(0x47, 0x0ULL);
-  A_END_2E8FC: ;
-A_2E902: RR_INS(0x2E902U); /* move.l #0x0,(-0x59f4,A6) */
-  P_2E902_0: u49c00 = (0x0ULL) & 0xFFFFFFFFULL;
-  P_2E902_1: uf200 = (RG4(0x38) + 0xFFFFA60CULL) & 0xFFFFFFFFULL;
-  P_2E902_2: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_2E902_3: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_2E902_4: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_2E902_5: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_2E902_6: RS1(0x46, 0x0ULL);
-  P_2E902_7: RS1(0x47, 0x0ULL);
-  A_END_2E902: ;
-A_2E90A: RR_INS(0x2E90AU); /* move.l #0x2710,(-0x59f0,A6) */
-  P_2E90A_0: u49c00 = (0x2710ULL) & 0xFFFFFFFFULL;
-  P_2E90A_1: uf200 = (RG4(0x38) + 0xFFFFA610ULL) & 0xFFFFFFFFULL;
-  P_2E90A_2: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_2E90A_3: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_2E90A_4: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_2E90A_5: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_2E90A_6: RS1(0x46, 0x0ULL);
-  P_2E90A_7: RS1(0x47, 0x0ULL);
-  A_END_2E90A: ;
-A_2E912: RR_INS(0x2E912U); /* move.l #-0x13880,(-0x59ec,A6) */
-  P_2E912_0: u49c00 = (0xFFFEC780ULL) & 0xFFFFFFFFULL;
-  P_2E912_1: uf200 = (RG4(0x38) + 0xFFFFA614ULL) & 0xFFFFFFFFULL;
-  P_2E912_2: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_2E912_3: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_2E912_4: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_2E912_5: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_2E912_6: RS1(0x46, 0x0ULL);
-  P_2E912_7: RS1(0x47, 0x0ULL);
-  A_END_2E912: ;
-A_2E91A: RR_INS(0x2E91AU); /* move.l #0x0,(-0x5a12,A6) */
-  P_2E91A_0: u49c00 = (0x0ULL) & 0xFFFFFFFFULL;
-  P_2E91A_1: uf200 = (RG4(0x38) + 0xFFFFA5EEULL) & 0xFFFFFFFFULL;
-  P_2E91A_2: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_2E91A_3: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_2E91A_4: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_2E91A_5: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_2E91A_6: RS1(0x46, 0x0ULL);
-  P_2E91A_7: RS1(0x47, 0x0ULL);
-  A_END_2E91A: ;
-A_2E922: RR_INS(0x2E922U); /* move.l #0x2710,(-0x5a0e,A6) */
-  P_2E922_0: u49c00 = (0x2710ULL) & 0xFFFFFFFFULL;
-  P_2E922_1: uf200 = (RG4(0x38) + 0xFFFFA5F2ULL) & 0xFFFFFFFFULL;
-  P_2E922_2: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_2E922_3: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_2E922_4: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_2E922_5: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_2E922_6: RS1(0x46, 0x0ULL);
-  P_2E922_7: RS1(0x47, 0x0ULL);
-  A_END_2E922: ;
-A_2E92A: RR_INS(0x2E92AU); /* move.l #0x4e20,(-0x5a0a,A6) */
-  P_2E92A_0: u49c00 = (0x4E20ULL) & 0xFFFFFFFFULL;
-  P_2E92A_1: uf200 = (RG4(0x38) + 0xFFFFA5F6ULL) & 0xFFFFFFFFULL;
-  P_2E92A_2: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_2E92A_3: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_2E92A_4: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_2E92A_5: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_2E92A_6: RS1(0x46, 0x0ULL);
-  P_2E92A_7: RS1(0x47, 0x0ULL);
-  A_END_2E92A: ;
-A_2E932: RR_INS(0x2E932U); /* move.w #0x0,(-0x59a6,A6) */
-  P_2E932_0: u49b00 = (0x0ULL) & 0xFFFFULL;
-  P_2E932_1: u10400 = (RG4(0x38) + 0xFFFFA65AULL) & 0xFFFFFFFFULL;
-  P_2E932_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E932_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E932_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E932_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E932_6: RS1(0x46, 0x0ULL);
-  P_2E932_7: RS1(0x47, 0x0ULL);
-  A_END_2E932: ;
-A_2E938: RR_INS(0x2E938U); /* move.w #0x78,(-0x59a4,A6) */
-  P_2E938_0: u49b00 = (0x78ULL) & 0xFFFFULL;
-  P_2E938_1: u10400 = (RG4(0x38) + 0xFFFFA65CULL) & 0xFFFFFFFFULL;
-  P_2E938_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E938_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E938_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E938_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E938_6: RS1(0x46, 0x0ULL);
-  P_2E938_7: RS1(0x47, 0x0ULL);
-  A_END_2E938: ;
-A_2E93E: RR_INS(0x2E93EU); /* move.w #0x12c,(0x4,A5) */
-  P_2E93E_0: u49b00 = (0x12CULL) & 0xFFFFULL;
-  P_2E93E_1: u10400 = (RG4(0x34) + 0x4ULL) & 0xFFFFFFFFULL;
-  P_2E93E_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E93E_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E93E_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E93E_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E93E_6: RS1(0x46, 0x0ULL);
-  P_2E93E_7: RS1(0x47, 0x0ULL);
-  A_END_2E93E: ;
-A_2E944: RR_INS(0x2E944U); /* move.l #0x2e94e,(0x6,A5) */
-  P_2E944_0: u49c00 = (0x2E94EULL) & 0xFFFFFFFFULL;
-  P_2E944_1: uf200 = (RG4(0x34) + 0x6ULL) & 0xFFFFFFFFULL;
-  P_2E944_2: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_2E944_3: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_2E944_4: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_2E944_5: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_2E944_6: RS1(0x46, 0x0ULL);
-  P_2E944_7: RS1(0x47, 0x0ULL);
-  A_END_2E944: ;
-A_2E94C: RR_INS(0x2E94CU); /* rts */
-  P_2E94C_0: RS4(0x50, (uint64_t)MRD4((uint32_t)RG4(0x3C)));
-  P_2E94C_1: RS4(0x3C, RG4(0x3C) + 0x4ULL);
-  P_2E94C_2: { uint32_t t_ = (uint32_t)RG4(0x50); if (rr_return(t_)) return; RR_POLL(); if (t_ >= 0x2E8BEU && t_ <= 0x2E94CU) { pc_ = t_; goto resume_; } rr_jump(t_, 0x2E94CU); return; }
-  A_END_2E94C: ;
-  if (rd_stop_on && rd_jump_stop(0x2E94EU, 0x2E94CU)) return;
-  L_2E94E(); return;
-}
-
-/* ---- FUN_0002e94e @ 0x02E94E ---- */
-void L_2E94E_at(uint32_t pc_)
-{
-  uint64_t ua500 = 0;
-  uint64_t ua600 = 0;
-  uint64_t uf200 = 0;
-  uint64_t uf300 = 0;
-  uint64_t u10400 = 0;
-  uint64_t u10500 = 0;
-  uint64_t u15100 = 0;
-  uint64_t u15300 = 0;
-  uint64_t u16900 = 0;
-  uint64_t u16a00 = 0;
-  uint64_t u16c00 = 0;
-  uint64_t u17500 = 0;
-  uint64_t u17600 = 0;
-  uint64_t u17800 = 0;
-  uint64_t u49b00 = 0;
-  uint64_t u49c00 = 0;
-  if (pc_ == 0x2E94EU && rd_on && rd_hook(0x2E94EU)) return;
-resume_:
-  switch (pc_) {
-  case 0x2E94EU: goto A_2E94E;
-  case 0x2E956U: goto A_2E956;
-  case 0x2E95CU: goto A_2E95C;
-  case 0x2E960U: goto A_2E960;
-  case 0x2E962U: goto A_2E962;
-  case 0x2E964U: goto A_2E964;
-  case 0x2E96AU: goto A_2E96A;
-  case 0x2E970U: goto A_2E970;
-  case 0x2E976U: goto A_2E976;
-  case 0x2E97EU: goto A_2E97E;
-  default: rr_jump(pc_, pc_); return;   /* another function owns it */
-  }
-A_2E94E: RR_INS(0x2E94EU); /* addi.l #-0xc8,(0x24,A5) */
-  P_2E94E_0: uf200 = (RG4(0x34) + 0x24ULL) & 0xFFFFFFFFULL;
-  P_2E94E_1: u16900 = (0xFFFFFF38ULL) & 0xFFFFFFFFULL;
-  P_2E94E_2: uf300 = ((uint64_t)MRD4((uint32_t)(uf200 & 0xFFFFFFFFULL))) & 0xFFFFFFFFULL;
-  P_2E94E_3: u16a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_2E94E_4: RS1(0x47, CARRY((u16900 & 0xFFFFFFFFULL), (u16a00 & 0xFFFFFFFFULL), 4));
-  P_2E94E_5: RS1(0x46, SCARRY((u16900 & 0xFFFFFFFFULL), (u16a00 & 0xFFFFFFFFULL), 4));
-  P_2E94E_6: RS1(0x43, RG1(0x47));
-  P_2E94E_7: u16c00 = ((u16900 & 0xFFFFFFFFULL) + (u16a00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_2E94E_8: uf300 = ((u16c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_2E94E_9: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_2E94E_10: RS1(0x44, (SX4((u16c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_2E94E_11: RS1(0x45, ((u16c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  A_END_2E94E: ;
-A_2E956: RR_INS(0x2E956U); /* jsr 0x00036d68.l */
-  P_2E956_0: RS4(0x3C, RG4(0x3C) - 0x4ULL);
-  P_2E956_1: MWR4((uint32_t)RG4(0x3C), 0x2E95CULL);
-  P_2E956_2: { int j_ = rr_call_push(0x2E95CU); RR_POLL(); L_36D68(); if (rr_after_call(j_)) return; if (rr_ret_to >= 0x2E94EU && rr_ret_to <= 0x2E97EU) { pc_ = rr_ret_to; goto resume_; } rr_jump(rr_ret_to, 0x2E956U); return; }
-  A_END_2E956: ;
-A_2E95C: RR_INS(0x2E95CU); /* subq.w #0x1,(0x4,A5) */
-  P_2E95C_0: ua500 = (RG4(0x34) + 0x4ULL) & 0xFFFFFFFFULL;
-  P_2E95C_1: u17500 = (0x1ULL) & 0xFFFFULL;
-  P_2E95C_2: ua600 = ((uint64_t)MRD2((uint32_t)(ua500 & 0xFFFFFFFFULL))) & 0xFFFFULL;
-  P_2E95C_3: u17600 = ((ua600 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E95C_4: RS1(0x47, ((u17600 & 0xFFFFULL) < (u17500 & 0xFFFFULL)));
-  P_2E95C_5: RS1(0x46, SBORROW((u17600 & 0xFFFFULL), (u17500 & 0xFFFFULL), 2));
-  P_2E95C_6: RS1(0x43, RG1(0x47));
-  P_2E95C_7: u17800 = ((u17600 & 0xFFFFULL) - (u17500 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E95C_8: ua600 = ((u17800 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E95C_9: MWR2((uint32_t)(ua500 & 0xFFFFFFFFULL), (ua600 & 0xFFFFULL));
-  P_2E95C_10: RS1(0x44, (SX2((u17800 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E95C_11: RS1(0x45, ((u17800 & 0xFFFFULL) == 0x0ULL));
-  A_END_2E95C: ;
-A_2E960: RR_INS(0x2E960U); /* ble.b 0x0002e964 */
-  P_2E960_0: u15100 = ((RG1(0x46) != RG1(0x44))) & 0xFFULL;
-  P_2E960_1: u15300 = (RG1(0x45) | (u15100 & 0xFFULL)) & 0xFFULL;
-  P_2E960_2: if ((u15300 & 0xFFULL)) { goto A_2E964; }
-  A_END_2E960: ;
-A_2E962: RR_INS(0x2E962U); /* rts */
-  P_2E962_0: RS4(0x50, (uint64_t)MRD4((uint32_t)RG4(0x3C)));
-  P_2E962_1: RS4(0x3C, RG4(0x3C) + 0x4ULL);
-  P_2E962_2: { uint32_t t_ = (uint32_t)RG4(0x50); if (rr_return(t_)) return; RR_POLL(); if (t_ >= 0x2E94EU && t_ <= 0x2E97EU) { pc_ = t_; goto resume_; } rr_jump(t_, 0x2E962U); return; }
-  A_END_2E962: ;
-A_2E964: RR_INS(0x2E964U); /* move.w #-0x1,(-0x59b6,A6) */
-  P_2E964_0: u49b00 = (0xFFFFULL) & 0xFFFFULL;
-  P_2E964_1: u10400 = (RG4(0x38) + 0xFFFFA64AULL) & 0xFFFFFFFFULL;
-  P_2E964_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E964_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E964_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E964_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E964_6: RS1(0x46, 0x0ULL);
-  P_2E964_7: RS1(0x47, 0x0ULL);
-  A_END_2E964: ;
-A_2E96A: RR_INS(0x2E96AU); /* move.w #-0x1,(-0x59b0,A6) */
-  P_2E96A_0: u49b00 = (0xFFFFULL) & 0xFFFFULL;
-  P_2E96A_1: u10400 = (RG4(0x38) + 0xFFFFA650ULL) & 0xFFFFFFFFULL;
-  P_2E96A_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E96A_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E96A_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E96A_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E96A_6: RS1(0x46, 0x0ULL);
-  P_2E96A_7: RS1(0x47, 0x0ULL);
-  A_END_2E96A: ;
-A_2E970: RR_INS(0x2E970U); /* move.w #0x8,(-0x5a80,A6) */
-  P_2E970_0: u49b00 = (0x8ULL) & 0xFFFFULL;
-  P_2E970_1: u10400 = (RG4(0x38) + 0xFFFFA580ULL) & 0xFFFFFFFFULL;
-  P_2E970_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_2E970_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_2E970_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_2E970_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_2E970_6: RS1(0x46, 0x0ULL);
-  P_2E970_7: RS1(0x47, 0x0ULL);
-  A_END_2E970: ;
-A_2E976: RR_INS(0x2E976U); /* move.l #0x2e980,(0x6,A5) */
-  P_2E976_0: u49c00 = (0x2E980ULL) & 0xFFFFFFFFULL;
-  P_2E976_1: uf200 = (RG4(0x34) + 0x6ULL) & 0xFFFFFFFFULL;
-  P_2E976_2: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_2E976_3: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_2E976_4: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_2E976_5: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_2E976_6: RS1(0x46, 0x0ULL);
-  P_2E976_7: RS1(0x47, 0x0ULL);
-  A_END_2E976: ;
-A_2E97E: RR_INS(0x2E97EU); /* rts */
-  P_2E97E_0: RS4(0x50, (uint64_t)MRD4((uint32_t)RG4(0x3C)));
-  P_2E97E_1: RS4(0x3C, RG4(0x3C) + 0x4ULL);
-  P_2E97E_2: { uint32_t t_ = (uint32_t)RG4(0x50); if (rr_return(t_)) return; RR_POLL(); if (t_ >= 0x2E94EU && t_ <= 0x2E97EU) { pc_ = t_; goto resume_; } rr_jump(t_, 0x2E97EU); return; }
-  A_END_2E97E: ;
-  if (rd_stop_on && rd_jump_stop(0x2E980U, 0x2E97EU)) return;
-  L_2E980(); return;
-}
-
-/* ---- FUN_0002e980 @ 0x02E980 ---- */
-void L_2E980_at(uint32_t pc_)
-{
-  if (pc_ == 0x2E980U && rd_on && rd_hook(0x2E980U)) return;
-resume_:
-  switch (pc_) {
-  case 0x2E980U: goto A_2E980;
-  case 0x2E986U: goto A_2E986;
-  default: rr_jump(pc_, pc_); return;   /* another function owns it */
-  }
-A_2E980: RR_INS(0x2E980U); /* jsr 0x00036d68.l */
-  P_2E980_0: RS4(0x3C, RG4(0x3C) - 0x4ULL);
-  P_2E980_1: MWR4((uint32_t)RG4(0x3C), 0x2E986ULL);
-  P_2E980_2: { int j_ = rr_call_push(0x2E986U); RR_POLL(); L_36D68(); if (rr_after_call(j_)) return; if (rr_ret_to >= 0x2E980U && rr_ret_to <= 0x2E986U) { pc_ = rr_ret_to; goto resume_; } rr_jump(rr_ret_to, 0x2E980U); return; }
-  A_END_2E980: ;
-A_2E986: RR_INS(0x2E986U); /* rts */
-  P_2E986_0: RS4(0x50, (uint64_t)MRD4((uint32_t)RG4(0x3C)));
-  P_2E986_1: RS4(0x3C, RG4(0x3C) + 0x4ULL);
-  P_2E986_2: { uint32_t t_ = (uint32_t)RG4(0x50); if (rr_return(t_)) return; RR_POLL(); if (t_ >= 0x2E980U && t_ <= 0x2E986U) { pc_ = t_; goto resume_; } rr_jump(t_, 0x2E986U); return; }
-  A_END_2E986: ;
-  if (rd_stop_on && rd_jump_stop(0x2E988U, 0x2E986U)) return;
-  L_2E988(); return;
-}
-
 /* ---- FUN_0002e988 @ 0x02E988 ---- */
 void L_2E988_at(uint32_t pc_)
 {
@@ -4463,6 +3872,122 @@ A_2EF56: RR_INS(0x2EF56U); /* or.b D0b,D0b */
   rr_trap(0x2EF56U, 0x2EF58U, "fell off function end");
 }
 
+/* ---- FUN_0002f342 @ 0x02F342 ---- */
+void L_2F342_at(uint32_t pc_)
+{
+  uint64_t u12800 = 0;
+  uint64_t u12a00 = 0;
+  if (pc_ == 0x2F342U && rd_on && rd_hook(0x2F342U)) return;
+resume_:
+  switch (pc_) {
+  case 0x2F342U: goto A_2F342;
+  case 0x2F346U: goto A_2F346;
+  default: rr_jump(pc_, pc_); return;   /* another function owns it */
+  }
+A_2F342: RR_INS(0x2F342U); /* lea (0x8,PC),A0 */
+  P_2F342_0: u12800 = (0x2F342ULL + 0x2ULL) & 0xFFFFFFFFULL;
+  P_2F342_1: u12a00 = ((u12800 & 0xFFFFFFFFULL) + 0x8ULL) & 0xFFFFFFFFULL;
+  P_2F342_2: RS4(0x20, (u12a00 & 0xFFFFFFFFULL));
+  A_END_2F342: ;
+A_2F346: RR_INS(0x2F346U); /* jmp 0x000366d2.l */
+  P_2F346_0: { if (rd_stop_on && rd_jump_stop(0x366D2U, 0x2F346U)) return; L_366D2(); return; }
+  A_END_2F346: ;
+  if (rd_stop_on && rd_jump_stop(0x2F34CU, 0x2F346U)) return;
+  L_2F34C(); return;
+}
+
+/* ---- FUN_0002f34c @ 0x02F34C ---- */
+void L_2F34C_at(uint32_t pc_)
+{
+  uint64_t u9f00 = 0;
+  uint64_t ua100 = 0;
+  uint64_t ubc00 = 0;
+  uint64_t ubd00 = 0;
+  uint64_t u13200 = 0;
+  uint64_t u13800 = 0;
+  uint64_t u17200 = 0;
+  uint64_t u17500 = 0;
+  uint64_t u17600 = 0;
+  uint64_t u17800 = 0;
+  uint64_t u43900 = 0;
+  uint64_t u43a00 = 0;
+  uint64_t u43c00 = 0;
+  uint64_t u43e00 = 0;
+  uint64_t u43f00 = 0;
+  uint64_t u44000 = 0;
+  uint64_t u5b900 = 0;
+  uint64_t u5bb00 = 0;
+  uint64_t u5bc00 = 0;
+  uint64_t u5bd00 = 0;
+  uint64_t u5be00 = 0;
+  uint64_t u5c000 = 0;
+  uint64_t u5c001 = 0;
+  if (pc_ == 0x2F34CU && rd_on && rd_hook(0x2F34CU)) return;
+resume_:
+  switch (pc_) {
+  case 0x2F34CU: goto A_2F34C;
+  case 0x2F34EU: goto A_2F34E;
+  case 0x2F352U: goto A_2F352;
+  case 0x2F354U: goto A_2F354;
+  case 0x2F358U: goto A_2F358;
+  default: rr_jump(pc_, pc_); return;   /* another function owns it */
+  }
+A_2F34C: RR_INS(0x2F34CU); /* or.b D0b,D0b */
+  P_2F34C_0: RS1(0x46, 0x0ULL);
+  P_2F34C_1: RS1(0x47, 0x0ULL);
+  P_2F34C_2: u17200 = (RG1(0x3) | RG1(0x3)) & 0xFFULL;
+  P_2F34C_3: RS1(0x3, (u17200 & 0xFFULL));
+  P_2F34C_4: RS1(0x44, (SX1((u17200 & 0xFFULL)) < SX1(0x0ULL)));
+  P_2F34C_5: RS1(0x45, ((u17200 & 0xFFULL) == 0x0ULL));
+  A_END_2F34C: ;
+A_2F34E: RR_INS(0x2F34EU); /* pack -(A2),-(A2),#-0x756c */
+  P_2F34E_0: RS4(0x28, RG4(0x28) - 0x1ULL);
+  P_2F34E_1: RS4(0x28, RG4(0x28) - 0x2ULL);
+  P_2F34E_2: u13200 = ((uint64_t)MRD2((uint32_t)RG4(0x28))) & 0xFFFFULL;
+  P_2F34E_3: u5b900 = ((u13200 & 0xFFFFULL) & 0xF0FULL) & 0xFFFFULL;
+  P_2F34E_4: u5bb00 = ((u5b900 & 0xFFFFULL) + 0x8A94ULL) & 0xFFFFULL;
+  P_2F34E_5: u5bc00 = ((u5bb00 & 0xFFFFULL) & 0xF00ULL) & 0xFFFFULL;
+  P_2F34E_6: u5bd00 = (SHR((u5bc00 & 0xFFFFULL), 0x4ULL, 2)) & 0xFFFFULL;
+  P_2F34E_7: u5be00 = ((u5bb00 & 0xFFFFULL) & 0xFULL) & 0xFFFFULL;
+  P_2F34E_8: u5c000 = ((u5bd00 & 0xFFFFULL) | (u5be00 & 0xFFFFULL)) & 0xFFFFULL;
+  P_2F34E_9: u13800 = ((u5c001 & 0xFFULL)) & 0xFFULL;
+  P_2F34E_10: MWR1((uint32_t)RG4(0x28), (u13800 & 0xFFULL));
+  A_END_2F34E: ;
+A_2F352: RR_INS(0x2F352U); /* divs.w (A6)+,D7 */
+  P_2F352_0: u9f00 = (RG4(0x38)) & 0xFFFFFFFFULL;
+  P_2F352_1: RS4(0x38, RG4(0x38) + 0x2ULL);
+  P_2F352_2: ua100 = ((uint64_t)MRD2((uint32_t)(u9f00 & 0xFFFFFFFFULL))) & 0xFFFFULL;
+  P_2F352_3: u43900 = ((uint64_t)SX2((ua100 & 0xFFFFULL))) & 0xFFFFFFFFULL;
+  P_2F352_4: u43a00 = (RG4(0x1C)) & 0xFFFFFFFFULL;
+  P_2F352_5: u43c00 = ((uint64_t)SDIVREM(SX4((u43a00 & 0xFFFFFFFFULL)), SX4((u43900 & 0xFFFFFFFFULL)), '/')) & 0xFFFFFFFFULL;
+  P_2F352_6: u43e00 = ((uint64_t)SDIVREM(SX4((u43a00 & 0xFFFFFFFFULL)), SX4((u43900 & 0xFFFFFFFFULL)), '%')) & 0xFFFFFFFFULL;
+  P_2F352_7: RS1(0x47, 0x0ULL);
+  P_2F352_8: RS1(0x44, (SX4((u43c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
+  P_2F352_9: RS1(0x45, ((u43c00 & 0xFFFFFFFFULL) == 0x0ULL));
+  P_2F352_10: u43f00 = (SHL((u43e00 & 0xFFFFFFFFULL), 0x10ULL, 4)) & 0xFFFFFFFFULL;
+  P_2F352_11: u44000 = ((u43c00 & 0xFFFFFFFFULL) & 0xFFFFULL) & 0xFFFFFFFFULL;
+  P_2F352_12: if ((uint32_t)(SX4(u43c00 & 0xFFFFFFFFULL) + 0x8000) > 0xFFFFu) { RS1(0x46, 1ULL); RS1(0x47, 0ULL); }   /* overflow: V set, register unchanged */
+    else { RS1(0x46, 0ULL); RS4(0x1C, (u43f00 & 0xFFFFFFFFULL) | (u44000 & 0xFFFFFFFFULL)); }
+  A_END_2F352: ;
+A_2F354: RR_INS(0x2F354U); /* sub.b D2b,(-0x658e,A0) */
+  P_2F354_0: ubc00 = (RG4(0x20) + 0xFFFF9A72ULL) & 0xFFFFFFFFULL;
+  P_2F354_1: u17500 = (RG1(0xB)) & 0xFFULL;
+  P_2F354_2: ubd00 = ((uint64_t)MRD1((uint32_t)(ubc00 & 0xFFFFFFFFULL))) & 0xFFULL;
+  P_2F354_3: u17600 = ((ubd00 & 0xFFULL)) & 0xFFULL;
+  P_2F354_4: RS1(0x47, ((u17600 & 0xFFULL) < (u17500 & 0xFFULL)));
+  P_2F354_5: RS1(0x46, SBORROW((u17600 & 0xFFULL), (u17500 & 0xFFULL), 1));
+  P_2F354_6: RS1(0x43, RG1(0x47));
+  P_2F354_7: u17800 = ((u17600 & 0xFFULL) - (u17500 & 0xFFULL)) & 0xFFULL;
+  P_2F354_8: ubd00 = ((u17800 & 0xFFULL)) & 0xFFULL;
+  P_2F354_9: MWR1((uint32_t)(ubc00 & 0xFFFFFFFFULL), (ubd00 & 0xFFULL));
+  P_2F354_10: RS1(0x44, (SX1((u17800 & 0xFFULL)) < SX1(0x0ULL)));
+  P_2F354_11: RS1(0x45, ((u17800 & 0xFFULL) == 0x0ULL));
+  A_END_2F354: ;
+A_2F358: RR_INS(0x2F358U); /* sub.l D7,#-0x5af955b0 */
+  rr_trap(0x2F358U, 0, "invalid instruction (data disassembled as code)");
+  rr_trap(0x2F34CU, 0x2F35EU, "fell off function end");
+}
+
 /* ---- FUN_0002f37a @ 0x02F37A ---- */
 void L_2F37A_at(uint32_t pc_)
 {
@@ -5467,6 +4992,122 @@ A_2F872: RR_INS(0x2F872U); /* or.b D0b,D0b */
   P_2F872_5: RS1(0x45, ((u17200 & 0xFFULL) == 0x0ULL));
   A_END_2F872: ;
   rr_trap(0x2F872U, 0x2F874U, "fell off function end");
+}
+
+/* ---- FUN_0002fc5e @ 0x02FC5E ---- */
+void L_2FC5E_at(uint32_t pc_)
+{
+  uint64_t u12800 = 0;
+  uint64_t u12a00 = 0;
+  if (pc_ == 0x2FC5EU && rd_on && rd_hook(0x2FC5EU)) return;
+resume_:
+  switch (pc_) {
+  case 0x2FC5EU: goto A_2FC5E;
+  case 0x2FC62U: goto A_2FC62;
+  default: rr_jump(pc_, pc_); return;   /* another function owns it */
+  }
+A_2FC5E: RR_INS(0x2FC5EU); /* lea (0x8,PC),A0 */
+  P_2FC5E_0: u12800 = (0x2FC5EULL + 0x2ULL) & 0xFFFFFFFFULL;
+  P_2FC5E_1: u12a00 = ((u12800 & 0xFFFFFFFFULL) + 0x8ULL) & 0xFFFFFFFFULL;
+  P_2FC5E_2: RS4(0x20, (u12a00 & 0xFFFFFFFFULL));
+  A_END_2FC5E: ;
+A_2FC62: RR_INS(0x2FC62U); /* jmp 0x000366d2.l */
+  P_2FC62_0: { if (rd_stop_on && rd_jump_stop(0x366D2U, 0x2FC62U)) return; L_366D2(); return; }
+  A_END_2FC62: ;
+  if (rd_stop_on && rd_jump_stop(0x2FC68U, 0x2FC62U)) return;
+  L_2FC68(); return;
+}
+
+/* ---- FUN_0002fc68 @ 0x02FC68 ---- */
+void L_2FC68_at(uint32_t pc_)
+{
+  uint64_t u9f00 = 0;
+  uint64_t ua100 = 0;
+  uint64_t ubc00 = 0;
+  uint64_t ubd00 = 0;
+  uint64_t u13200 = 0;
+  uint64_t u13800 = 0;
+  uint64_t u17200 = 0;
+  uint64_t u17500 = 0;
+  uint64_t u17600 = 0;
+  uint64_t u17800 = 0;
+  uint64_t u43900 = 0;
+  uint64_t u43a00 = 0;
+  uint64_t u43c00 = 0;
+  uint64_t u43e00 = 0;
+  uint64_t u43f00 = 0;
+  uint64_t u44000 = 0;
+  uint64_t u5b900 = 0;
+  uint64_t u5bb00 = 0;
+  uint64_t u5bc00 = 0;
+  uint64_t u5bd00 = 0;
+  uint64_t u5be00 = 0;
+  uint64_t u5c000 = 0;
+  uint64_t u5c001 = 0;
+  if (pc_ == 0x2FC68U && rd_on && rd_hook(0x2FC68U)) return;
+resume_:
+  switch (pc_) {
+  case 0x2FC68U: goto A_2FC68;
+  case 0x2FC6AU: goto A_2FC6A;
+  case 0x2FC6EU: goto A_2FC6E;
+  case 0x2FC70U: goto A_2FC70;
+  case 0x2FC74U: goto A_2FC74;
+  default: rr_jump(pc_, pc_); return;   /* another function owns it */
+  }
+A_2FC68: RR_INS(0x2FC68U); /* or.b D0b,D0b */
+  P_2FC68_0: RS1(0x46, 0x0ULL);
+  P_2FC68_1: RS1(0x47, 0x0ULL);
+  P_2FC68_2: u17200 = (RG1(0x3) | RG1(0x3)) & 0xFFULL;
+  P_2FC68_3: RS1(0x3, (u17200 & 0xFFULL));
+  P_2FC68_4: RS1(0x44, (SX1((u17200 & 0xFFULL)) < SX1(0x0ULL)));
+  P_2FC68_5: RS1(0x45, ((u17200 & 0xFFULL) == 0x0ULL));
+  A_END_2FC68: ;
+A_2FC6A: RR_INS(0x2FC6AU); /* pack -(A2),-(A2),#-0x756c */
+  P_2FC6A_0: RS4(0x28, RG4(0x28) - 0x1ULL);
+  P_2FC6A_1: RS4(0x28, RG4(0x28) - 0x2ULL);
+  P_2FC6A_2: u13200 = ((uint64_t)MRD2((uint32_t)RG4(0x28))) & 0xFFFFULL;
+  P_2FC6A_3: u5b900 = ((u13200 & 0xFFFFULL) & 0xF0FULL) & 0xFFFFULL;
+  P_2FC6A_4: u5bb00 = ((u5b900 & 0xFFFFULL) + 0x8A94ULL) & 0xFFFFULL;
+  P_2FC6A_5: u5bc00 = ((u5bb00 & 0xFFFFULL) & 0xF00ULL) & 0xFFFFULL;
+  P_2FC6A_6: u5bd00 = (SHR((u5bc00 & 0xFFFFULL), 0x4ULL, 2)) & 0xFFFFULL;
+  P_2FC6A_7: u5be00 = ((u5bb00 & 0xFFFFULL) & 0xFULL) & 0xFFFFULL;
+  P_2FC6A_8: u5c000 = ((u5bd00 & 0xFFFFULL) | (u5be00 & 0xFFFFULL)) & 0xFFFFULL;
+  P_2FC6A_9: u13800 = ((u5c001 & 0xFFULL)) & 0xFFULL;
+  P_2FC6A_10: MWR1((uint32_t)RG4(0x28), (u13800 & 0xFFULL));
+  A_END_2FC6A: ;
+A_2FC6E: RR_INS(0x2FC6EU); /* divs.w (A6)+,D7 */
+  P_2FC6E_0: u9f00 = (RG4(0x38)) & 0xFFFFFFFFULL;
+  P_2FC6E_1: RS4(0x38, RG4(0x38) + 0x2ULL);
+  P_2FC6E_2: ua100 = ((uint64_t)MRD2((uint32_t)(u9f00 & 0xFFFFFFFFULL))) & 0xFFFFULL;
+  P_2FC6E_3: u43900 = ((uint64_t)SX2((ua100 & 0xFFFFULL))) & 0xFFFFFFFFULL;
+  P_2FC6E_4: u43a00 = (RG4(0x1C)) & 0xFFFFFFFFULL;
+  P_2FC6E_5: u43c00 = ((uint64_t)SDIVREM(SX4((u43a00 & 0xFFFFFFFFULL)), SX4((u43900 & 0xFFFFFFFFULL)), '/')) & 0xFFFFFFFFULL;
+  P_2FC6E_6: u43e00 = ((uint64_t)SDIVREM(SX4((u43a00 & 0xFFFFFFFFULL)), SX4((u43900 & 0xFFFFFFFFULL)), '%')) & 0xFFFFFFFFULL;
+  P_2FC6E_7: RS1(0x47, 0x0ULL);
+  P_2FC6E_8: RS1(0x44, (SX4((u43c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
+  P_2FC6E_9: RS1(0x45, ((u43c00 & 0xFFFFFFFFULL) == 0x0ULL));
+  P_2FC6E_10: u43f00 = (SHL((u43e00 & 0xFFFFFFFFULL), 0x10ULL, 4)) & 0xFFFFFFFFULL;
+  P_2FC6E_11: u44000 = ((u43c00 & 0xFFFFFFFFULL) & 0xFFFFULL) & 0xFFFFFFFFULL;
+  P_2FC6E_12: if ((uint32_t)(SX4(u43c00 & 0xFFFFFFFFULL) + 0x8000) > 0xFFFFu) { RS1(0x46, 1ULL); RS1(0x47, 0ULL); }   /* overflow: V set, register unchanged */
+    else { RS1(0x46, 0ULL); RS4(0x1C, (u43f00 & 0xFFFFFFFFULL) | (u44000 & 0xFFFFFFFFULL)); }
+  A_END_2FC6E: ;
+A_2FC70: RR_INS(0x2FC70U); /* sub.b D2b,(-0x658e,A0) */
+  P_2FC70_0: ubc00 = (RG4(0x20) + 0xFFFF9A72ULL) & 0xFFFFFFFFULL;
+  P_2FC70_1: u17500 = (RG1(0xB)) & 0xFFULL;
+  P_2FC70_2: ubd00 = ((uint64_t)MRD1((uint32_t)(ubc00 & 0xFFFFFFFFULL))) & 0xFFULL;
+  P_2FC70_3: u17600 = ((ubd00 & 0xFFULL)) & 0xFFULL;
+  P_2FC70_4: RS1(0x47, ((u17600 & 0xFFULL) < (u17500 & 0xFFULL)));
+  P_2FC70_5: RS1(0x46, SBORROW((u17600 & 0xFFULL), (u17500 & 0xFFULL), 1));
+  P_2FC70_6: RS1(0x43, RG1(0x47));
+  P_2FC70_7: u17800 = ((u17600 & 0xFFULL) - (u17500 & 0xFFULL)) & 0xFFULL;
+  P_2FC70_8: ubd00 = ((u17800 & 0xFFULL)) & 0xFFULL;
+  P_2FC70_9: MWR1((uint32_t)(ubc00 & 0xFFFFFFFFULL), (ubd00 & 0xFFULL));
+  P_2FC70_10: RS1(0x44, (SX1((u17800 & 0xFFULL)) < SX1(0x0ULL)));
+  P_2FC70_11: RS1(0x45, ((u17800 & 0xFFULL) == 0x0ULL));
+  A_END_2FC70: ;
+A_2FC74: RR_INS(0x2FC74U); /* sub.l D7,#-0x5af955b0 */
+  rr_trap(0x2FC74U, 0, "invalid instruction (data disassembled as code)");
+  rr_trap(0x2FC68U, 0x2FC7AU, "fell off function end");
 }
 
 /* ---- FUN_0002fc96 @ 0x02FC96 ---- */
@@ -6531,6 +6172,122 @@ A_3018E: RR_INS(0x3018EU); /* or.b D0b,D0b */
   P_3018E_5: RS1(0x45, ((u17200 & 0xFFULL) == 0x0ULL));
   A_END_3018E: ;
   rr_trap(0x3018EU, 0x30190U, "fell off function end");
+}
+
+/* ---- FUN_0003057a @ 0x03057A ---- */
+void L_3057A_at(uint32_t pc_)
+{
+  uint64_t u12800 = 0;
+  uint64_t u12a00 = 0;
+  if (pc_ == 0x3057AU && rd_on && rd_hook(0x3057AU)) return;
+resume_:
+  switch (pc_) {
+  case 0x3057AU: goto A_3057A;
+  case 0x3057EU: goto A_3057E;
+  default: rr_jump(pc_, pc_); return;   /* another function owns it */
+  }
+A_3057A: RR_INS(0x3057AU); /* lea (0x8,PC),A0 */
+  P_3057A_0: u12800 = (0x3057AULL + 0x2ULL) & 0xFFFFFFFFULL;
+  P_3057A_1: u12a00 = ((u12800 & 0xFFFFFFFFULL) + 0x8ULL) & 0xFFFFFFFFULL;
+  P_3057A_2: RS4(0x20, (u12a00 & 0xFFFFFFFFULL));
+  A_END_3057A: ;
+A_3057E: RR_INS(0x3057EU); /* jmp 0x000366d2.l */
+  P_3057E_0: { if (rd_stop_on && rd_jump_stop(0x366D2U, 0x3057EU)) return; L_366D2(); return; }
+  A_END_3057E: ;
+  if (rd_stop_on && rd_jump_stop(0x30584U, 0x3057EU)) return;
+  L_30584(); return;
+}
+
+/* ---- FUN_00030584 @ 0x030584 ---- */
+void L_30584_at(uint32_t pc_)
+{
+  uint64_t u9f00 = 0;
+  uint64_t ua100 = 0;
+  uint64_t ubc00 = 0;
+  uint64_t ubd00 = 0;
+  uint64_t u13200 = 0;
+  uint64_t u13800 = 0;
+  uint64_t u17200 = 0;
+  uint64_t u17500 = 0;
+  uint64_t u17600 = 0;
+  uint64_t u17800 = 0;
+  uint64_t u43900 = 0;
+  uint64_t u43a00 = 0;
+  uint64_t u43c00 = 0;
+  uint64_t u43e00 = 0;
+  uint64_t u43f00 = 0;
+  uint64_t u44000 = 0;
+  uint64_t u5b900 = 0;
+  uint64_t u5bb00 = 0;
+  uint64_t u5bc00 = 0;
+  uint64_t u5bd00 = 0;
+  uint64_t u5be00 = 0;
+  uint64_t u5c000 = 0;
+  uint64_t u5c001 = 0;
+  if (pc_ == 0x30584U && rd_on && rd_hook(0x30584U)) return;
+resume_:
+  switch (pc_) {
+  case 0x30584U: goto A_30584;
+  case 0x30586U: goto A_30586;
+  case 0x3058AU: goto A_3058A;
+  case 0x3058CU: goto A_3058C;
+  case 0x30590U: goto A_30590;
+  default: rr_jump(pc_, pc_); return;   /* another function owns it */
+  }
+A_30584: RR_INS(0x30584U); /* or.b D0b,D0b */
+  P_30584_0: RS1(0x46, 0x0ULL);
+  P_30584_1: RS1(0x47, 0x0ULL);
+  P_30584_2: u17200 = (RG1(0x3) | RG1(0x3)) & 0xFFULL;
+  P_30584_3: RS1(0x3, (u17200 & 0xFFULL));
+  P_30584_4: RS1(0x44, (SX1((u17200 & 0xFFULL)) < SX1(0x0ULL)));
+  P_30584_5: RS1(0x45, ((u17200 & 0xFFULL) == 0x0ULL));
+  A_END_30584: ;
+A_30586: RR_INS(0x30586U); /* pack -(A2),-(A2),#-0x756c */
+  P_30586_0: RS4(0x28, RG4(0x28) - 0x1ULL);
+  P_30586_1: RS4(0x28, RG4(0x28) - 0x2ULL);
+  P_30586_2: u13200 = ((uint64_t)MRD2((uint32_t)RG4(0x28))) & 0xFFFFULL;
+  P_30586_3: u5b900 = ((u13200 & 0xFFFFULL) & 0xF0FULL) & 0xFFFFULL;
+  P_30586_4: u5bb00 = ((u5b900 & 0xFFFFULL) + 0x8A94ULL) & 0xFFFFULL;
+  P_30586_5: u5bc00 = ((u5bb00 & 0xFFFFULL) & 0xF00ULL) & 0xFFFFULL;
+  P_30586_6: u5bd00 = (SHR((u5bc00 & 0xFFFFULL), 0x4ULL, 2)) & 0xFFFFULL;
+  P_30586_7: u5be00 = ((u5bb00 & 0xFFFFULL) & 0xFULL) & 0xFFFFULL;
+  P_30586_8: u5c000 = ((u5bd00 & 0xFFFFULL) | (u5be00 & 0xFFFFULL)) & 0xFFFFULL;
+  P_30586_9: u13800 = ((u5c001 & 0xFFULL)) & 0xFFULL;
+  P_30586_10: MWR1((uint32_t)RG4(0x28), (u13800 & 0xFFULL));
+  A_END_30586: ;
+A_3058A: RR_INS(0x3058AU); /* divs.w (A6)+,D7 */
+  P_3058A_0: u9f00 = (RG4(0x38)) & 0xFFFFFFFFULL;
+  P_3058A_1: RS4(0x38, RG4(0x38) + 0x2ULL);
+  P_3058A_2: ua100 = ((uint64_t)MRD2((uint32_t)(u9f00 & 0xFFFFFFFFULL))) & 0xFFFFULL;
+  P_3058A_3: u43900 = ((uint64_t)SX2((ua100 & 0xFFFFULL))) & 0xFFFFFFFFULL;
+  P_3058A_4: u43a00 = (RG4(0x1C)) & 0xFFFFFFFFULL;
+  P_3058A_5: u43c00 = ((uint64_t)SDIVREM(SX4((u43a00 & 0xFFFFFFFFULL)), SX4((u43900 & 0xFFFFFFFFULL)), '/')) & 0xFFFFFFFFULL;
+  P_3058A_6: u43e00 = ((uint64_t)SDIVREM(SX4((u43a00 & 0xFFFFFFFFULL)), SX4((u43900 & 0xFFFFFFFFULL)), '%')) & 0xFFFFFFFFULL;
+  P_3058A_7: RS1(0x47, 0x0ULL);
+  P_3058A_8: RS1(0x44, (SX4((u43c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
+  P_3058A_9: RS1(0x45, ((u43c00 & 0xFFFFFFFFULL) == 0x0ULL));
+  P_3058A_10: u43f00 = (SHL((u43e00 & 0xFFFFFFFFULL), 0x10ULL, 4)) & 0xFFFFFFFFULL;
+  P_3058A_11: u44000 = ((u43c00 & 0xFFFFFFFFULL) & 0xFFFFULL) & 0xFFFFFFFFULL;
+  P_3058A_12: if ((uint32_t)(SX4(u43c00 & 0xFFFFFFFFULL) + 0x8000) > 0xFFFFu) { RS1(0x46, 1ULL); RS1(0x47, 0ULL); }   /* overflow: V set, register unchanged */
+    else { RS1(0x46, 0ULL); RS4(0x1C, (u43f00 & 0xFFFFFFFFULL) | (u44000 & 0xFFFFFFFFULL)); }
+  A_END_3058A: ;
+A_3058C: RR_INS(0x3058CU); /* sub.b D2b,(-0x658e,A0) */
+  P_3058C_0: ubc00 = (RG4(0x20) + 0xFFFF9A72ULL) & 0xFFFFFFFFULL;
+  P_3058C_1: u17500 = (RG1(0xB)) & 0xFFULL;
+  P_3058C_2: ubd00 = ((uint64_t)MRD1((uint32_t)(ubc00 & 0xFFFFFFFFULL))) & 0xFFULL;
+  P_3058C_3: u17600 = ((ubd00 & 0xFFULL)) & 0xFFULL;
+  P_3058C_4: RS1(0x47, ((u17600 & 0xFFULL) < (u17500 & 0xFFULL)));
+  P_3058C_5: RS1(0x46, SBORROW((u17600 & 0xFFULL), (u17500 & 0xFFULL), 1));
+  P_3058C_6: RS1(0x43, RG1(0x47));
+  P_3058C_7: u17800 = ((u17600 & 0xFFULL) - (u17500 & 0xFFULL)) & 0xFFULL;
+  P_3058C_8: ubd00 = ((u17800 & 0xFFULL)) & 0xFFULL;
+  P_3058C_9: MWR1((uint32_t)(ubc00 & 0xFFFFFFFFULL), (ubd00 & 0xFFULL));
+  P_3058C_10: RS1(0x44, (SX1((u17800 & 0xFFULL)) < SX1(0x0ULL)));
+  P_3058C_11: RS1(0x45, ((u17800 & 0xFFULL) == 0x0ULL));
+  A_END_3058C: ;
+A_30590: RR_INS(0x30590U); /* sub.l D7,#-0x5af955b0 */
+  rr_trap(0x30590U, 0, "invalid instruction (data disassembled as code)");
+  rr_trap(0x30584U, 0x30596U, "fell off function end");
 }
 
 /* ---- FUN_000305b2 @ 0x0305B2 ---- */
@@ -8119,6 +7876,122 @@ A_30B6E: RR_INS(0x30B6EU); /* or.b D0b,D0b */
   P_30B6E_5: RS1(0x45, ((u17200 & 0xFFULL) == 0x0ULL));
   A_END_30B6E: ;
   rr_trap(0x30B6EU, 0x30B70U, "fell off function end");
+}
+
+/* ---- FUN_00030f5a @ 0x030F5A ---- */
+void L_30F5A_at(uint32_t pc_)
+{
+  uint64_t u12800 = 0;
+  uint64_t u12a00 = 0;
+  if (pc_ == 0x30F5AU && rd_on && rd_hook(0x30F5AU)) return;
+resume_:
+  switch (pc_) {
+  case 0x30F5AU: goto A_30F5A;
+  case 0x30F5EU: goto A_30F5E;
+  default: rr_jump(pc_, pc_); return;   /* another function owns it */
+  }
+A_30F5A: RR_INS(0x30F5AU); /* lea (0x8,PC),A0 */
+  P_30F5A_0: u12800 = (0x30F5AULL + 0x2ULL) & 0xFFFFFFFFULL;
+  P_30F5A_1: u12a00 = ((u12800 & 0xFFFFFFFFULL) + 0x8ULL) & 0xFFFFFFFFULL;
+  P_30F5A_2: RS4(0x20, (u12a00 & 0xFFFFFFFFULL));
+  A_END_30F5A: ;
+A_30F5E: RR_INS(0x30F5EU); /* jmp 0x000366d2.l */
+  P_30F5E_0: { if (rd_stop_on && rd_jump_stop(0x366D2U, 0x30F5EU)) return; L_366D2(); return; }
+  A_END_30F5E: ;
+  if (rd_stop_on && rd_jump_stop(0x30F64U, 0x30F5EU)) return;
+  L_30F64(); return;
+}
+
+/* ---- FUN_00030f64 @ 0x030F64 ---- */
+void L_30F64_at(uint32_t pc_)
+{
+  uint64_t u9f00 = 0;
+  uint64_t ua100 = 0;
+  uint64_t ubc00 = 0;
+  uint64_t ubd00 = 0;
+  uint64_t u13200 = 0;
+  uint64_t u13800 = 0;
+  uint64_t u17200 = 0;
+  uint64_t u17500 = 0;
+  uint64_t u17600 = 0;
+  uint64_t u17800 = 0;
+  uint64_t u43900 = 0;
+  uint64_t u43a00 = 0;
+  uint64_t u43c00 = 0;
+  uint64_t u43e00 = 0;
+  uint64_t u43f00 = 0;
+  uint64_t u44000 = 0;
+  uint64_t u5b900 = 0;
+  uint64_t u5bb00 = 0;
+  uint64_t u5bc00 = 0;
+  uint64_t u5bd00 = 0;
+  uint64_t u5be00 = 0;
+  uint64_t u5c000 = 0;
+  uint64_t u5c001 = 0;
+  if (pc_ == 0x30F64U && rd_on && rd_hook(0x30F64U)) return;
+resume_:
+  switch (pc_) {
+  case 0x30F64U: goto A_30F64;
+  case 0x30F66U: goto A_30F66;
+  case 0x30F6AU: goto A_30F6A;
+  case 0x30F6CU: goto A_30F6C;
+  case 0x30F70U: goto A_30F70;
+  default: rr_jump(pc_, pc_); return;   /* another function owns it */
+  }
+A_30F64: RR_INS(0x30F64U); /* or.b D0b,D0b */
+  P_30F64_0: RS1(0x46, 0x0ULL);
+  P_30F64_1: RS1(0x47, 0x0ULL);
+  P_30F64_2: u17200 = (RG1(0x3) | RG1(0x3)) & 0xFFULL;
+  P_30F64_3: RS1(0x3, (u17200 & 0xFFULL));
+  P_30F64_4: RS1(0x44, (SX1((u17200 & 0xFFULL)) < SX1(0x0ULL)));
+  P_30F64_5: RS1(0x45, ((u17200 & 0xFFULL) == 0x0ULL));
+  A_END_30F64: ;
+A_30F66: RR_INS(0x30F66U); /* pack -(A2),-(A2),#-0x756c */
+  P_30F66_0: RS4(0x28, RG4(0x28) - 0x1ULL);
+  P_30F66_1: RS4(0x28, RG4(0x28) - 0x2ULL);
+  P_30F66_2: u13200 = ((uint64_t)MRD2((uint32_t)RG4(0x28))) & 0xFFFFULL;
+  P_30F66_3: u5b900 = ((u13200 & 0xFFFFULL) & 0xF0FULL) & 0xFFFFULL;
+  P_30F66_4: u5bb00 = ((u5b900 & 0xFFFFULL) + 0x8A94ULL) & 0xFFFFULL;
+  P_30F66_5: u5bc00 = ((u5bb00 & 0xFFFFULL) & 0xF00ULL) & 0xFFFFULL;
+  P_30F66_6: u5bd00 = (SHR((u5bc00 & 0xFFFFULL), 0x4ULL, 2)) & 0xFFFFULL;
+  P_30F66_7: u5be00 = ((u5bb00 & 0xFFFFULL) & 0xFULL) & 0xFFFFULL;
+  P_30F66_8: u5c000 = ((u5bd00 & 0xFFFFULL) | (u5be00 & 0xFFFFULL)) & 0xFFFFULL;
+  P_30F66_9: u13800 = ((u5c001 & 0xFFULL)) & 0xFFULL;
+  P_30F66_10: MWR1((uint32_t)RG4(0x28), (u13800 & 0xFFULL));
+  A_END_30F66: ;
+A_30F6A: RR_INS(0x30F6AU); /* divs.w (A6)+,D7 */
+  P_30F6A_0: u9f00 = (RG4(0x38)) & 0xFFFFFFFFULL;
+  P_30F6A_1: RS4(0x38, RG4(0x38) + 0x2ULL);
+  P_30F6A_2: ua100 = ((uint64_t)MRD2((uint32_t)(u9f00 & 0xFFFFFFFFULL))) & 0xFFFFULL;
+  P_30F6A_3: u43900 = ((uint64_t)SX2((ua100 & 0xFFFFULL))) & 0xFFFFFFFFULL;
+  P_30F6A_4: u43a00 = (RG4(0x1C)) & 0xFFFFFFFFULL;
+  P_30F6A_5: u43c00 = ((uint64_t)SDIVREM(SX4((u43a00 & 0xFFFFFFFFULL)), SX4((u43900 & 0xFFFFFFFFULL)), '/')) & 0xFFFFFFFFULL;
+  P_30F6A_6: u43e00 = ((uint64_t)SDIVREM(SX4((u43a00 & 0xFFFFFFFFULL)), SX4((u43900 & 0xFFFFFFFFULL)), '%')) & 0xFFFFFFFFULL;
+  P_30F6A_7: RS1(0x47, 0x0ULL);
+  P_30F6A_8: RS1(0x44, (SX4((u43c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
+  P_30F6A_9: RS1(0x45, ((u43c00 & 0xFFFFFFFFULL) == 0x0ULL));
+  P_30F6A_10: u43f00 = (SHL((u43e00 & 0xFFFFFFFFULL), 0x10ULL, 4)) & 0xFFFFFFFFULL;
+  P_30F6A_11: u44000 = ((u43c00 & 0xFFFFFFFFULL) & 0xFFFFULL) & 0xFFFFFFFFULL;
+  P_30F6A_12: if ((uint32_t)(SX4(u43c00 & 0xFFFFFFFFULL) + 0x8000) > 0xFFFFu) { RS1(0x46, 1ULL); RS1(0x47, 0ULL); }   /* overflow: V set, register unchanged */
+    else { RS1(0x46, 0ULL); RS4(0x1C, (u43f00 & 0xFFFFFFFFULL) | (u44000 & 0xFFFFFFFFULL)); }
+  A_END_30F6A: ;
+A_30F6C: RR_INS(0x30F6CU); /* sub.b D2b,(-0x658e,A0) */
+  P_30F6C_0: ubc00 = (RG4(0x20) + 0xFFFF9A72ULL) & 0xFFFFFFFFULL;
+  P_30F6C_1: u17500 = (RG1(0xB)) & 0xFFULL;
+  P_30F6C_2: ubd00 = ((uint64_t)MRD1((uint32_t)(ubc00 & 0xFFFFFFFFULL))) & 0xFFULL;
+  P_30F6C_3: u17600 = ((ubd00 & 0xFFULL)) & 0xFFULL;
+  P_30F6C_4: RS1(0x47, ((u17600 & 0xFFULL) < (u17500 & 0xFFULL)));
+  P_30F6C_5: RS1(0x46, SBORROW((u17600 & 0xFFULL), (u17500 & 0xFFULL), 1));
+  P_30F6C_6: RS1(0x43, RG1(0x47));
+  P_30F6C_7: u17800 = ((u17600 & 0xFFULL) - (u17500 & 0xFFULL)) & 0xFFULL;
+  P_30F6C_8: ubd00 = ((u17800 & 0xFFULL)) & 0xFFULL;
+  P_30F6C_9: MWR1((uint32_t)(ubc00 & 0xFFFFFFFFULL), (ubd00 & 0xFFULL));
+  P_30F6C_10: RS1(0x44, (SX1((u17800 & 0xFFULL)) < SX1(0x0ULL)));
+  P_30F6C_11: RS1(0x45, ((u17800 & 0xFFULL) == 0x0ULL));
+  A_END_30F6C: ;
+A_30F70: RR_INS(0x30F70U); /* sub.l D7,#-0x5af955b0 */
+  rr_trap(0x30F70U, 0, "invalid instruction (data disassembled as code)");
+  rr_trap(0x30F64U, 0x30F76U, "fell off function end");
 }
 
 /* ---- FUN_00030f92 @ 0x030F92 ---- */
@@ -10243,6 +10116,122 @@ A_316DE: RR_INS(0x316DEU); /* or.b D0b,D0b */
   P_316DE_5: RS1(0x45, ((u17200 & 0xFFULL) == 0x0ULL));
   A_END_316DE: ;
   rr_trap(0x316DEU, 0x316E0U, "fell off function end");
+}
+
+/* ---- FUN_00031afc @ 0x031AFC ---- */
+void L_31AFC_at(uint32_t pc_)
+{
+  uint64_t u12800 = 0;
+  uint64_t u12a00 = 0;
+  if (pc_ == 0x31AFCU && rd_on && rd_hook(0x31AFCU)) return;
+resume_:
+  switch (pc_) {
+  case 0x31AFCU: goto A_31AFC;
+  case 0x31B00U: goto A_31B00;
+  default: rr_jump(pc_, pc_); return;   /* another function owns it */
+  }
+A_31AFC: RR_INS(0x31AFCU); /* lea (0x8,PC),A0 */
+  P_31AFC_0: u12800 = (0x31AFCULL + 0x2ULL) & 0xFFFFFFFFULL;
+  P_31AFC_1: u12a00 = ((u12800 & 0xFFFFFFFFULL) + 0x8ULL) & 0xFFFFFFFFULL;
+  P_31AFC_2: RS4(0x20, (u12a00 & 0xFFFFFFFFULL));
+  A_END_31AFC: ;
+A_31B00: RR_INS(0x31B00U); /* jmp 0x000366d2.l */
+  P_31B00_0: { if (rd_stop_on && rd_jump_stop(0x366D2U, 0x31B00U)) return; L_366D2(); return; }
+  A_END_31B00: ;
+  if (rd_stop_on && rd_jump_stop(0x31B06U, 0x31B00U)) return;
+  L_31B06(); return;
+}
+
+/* ---- FUN_00031b06 @ 0x031B06 ---- */
+void L_31B06_at(uint32_t pc_)
+{
+  uint64_t u9f00 = 0;
+  uint64_t ua100 = 0;
+  uint64_t ubc00 = 0;
+  uint64_t ubd00 = 0;
+  uint64_t u13200 = 0;
+  uint64_t u13800 = 0;
+  uint64_t u17200 = 0;
+  uint64_t u17500 = 0;
+  uint64_t u17600 = 0;
+  uint64_t u17800 = 0;
+  uint64_t u43900 = 0;
+  uint64_t u43a00 = 0;
+  uint64_t u43c00 = 0;
+  uint64_t u43e00 = 0;
+  uint64_t u43f00 = 0;
+  uint64_t u44000 = 0;
+  uint64_t u5b900 = 0;
+  uint64_t u5bb00 = 0;
+  uint64_t u5bc00 = 0;
+  uint64_t u5bd00 = 0;
+  uint64_t u5be00 = 0;
+  uint64_t u5c000 = 0;
+  uint64_t u5c001 = 0;
+  if (pc_ == 0x31B06U && rd_on && rd_hook(0x31B06U)) return;
+resume_:
+  switch (pc_) {
+  case 0x31B06U: goto A_31B06;
+  case 0x31B08U: goto A_31B08;
+  case 0x31B0CU: goto A_31B0C;
+  case 0x31B0EU: goto A_31B0E;
+  case 0x31B12U: goto A_31B12;
+  default: rr_jump(pc_, pc_); return;   /* another function owns it */
+  }
+A_31B06: RR_INS(0x31B06U); /* or.b D0b,D0b */
+  P_31B06_0: RS1(0x46, 0x0ULL);
+  P_31B06_1: RS1(0x47, 0x0ULL);
+  P_31B06_2: u17200 = (RG1(0x3) | RG1(0x3)) & 0xFFULL;
+  P_31B06_3: RS1(0x3, (u17200 & 0xFFULL));
+  P_31B06_4: RS1(0x44, (SX1((u17200 & 0xFFULL)) < SX1(0x0ULL)));
+  P_31B06_5: RS1(0x45, ((u17200 & 0xFFULL) == 0x0ULL));
+  A_END_31B06: ;
+A_31B08: RR_INS(0x31B08U); /* pack -(A2),-(A2),#-0x756c */
+  P_31B08_0: RS4(0x28, RG4(0x28) - 0x1ULL);
+  P_31B08_1: RS4(0x28, RG4(0x28) - 0x2ULL);
+  P_31B08_2: u13200 = ((uint64_t)MRD2((uint32_t)RG4(0x28))) & 0xFFFFULL;
+  P_31B08_3: u5b900 = ((u13200 & 0xFFFFULL) & 0xF0FULL) & 0xFFFFULL;
+  P_31B08_4: u5bb00 = ((u5b900 & 0xFFFFULL) + 0x8A94ULL) & 0xFFFFULL;
+  P_31B08_5: u5bc00 = ((u5bb00 & 0xFFFFULL) & 0xF00ULL) & 0xFFFFULL;
+  P_31B08_6: u5bd00 = (SHR((u5bc00 & 0xFFFFULL), 0x4ULL, 2)) & 0xFFFFULL;
+  P_31B08_7: u5be00 = ((u5bb00 & 0xFFFFULL) & 0xFULL) & 0xFFFFULL;
+  P_31B08_8: u5c000 = ((u5bd00 & 0xFFFFULL) | (u5be00 & 0xFFFFULL)) & 0xFFFFULL;
+  P_31B08_9: u13800 = ((u5c001 & 0xFFULL)) & 0xFFULL;
+  P_31B08_10: MWR1((uint32_t)RG4(0x28), (u13800 & 0xFFULL));
+  A_END_31B08: ;
+A_31B0C: RR_INS(0x31B0CU); /* divs.w (A6)+,D7 */
+  P_31B0C_0: u9f00 = (RG4(0x38)) & 0xFFFFFFFFULL;
+  P_31B0C_1: RS4(0x38, RG4(0x38) + 0x2ULL);
+  P_31B0C_2: ua100 = ((uint64_t)MRD2((uint32_t)(u9f00 & 0xFFFFFFFFULL))) & 0xFFFFULL;
+  P_31B0C_3: u43900 = ((uint64_t)SX2((ua100 & 0xFFFFULL))) & 0xFFFFFFFFULL;
+  P_31B0C_4: u43a00 = (RG4(0x1C)) & 0xFFFFFFFFULL;
+  P_31B0C_5: u43c00 = ((uint64_t)SDIVREM(SX4((u43a00 & 0xFFFFFFFFULL)), SX4((u43900 & 0xFFFFFFFFULL)), '/')) & 0xFFFFFFFFULL;
+  P_31B0C_6: u43e00 = ((uint64_t)SDIVREM(SX4((u43a00 & 0xFFFFFFFFULL)), SX4((u43900 & 0xFFFFFFFFULL)), '%')) & 0xFFFFFFFFULL;
+  P_31B0C_7: RS1(0x47, 0x0ULL);
+  P_31B0C_8: RS1(0x44, (SX4((u43c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
+  P_31B0C_9: RS1(0x45, ((u43c00 & 0xFFFFFFFFULL) == 0x0ULL));
+  P_31B0C_10: u43f00 = (SHL((u43e00 & 0xFFFFFFFFULL), 0x10ULL, 4)) & 0xFFFFFFFFULL;
+  P_31B0C_11: u44000 = ((u43c00 & 0xFFFFFFFFULL) & 0xFFFFULL) & 0xFFFFFFFFULL;
+  P_31B0C_12: if ((uint32_t)(SX4(u43c00 & 0xFFFFFFFFULL) + 0x8000) > 0xFFFFu) { RS1(0x46, 1ULL); RS1(0x47, 0ULL); }   /* overflow: V set, register unchanged */
+    else { RS1(0x46, 0ULL); RS4(0x1C, (u43f00 & 0xFFFFFFFFULL) | (u44000 & 0xFFFFFFFFULL)); }
+  A_END_31B0C: ;
+A_31B0E: RR_INS(0x31B0EU); /* sub.b D2b,(-0x658e,A0) */
+  P_31B0E_0: ubc00 = (RG4(0x20) + 0xFFFF9A72ULL) & 0xFFFFFFFFULL;
+  P_31B0E_1: u17500 = (RG1(0xB)) & 0xFFULL;
+  P_31B0E_2: ubd00 = ((uint64_t)MRD1((uint32_t)(ubc00 & 0xFFFFFFFFULL))) & 0xFFULL;
+  P_31B0E_3: u17600 = ((ubd00 & 0xFFULL)) & 0xFFULL;
+  P_31B0E_4: RS1(0x47, ((u17600 & 0xFFULL) < (u17500 & 0xFFULL)));
+  P_31B0E_5: RS1(0x46, SBORROW((u17600 & 0xFFULL), (u17500 & 0xFFULL), 1));
+  P_31B0E_6: RS1(0x43, RG1(0x47));
+  P_31B0E_7: u17800 = ((u17600 & 0xFFULL) - (u17500 & 0xFFULL)) & 0xFFULL;
+  P_31B0E_8: ubd00 = ((u17800 & 0xFFULL)) & 0xFFULL;
+  P_31B0E_9: MWR1((uint32_t)(ubc00 & 0xFFFFFFFFULL), (ubd00 & 0xFFULL));
+  P_31B0E_10: RS1(0x44, (SX1((u17800 & 0xFFULL)) < SX1(0x0ULL)));
+  P_31B0E_11: RS1(0x45, ((u17800 & 0xFFULL) == 0x0ULL));
+  A_END_31B0E: ;
+A_31B12: RR_INS(0x31B12U); /* sub.l D7,#-0x5af955b0 */
+  rr_trap(0x31B12U, 0, "invalid instruction (data disassembled as code)");
+  rr_trap(0x31B06U, 0x31B18U, "fell off function end");
 }
 
 /* ---- FUN_00031b34 @ 0x031B34 ---- */
@@ -14047,6 +14036,29 @@ A_3252C: RR_INS(0x3252CU); /* jmp 0x0003666c.l */
   P_3252C_0: { if (rd_stop_on && rd_jump_stop(0x3666CU, 0x3252CU)) return; L_3666C(); return; }
   A_END_3252C: ;
   rr_trap(0x32528U, 0x32532U, "fell off function end");
+}
+
+/* ---- FUN_00032694 @ 0x032694 ---- */
+void L_32694_at(uint32_t pc_)
+{
+  uint64_t u12800 = 0;
+  uint64_t u12a00 = 0;
+  if (pc_ == 0x32694U && rd_on && rd_hook(0x32694U)) return;
+resume_:
+  switch (pc_) {
+  case 0x32694U: goto A_32694;
+  case 0x32698U: goto A_32698;
+  default: rr_jump(pc_, pc_); return;   /* another function owns it */
+  }
+A_32694: RR_INS(0x32694U); /* lea (0x8,PC),A0 */
+  P_32694_0: u12800 = (0x32694ULL + 0x2ULL) & 0xFFFFFFFFULL;
+  P_32694_1: u12a00 = ((u12800 & 0xFFFFFFFFULL) + 0x8ULL) & 0xFFFFFFFFULL;
+  P_32694_2: RS4(0x20, (u12a00 & 0xFFFFFFFFULL));
+  A_END_32694: ;
+A_32698: RR_INS(0x32698U); /* jmp 0x000366d2.l */
+  P_32698_0: { if (rd_stop_on && rd_jump_stop(0x366D2U, 0x32698U)) return; L_366D2(); return; }
+  A_END_32698: ;
+  rr_trap(0x32694U, 0x3269EU, "fell off function end");
 }
 
 /* ---- FUN_000326b2 @ 0x0326B2 ---- */
@@ -22178,6 +22190,29 @@ A_33372: RR_INS(0x33372U); /* or.b D0b,D0b */
   rr_trap(0x33372U, 0x33374U, "fell off function end");
 }
 
+/* ---- FUN_000334d4 @ 0x0334D4 ---- */
+void L_334D4_at(uint32_t pc_)
+{
+  uint64_t u12800 = 0;
+  uint64_t u12a00 = 0;
+  if (pc_ == 0x334D4U && rd_on && rd_hook(0x334D4U)) return;
+resume_:
+  switch (pc_) {
+  case 0x334D4U: goto A_334D4;
+  case 0x334D8U: goto A_334D8;
+  default: rr_jump(pc_, pc_); return;   /* another function owns it */
+  }
+A_334D4: RR_INS(0x334D4U); /* lea (0x8,PC),A0 */
+  P_334D4_0: u12800 = (0x334D4ULL + 0x2ULL) & 0xFFFFFFFFULL;
+  P_334D4_1: u12a00 = ((u12800 & 0xFFFFFFFFULL) + 0x8ULL) & 0xFFFFFFFFULL;
+  P_334D4_2: RS4(0x20, (u12a00 & 0xFFFFFFFFULL));
+  A_END_334D4: ;
+A_334D8: RR_INS(0x334D8U); /* jmp 0x000366d2.l */
+  P_334D8_0: { if (rd_stop_on && rd_jump_stop(0x366D2U, 0x334D8U)) return; L_366D2(); return; }
+  A_END_334D8: ;
+  rr_trap(0x334D4U, 0x334DEU, "fell off function end");
+}
+
 /* ---- FUN_000334f2 @ 0x0334F2 ---- */
 void L_334F2_at(uint32_t pc_)
 {
@@ -24357,426 +24392,5 @@ A_33936: RR_INS(0x33936U); /* rts */
   A_END_33936: ;
   if (rd_stop_on && rd_jump_stop(0x33938U, 0x33936U)) return;
   L_33938(); return;
-}
-
-/* ---- FUN_00033938 @ 0x033938 ---- */
-void L_33938_at(uint32_t pc_)
-{
-  uint64_t ua500 = 0;
-  uint64_t ua600 = 0;
-  if (pc_ == 0x33938U && rd_on && rd_hook(0x33938U)) return;
-resume_:
-  switch (pc_) {
-  case 0x33938U: goto A_33938;
-  case 0x3393EU: goto A_3393E;
-  case 0x33942U: goto A_33942;
-  case 0x33946U: goto A_33946;
-  case 0x33948U: goto A_33948;
-  case 0x3394AU: goto A_3394A;
-  default: rr_jump(pc_, pc_); return;   /* another function owns it */
-  }
-A_33938: RR_INS(0x33938U); /* jsr 0x00023e0a.l */
-  P_33938_0: RS4(0x3C, RG4(0x3C) - 0x4ULL);
-  P_33938_1: MWR4((uint32_t)RG4(0x3C), 0x3393EULL);
-  P_33938_2: { int j_ = rr_call_push(0x3393EU); RR_POLL(); L_23E0A(); if (rr_after_call(j_)) return; if (rr_ret_to >= 0x33938U && rr_ret_to <= 0x3394AU) { pc_ = rr_ret_to; goto resume_; } rr_jump(rr_ret_to, 0x33938U); return; }
-  A_END_33938: ;
-A_3393E: RR_INS(0x3393EU); /* bsr.w 0x000339fc */
-  P_3393E_0: RS4(0x3C, RG4(0x3C) - 0x4ULL);
-  P_3393E_1: MWR4((uint32_t)RG4(0x3C), 0x33942ULL);
-  P_3393E_2: { int j_ = rr_call_push(0x33942U); RR_POLL(); L_339FC(); if (rr_after_call(j_)) return; if (rr_ret_to >= 0x33938U && rr_ret_to <= 0x3394AU) { pc_ = rr_ret_to; goto resume_; } rr_jump(rr_ret_to, 0x3393EU); return; }
-  A_END_3393E: ;
-A_33942: RR_INS(0x33942U); /* tst.w (-0x715c,A6) */
-  P_33942_0: ua500 = (RG4(0x38) + 0xFFFF8EA4ULL) & 0xFFFFFFFFULL;
-  P_33942_1: RS1(0x46, 0x0ULL);
-  P_33942_2: RS1(0x47, 0x0ULL);
-  P_33942_3: ua600 = ((uint64_t)MRD2((uint32_t)(ua500 & 0xFFFFFFFFULL))) & 0xFFFFULL;
-  P_33942_4: RS1(0x44, (SX2((ua600 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_33942_5: ua600 = ((uint64_t)MRD2((uint32_t)(ua500 & 0xFFFFFFFFULL))) & 0xFFFFULL;
-  P_33942_6: RS1(0x45, ((ua600 & 0xFFFFULL) == 0x0ULL));
-  A_END_33942: ;
-A_33946: RR_INS(0x33946U); /* beq.b 0x0003394a */
-  P_33946_0: if (RG1(0x45)) { goto A_3394A; }
-  A_END_33946: ;
-A_33948: RR_INS(0x33948U); /* rts */
-  P_33948_0: RS4(0x50, (uint64_t)MRD4((uint32_t)RG4(0x3C)));
-  P_33948_1: RS4(0x3C, RG4(0x3C) + 0x4ULL);
-  P_33948_2: { uint32_t t_ = (uint32_t)RG4(0x50); if (rr_return(t_)) return; RR_POLL(); if (t_ >= 0x33938U && t_ <= 0x3394AU) { pc_ = t_; goto resume_; } rr_jump(t_, 0x33948U); return; }
-  A_END_33948: ;
-A_3394A: RR_INS(0x3394AU); /* rts */
-  P_3394A_0: RS4(0x50, (uint64_t)MRD4((uint32_t)RG4(0x3C)));
-  P_3394A_1: RS4(0x3C, RG4(0x3C) + 0x4ULL);
-  P_3394A_2: { uint32_t t_ = (uint32_t)RG4(0x50); if (rr_return(t_)) return; RR_POLL(); if (t_ >= 0x33938U && t_ <= 0x3394AU) { pc_ = t_; goto resume_; } rr_jump(t_, 0x3394AU); return; }
-  A_END_3394A: ;
-  if (rd_stop_on && rd_jump_stop(0x3394CU, 0x3394AU)) return;
-  L_3394C(); return;
-}
-
-/* ---- FUN_0003394c @ 0x03394C ---- */
-void L_3394C_at(uint32_t pc_)
-{
-  uint64_t u9300 = 0;
-  uint64_t u9400 = 0;
-  uint64_t ua500 = 0;
-  uint64_t ua600 = 0;
-  uint64_t uf200 = 0;
-  uint64_t uf300 = 0;
-  uint64_t u10400 = 0;
-  uint64_t u10500 = 0;
-  uint64_t u43900 = 0;
-  uint64_t u43a00 = 0;
-  uint64_t u43c00 = 0;
-  uint64_t u43e00 = 0;
-  uint64_t u43f00 = 0;
-  uint64_t u44000 = 0;
-  uint64_t u49b00 = 0;
-  uint64_t u49c00 = 0;
-  if (pc_ == 0x3394CU && rd_on && rd_hook(0x3394CU)) return;
-resume_:
-  switch (pc_) {
-  case 0x3394CU: goto A_3394C;
-  case 0x33952U: goto A_33952;
-  case 0x33958U: goto A_33958;
-  case 0x3395EU: goto A_3395E;
-  case 0x33964U: goto A_33964;
-  case 0x3396AU: goto A_3396A;
-  case 0x33970U: goto A_33970;
-  case 0x33974U: goto A_33974;
-  case 0x33978U: goto A_33978;
-  case 0x3397CU: goto A_3397C;
-  case 0x33980U: goto A_33980;
-  case 0x33984U: goto A_33984;
-  case 0x33988U: goto A_33988;
-  case 0x3398EU: goto A_3398E;
-  default: rr_jump(pc_, pc_); return;   /* another function owns it */
-  }
-A_3394C: RR_INS(0x3394CU); /* move.l (0x20,A5),(-0x5f56,A6) */
-  P_3394C_0: u9300 = (RG4(0x34) + 0x20ULL) & 0xFFFFFFFFULL;
-  P_3394C_1: u9400 = ((uint64_t)MRD4((uint32_t)(u9300 & 0xFFFFFFFFULL))) & 0xFFFFFFFFULL;
-  P_3394C_2: u49c00 = ((u9400 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_3394C_3: uf200 = (RG4(0x38) + 0xFFFFA0AAULL) & 0xFFFFFFFFULL;
-  P_3394C_4: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_3394C_5: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_3394C_6: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_3394C_7: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_3394C_8: RS1(0x46, 0x0ULL);
-  P_3394C_9: RS1(0x47, 0x0ULL);
-  A_END_3394C: ;
-A_33952: RR_INS(0x33952U); /* move.l (0x24,A5),(-0x5f52,A6) */
-  P_33952_0: u9300 = (RG4(0x34) + 0x24ULL) & 0xFFFFFFFFULL;
-  P_33952_1: u9400 = ((uint64_t)MRD4((uint32_t)(u9300 & 0xFFFFFFFFULL))) & 0xFFFFFFFFULL;
-  P_33952_2: u49c00 = ((u9400 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_33952_3: uf200 = (RG4(0x38) + 0xFFFFA0AEULL) & 0xFFFFFFFFULL;
-  P_33952_4: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_33952_5: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_33952_6: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_33952_7: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_33952_8: RS1(0x46, 0x0ULL);
-  P_33952_9: RS1(0x47, 0x0ULL);
-  A_END_33952: ;
-A_33958: RR_INS(0x33958U); /* move.l (0x28,A5),(-0x5f4e,A6) */
-  P_33958_0: u9300 = (RG4(0x34) + 0x28ULL) & 0xFFFFFFFFULL;
-  P_33958_1: u9400 = ((uint64_t)MRD4((uint32_t)(u9300 & 0xFFFFFFFFULL))) & 0xFFFFFFFFULL;
-  P_33958_2: u49c00 = ((u9400 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_33958_3: uf200 = (RG4(0x38) + 0xFFFFA0B2ULL) & 0xFFFFFFFFULL;
-  P_33958_4: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_33958_5: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_33958_6: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_33958_7: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_33958_8: RS1(0x46, 0x0ULL);
-  P_33958_9: RS1(0x47, 0x0ULL);
-  A_END_33958: ;
-A_3395E: RR_INS(0x3395EU); /* move.w (0x2c,A5),(-0x5f4a,A6) */
-  P_3395E_0: ua500 = (RG4(0x34) + 0x2CULL) & 0xFFFFFFFFULL;
-  P_3395E_1: ua600 = ((uint64_t)MRD2((uint32_t)(ua500 & 0xFFFFFFFFULL))) & 0xFFFFULL;
-  P_3395E_2: u49b00 = ((ua600 & 0xFFFFULL)) & 0xFFFFULL;
-  P_3395E_3: u10400 = (RG4(0x38) + 0xFFFFA0B6ULL) & 0xFFFFFFFFULL;
-  P_3395E_4: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_3395E_5: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_3395E_6: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_3395E_7: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_3395E_8: RS1(0x46, 0x0ULL);
-  P_3395E_9: RS1(0x47, 0x0ULL);
-  A_END_3395E: ;
-A_33964: RR_INS(0x33964U); /* move.w (0x2e,A5),(-0x5f48,A6) */
-  P_33964_0: ua500 = (RG4(0x34) + 0x2EULL) & 0xFFFFFFFFULL;
-  P_33964_1: ua600 = ((uint64_t)MRD2((uint32_t)(ua500 & 0xFFFFFFFFULL))) & 0xFFFFULL;
-  P_33964_2: u49b00 = ((ua600 & 0xFFFFULL)) & 0xFFFFULL;
-  P_33964_3: u10400 = (RG4(0x38) + 0xFFFFA0B8ULL) & 0xFFFFFFFFULL;
-  P_33964_4: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_33964_5: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_33964_6: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_33964_7: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_33964_8: RS1(0x46, 0x0ULL);
-  P_33964_9: RS1(0x47, 0x0ULL);
-  A_END_33964: ;
-A_3396A: RR_INS(0x3396AU); /* move.w (0x30,A5),(-0x5f46,A6) */
-  P_3396A_0: ua500 = (RG4(0x34) + 0x30ULL) & 0xFFFFFFFFULL;
-  P_3396A_1: ua600 = ((uint64_t)MRD2((uint32_t)(ua500 & 0xFFFFFFFFULL))) & 0xFFFFULL;
-  P_3396A_2: u49b00 = ((ua600 & 0xFFFFULL)) & 0xFFFFULL;
-  P_3396A_3: u10400 = (RG4(0x38) + 0xFFFFA0BAULL) & 0xFFFFFFFFULL;
-  P_3396A_4: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_3396A_5: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_3396A_6: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_3396A_7: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_3396A_8: RS1(0x46, 0x0ULL);
-  P_3396A_9: RS1(0x47, 0x0ULL);
-  A_END_3396A: ;
-A_33970: RR_INS(0x33970U); /* move.l (0x32,A5),D0 */
-  P_33970_0: u9300 = (RG4(0x34) + 0x32ULL) & 0xFFFFFFFFULL;
-  P_33970_1: u9400 = ((uint64_t)MRD4((uint32_t)(u9300 & 0xFFFFFFFFULL))) & 0xFFFFFFFFULL;
-  P_33970_2: u49c00 = ((u9400 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_33970_3: RS4(0x0, (u49c00 & 0xFFFFFFFFULL));
-  P_33970_4: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_33970_5: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_33970_6: RS1(0x46, 0x0ULL);
-  P_33970_7: RS1(0x47, 0x0ULL);
-  A_END_33970: ;
-A_33974: RR_INS(0x33974U); /* move.l D0,(-0x5f2c,A6) */
-  P_33974_0: u49c00 = (RG4(0x0)) & 0xFFFFFFFFULL;
-  P_33974_1: uf200 = (RG4(0x38) + 0xFFFFA0D4ULL) & 0xFFFFFFFFULL;
-  P_33974_2: uf300 = ((u49c00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
-  P_33974_3: MWR4((uint32_t)(uf200 & 0xFFFFFFFFULL), (uf300 & 0xFFFFFFFFULL));
-  P_33974_4: RS1(0x44, (SX4((u49c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_33974_5: RS1(0x45, ((u49c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_33974_6: RS1(0x46, 0x0ULL);
-  P_33974_7: RS1(0x47, 0x0ULL);
-  A_END_33974: ;
-A_33978: RR_INS(0x33978U); /* divs.w #0x90,D0 */
-  P_33978_0: u43900 = ((uint64_t)SX2(0x90ULL)) & 0xFFFFFFFFULL;
-  P_33978_1: u43a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
-  P_33978_2: u43c00 = ((uint64_t)SDIVREM(SX4((u43a00 & 0xFFFFFFFFULL)), SX4((u43900 & 0xFFFFFFFFULL)), '/')) & 0xFFFFFFFFULL;
-  P_33978_3: u43e00 = ((uint64_t)SDIVREM(SX4((u43a00 & 0xFFFFFFFFULL)), SX4((u43900 & 0xFFFFFFFFULL)), '%')) & 0xFFFFFFFFULL;
-  P_33978_4: RS1(0x47, 0x0ULL);
-  P_33978_5: RS1(0x44, (SX4((u43c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
-  P_33978_6: RS1(0x45, ((u43c00 & 0xFFFFFFFFULL) == 0x0ULL));
-  P_33978_7: u43f00 = (SHL((u43e00 & 0xFFFFFFFFULL), 0x10ULL, 4)) & 0xFFFFFFFFULL;
-  P_33978_8: u44000 = ((u43c00 & 0xFFFFFFFFULL) & 0xFFFFULL) & 0xFFFFFFFFULL;
-  P_33978_9: if ((uint32_t)(SX4(u43c00 & 0xFFFFFFFFULL) + 0x8000) > 0xFFFFu) { RS1(0x46, 1ULL); RS1(0x47, 0ULL); }   /* overflow: V set, register unchanged */
-    else { RS1(0x46, 0ULL); RS4(0x0, (u43f00 & 0xFFFFFFFFULL) | (u44000 & 0xFFFFFFFFULL)); }
-  A_END_33978: ;
-A_3397C: RR_INS(0x3397CU); /* move.w D0w,(-0x5ec4,A6) */
-  P_3397C_0: u49b00 = (RG2(0x2)) & 0xFFFFULL;
-  P_3397C_1: u10400 = (RG4(0x38) + 0xFFFFA13CULL) & 0xFFFFFFFFULL;
-  P_3397C_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_3397C_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_3397C_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_3397C_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_3397C_6: RS1(0x46, 0x0ULL);
-  P_3397C_7: RS1(0x47, 0x0ULL);
-  A_END_3397C: ;
-A_33980: RR_INS(0x33980U); /* move.w D0w,(-0x5ee2,A6) */
-  P_33980_0: u49b00 = (RG2(0x2)) & 0xFFFFULL;
-  P_33980_1: u10400 = (RG4(0x38) + 0xFFFFA11EULL) & 0xFFFFFFFFULL;
-  P_33980_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_33980_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_33980_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_33980_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_33980_6: RS1(0x46, 0x0ULL);
-  P_33980_7: RS1(0x47, 0x0ULL);
-  A_END_33980: ;
-A_33984: RR_INS(0x33984U); /* move.w D0w,(-0x5ee0,A6) */
-  P_33984_0: u49b00 = (RG2(0x2)) & 0xFFFFULL;
-  P_33984_1: u10400 = (RG4(0x38) + 0xFFFFA120ULL) & 0xFFFFFFFFULL;
-  P_33984_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_33984_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_33984_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_33984_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_33984_6: RS1(0x46, 0x0ULL);
-  P_33984_7: RS1(0x47, 0x0ULL);
-  A_END_33984: ;
-A_33988: RR_INS(0x33988U); /* move.w #0x0,(-0x5ece,A6) */
-  P_33988_0: u49b00 = (0x0ULL) & 0xFFFFULL;
-  P_33988_1: u10400 = (RG4(0x38) + 0xFFFFA132ULL) & 0xFFFFFFFFULL;
-  P_33988_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_33988_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_33988_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_33988_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_33988_6: RS1(0x46, 0x0ULL);
-  P_33988_7: RS1(0x47, 0x0ULL);
-  A_END_33988: ;
-A_3398E: RR_INS(0x3398EU); /* rts */
-  P_3398E_0: RS4(0x50, (uint64_t)MRD4((uint32_t)RG4(0x3C)));
-  P_3398E_1: RS4(0x3C, RG4(0x3C) + 0x4ULL);
-  P_3398E_2: { uint32_t t_ = (uint32_t)RG4(0x50); if (rr_return(t_)) return; RR_POLL(); if (t_ >= 0x3394CU && t_ <= 0x3398EU) { pc_ = t_; goto resume_; } rr_jump(t_, 0x3398EU); return; }
-  A_END_3398E: ;
-  if (rd_stop_on && rd_jump_stop(0x33990U, 0x3398EU)) return;
-  L_33990(); return;
-}
-
-/* ---- FUN_00033990 @ 0x033990 ---- */
-void L_33990_at(uint32_t pc_)
-{
-  uint64_t u10400 = 0;
-  uint64_t u10500 = 0;
-  uint64_t u41700 = 0;
-  uint64_t u41900 = 0;
-  uint64_t u49b00 = 0;
-  if (pc_ == 0x33990U && rd_on && rd_hook(0x33990U)) return;
-resume_:
-  switch (pc_) {
-  case 0x33990U: goto A_33990;
-  case 0x33996U: goto A_33996;
-  case 0x33998U: goto A_33998;
-  case 0x3399EU: goto A_3399E;
-  case 0x339A4U: goto A_339A4;
-  case 0x339AAU: goto A_339AA;
-  case 0x339B0U: goto A_339B0;
-  case 0x339B6U: goto A_339B6;
-  case 0x339BCU: goto A_339BC;
-  case 0x339BEU: goto A_339BE;
-  case 0x339C4U: goto A_339C4;
-  case 0x339CAU: goto A_339CA;
-  case 0x339D0U: goto A_339D0;
-  case 0x339D6U: goto A_339D6;
-  case 0x339DCU: goto A_339DC;
-  case 0x339E2U: goto A_339E2;
-  default: rr_jump(pc_, pc_); return;   /* another function owns it */
-  }
-A_33990: RR_INS(0x33990U); /* cmpi.w #0x2,(-0x713e,A6) */
-  P_33990_0: u10400 = (RG4(0x38) + 0xFFFF8EC2ULL) & 0xFFFFFFFFULL;
-  P_33990_1: u10500 = ((uint64_t)MRD2((uint32_t)(u10400 & 0xFFFFFFFFULL))) & 0xFFFFULL;
-  P_33990_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
-  P_33990_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x2ULL));
-  P_33990_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x2ULL, 2));
-  P_33990_5: RS1(0x43, RG1(0x47));
-  P_33990_6: u41900 = ((u41700 & 0xFFFFULL) - 0x2ULL) & 0xFFFFULL;
-  P_33990_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_33990_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
-  A_END_33990: ;
-A_33996: RR_INS(0x33996U); /* beq.b 0x000339be */
-  P_33996_0: if (RG1(0x45)) { goto A_339BE; }
-  A_END_33996: ;
-A_33998: RR_INS(0x33998U); /* move.w #0x40,(0x53a,A5) */
-  P_33998_0: u49b00 = (0x40ULL) & 0xFFFFULL;
-  P_33998_1: u10400 = (RG4(0x34) + 0x53AULL) & 0xFFFFFFFFULL;
-  P_33998_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_33998_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_33998_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_33998_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_33998_6: RS1(0x46, 0x0ULL);
-  P_33998_7: RS1(0x47, 0x0ULL);
-  A_END_33998: ;
-A_3399E: RR_INS(0x3399EU); /* move.w #-0x90,(0x53c,A5) */
-  P_3399E_0: u49b00 = (0xFF70ULL) & 0xFFFFULL;
-  P_3399E_1: u10400 = (RG4(0x34) + 0x53CULL) & 0xFFFFFFFFULL;
-  P_3399E_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_3399E_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_3399E_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_3399E_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_3399E_6: RS1(0x46, 0x0ULL);
-  P_3399E_7: RS1(0x47, 0x0ULL);
-  A_END_3399E: ;
-A_339A4: RR_INS(0x339A4U); /* move.w #0x160,(0x53e,A5) */
-  P_339A4_0: u49b00 = (0x160ULL) & 0xFFFFULL;
-  P_339A4_1: u10400 = (RG4(0x34) + 0x53EULL) & 0xFFFFFFFFULL;
-  P_339A4_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_339A4_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_339A4_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_339A4_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_339A4_6: RS1(0x46, 0x0ULL);
-  P_339A4_7: RS1(0x47, 0x0ULL);
-  A_END_339A4: ;
-A_339AA: RR_INS(0x339AAU); /* move.w #0x0,(0x540,A5) */
-  P_339AA_0: u49b00 = (0x0ULL) & 0xFFFFULL;
-  P_339AA_1: u10400 = (RG4(0x34) + 0x540ULL) & 0xFFFFFFFFULL;
-  P_339AA_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_339AA_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_339AA_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_339AA_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_339AA_6: RS1(0x46, 0x0ULL);
-  P_339AA_7: RS1(0x47, 0x0ULL);
-  A_END_339AA: ;
-A_339B0: RR_INS(0x339B0U); /* move.w #-0x2000,(0x542,A5) */
-  P_339B0_0: u49b00 = (0xE000ULL) & 0xFFFFULL;
-  P_339B0_1: u10400 = (RG4(0x34) + 0x542ULL) & 0xFFFFFFFFULL;
-  P_339B0_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_339B0_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_339B0_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_339B0_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_339B0_6: RS1(0x46, 0x0ULL);
-  P_339B0_7: RS1(0x47, 0x0ULL);
-  A_END_339B0: ;
-A_339B6: RR_INS(0x339B6U); /* move.w #-0x2c00,(0x544,A5) */
-  P_339B6_0: u49b00 = (0xD400ULL) & 0xFFFFULL;
-  P_339B6_1: u10400 = (RG4(0x34) + 0x544ULL) & 0xFFFFFFFFULL;
-  P_339B6_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_339B6_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_339B6_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_339B6_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_339B6_6: RS1(0x46, 0x0ULL);
-  P_339B6_7: RS1(0x47, 0x0ULL);
-  A_END_339B6: ;
-A_339BC: RR_INS(0x339BCU); /* rts */
-  P_339BC_0: RS4(0x50, (uint64_t)MRD4((uint32_t)RG4(0x3C)));
-  P_339BC_1: RS4(0x3C, RG4(0x3C) + 0x4ULL);
-  P_339BC_2: { uint32_t t_ = (uint32_t)RG4(0x50); if (rr_return(t_)) return; RR_POLL(); if (t_ >= 0x33990U && t_ <= 0x339E2U) { pc_ = t_; goto resume_; } rr_jump(t_, 0x339BCU); return; }
-  A_END_339BC: ;
-A_339BE: RR_INS(0x339BEU); /* move.w #-0x40,(0x53a,A5) */
-  P_339BE_0: u49b00 = (0xFFC0ULL) & 0xFFFFULL;
-  P_339BE_1: u10400 = (RG4(0x34) + 0x53AULL) & 0xFFFFFFFFULL;
-  P_339BE_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_339BE_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_339BE_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_339BE_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_339BE_6: RS1(0x46, 0x0ULL);
-  P_339BE_7: RS1(0x47, 0x0ULL);
-  A_END_339BE: ;
-A_339C4: RR_INS(0x339C4U); /* move.w #-0x90,(0x53c,A5) */
-  P_339C4_0: u49b00 = (0xFF70ULL) & 0xFFFFULL;
-  P_339C4_1: u10400 = (RG4(0x34) + 0x53CULL) & 0xFFFFFFFFULL;
-  P_339C4_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_339C4_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_339C4_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_339C4_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_339C4_6: RS1(0x46, 0x0ULL);
-  P_339C4_7: RS1(0x47, 0x0ULL);
-  A_END_339C4: ;
-A_339CA: RR_INS(0x339CAU); /* move.w #0x160,(0x53e,A5) */
-  P_339CA_0: u49b00 = (0x160ULL) & 0xFFFFULL;
-  P_339CA_1: u10400 = (RG4(0x34) + 0x53EULL) & 0xFFFFFFFFULL;
-  P_339CA_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_339CA_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_339CA_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_339CA_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_339CA_6: RS1(0x46, 0x0ULL);
-  P_339CA_7: RS1(0x47, 0x0ULL);
-  A_END_339CA: ;
-A_339D0: RR_INS(0x339D0U); /* move.w #0x0,(0x540,A5) */
-  P_339D0_0: u49b00 = (0x0ULL) & 0xFFFFULL;
-  P_339D0_1: u10400 = (RG4(0x34) + 0x540ULL) & 0xFFFFFFFFULL;
-  P_339D0_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_339D0_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_339D0_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_339D0_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_339D0_6: RS1(0x46, 0x0ULL);
-  P_339D0_7: RS1(0x47, 0x0ULL);
-  A_END_339D0: ;
-A_339D6: RR_INS(0x339D6U); /* move.w #-0x2000,(0x542,A5) */
-  P_339D6_0: u49b00 = (0xE000ULL) & 0xFFFFULL;
-  P_339D6_1: u10400 = (RG4(0x34) + 0x542ULL) & 0xFFFFFFFFULL;
-  P_339D6_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_339D6_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_339D6_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_339D6_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_339D6_6: RS1(0x46, 0x0ULL);
-  P_339D6_7: RS1(0x47, 0x0ULL);
-  A_END_339D6: ;
-A_339DC: RR_INS(0x339DCU); /* move.w #-0x5400,(0x544,A5) */
-  P_339DC_0: u49b00 = (0xAC00ULL) & 0xFFFFULL;
-  P_339DC_1: u10400 = (RG4(0x34) + 0x544ULL) & 0xFFFFFFFFULL;
-  P_339DC_2: u10500 = ((u49b00 & 0xFFFFULL)) & 0xFFFFULL;
-  P_339DC_3: MWR2((uint32_t)(u10400 & 0xFFFFFFFFULL), (u10500 & 0xFFFFULL));
-  P_339DC_4: RS1(0x44, (SX2((u49b00 & 0xFFFFULL)) < SX2(0x0ULL)));
-  P_339DC_5: RS1(0x45, ((u49b00 & 0xFFFFULL) == 0x0ULL));
-  P_339DC_6: RS1(0x46, 0x0ULL);
-  P_339DC_7: RS1(0x47, 0x0ULL);
-  A_END_339DC: ;
-A_339E2: RR_INS(0x339E2U); /* rts */
-  P_339E2_0: RS4(0x50, (uint64_t)MRD4((uint32_t)RG4(0x3C)));
-  P_339E2_1: RS4(0x3C, RG4(0x3C) + 0x4ULL);
-  P_339E2_2: { uint32_t t_ = (uint32_t)RG4(0x50); if (rr_return(t_)) return; RR_POLL(); if (t_ >= 0x33990U && t_ <= 0x339E2U) { pc_ = t_; goto resume_; } rr_jump(t_, 0x339E2U); return; }
-  A_END_339E2: ;
-  if (rd_stop_on && rd_jump_stop(0x339E4U, 0x339E2U)) return;
-  L_339E4(); return;
 }
 

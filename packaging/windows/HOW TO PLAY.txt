@@ -1,4 +1,4 @@
-PROP CYCLE, RAVE RACER, TOKYO WARS, DIRT DASH, ARMADILLO RACING, AIR COMBAT 22, TIME CRISIS, ACE DRIVER, CYBER COMMANDO, RIDGE RACER 2, CYBER SLED, TIME CRISIS 2, CRISIS ZONE, ANGLER KING and MOTOCROSS GO!
+PROP CYCLE, RAVE RACER, TOKYO WARS, DIRT DASH, ARMADILLO RACING, AIR COMBAT 22, TIME CRISIS, ACE DRIVER, CYBER COMMANDO, RIDGE RACER 2, CYBER SLED, STARBLADE, TIME CRISIS 2, CRISIS ZONE, ANGLER KING and MOTOCROSS GO!
 ==============================================================================================================================================================
 
 1. Put the MAME ROM sets into the "roms" folder (don't unzip them):
@@ -13,12 +13,13 @@ PROP CYCLE, RAVE RACER, TOKYO WARS, DIRT DASH, ARMADILLO RACING, AIR COMBAT 22, 
      Cyber Commando  cybrcomm.zip  and  namcoc74.zip
      Ridge Racer 2   ridgera2.zip  and  namcoc74.zip
      Cyber Sled   cybsled.zip  and  namcoc67.zip  and  namcoc68.zip
+     Starblade    starblad.zip  and  namcoc67.zip  and  namcoc68.zip
      Time Crisis 2  timecrs2.zip
      Crisis Zone  crszone.zip
      Angler King  aking.zip
      Motocross Go!  motoxgo.zip
 
-2. Double-click PropCycle.exe, RaveRacer.exe, TokyoWars.exe, DirtDash.exe, ArmadilloRacing.exe, AirCombat22.exe, TimeCrisis.exe, AceDriver.exe, CyberCommando.exe, RidgeRacer2.exe, CyberSled.exe, TimeCrisis2.exe, CrisisZone.exe, AnglerKing.exe or MotocrossGo.exe.
+2. Double-click PropCycle.exe, RaveRacer.exe, TokyoWars.exe, DirtDash.exe, ArmadilloRacing.exe, AirCombat22.exe, TimeCrisis.exe, AceDriver.exe, CyberCommando.exe, RidgeRacer2.exe, CyberSled.exe, Starblade.exe, TimeCrisis2.exe, CrisisZone.exe, AnglerKing.exe or MotocrossGo.exe.
 
 That's it. The first start takes a few seconds while it unpacks the ROMs.
 Nothing needs installing. Keep the "mesa" folder beside PropCycle.exe: it is
@@ -163,6 +164,15 @@ KEYS -- CYBER SLED
   Pad: the left and right sticks are the two levers, A / RT gun, B / LT missile, Y view.
   Two joysticks: Esc -> Controls (see TWO STICKS below).
 
+KEYS -- STARBLADE
+-----------------
+  5             insert a coin (a game costs two)        1 / Enter   start
+  The MOUSE moves the sight, its buttons fire. Arrow keys move the sight too.
+  Left Ctrl / Z / Space    fire          F2          the operator's test switch      9   service
+  Esc           menu (Controls: mouse on / off, stick sensitivity, stick up / down; every key can be changed)
+  F12           screenshot
+  Pad: left stick aim, A / RT fire, Back coin, Start start, R3 menu.
+
 TWO STICKS -- CYBER SLED, CYBER COMMANDO AND TOKYO WARS
 -------------------------------------------------------
   Tokyo Wars drives the tank the same way: each stick is one track. Both forward = forward, both back =
@@ -190,13 +200,14 @@ PROBLEMS?
                                 (World, TS2 Ver.B), "acedrive" (World, AD2)
                                 plus "namcoc74", "cybrcomm" (Japan, CY1)
                                 plus "namcoc74", "ridgera2" (World, RRS2)
-                                plus "namcoc74", and "cybsled" (World, CY2)
-                                plus "namcoc67" and "namcoc68".
+                                plus "namcoc74", "cybsled" (World, CY2)
+                                plus "namcoc67" and "namcoc68", and
+                                "starblad" (World, ST2) plus the same two.
 
 "Windows protected your PC"     Click "More info", then "Run anyway".
                                 (The games are not signed.)
 
-Slow or stuttering              Open the game's log (raveracer.log, tokyowars.log, dirtdash.log, adillor.log, airco22.log, timecris.log, acedriver.log, cybrcomm.log, ridgeracer2.log, cybsled.log,
+Slow or stuttering              Open the game's log (raveracer.log, tokyowars.log, dirtdash.log, adillor.log, airco22.log, timecris.log, acedriver.log, cybrcomm.log, ridgeracer2.log, cybsled.log, starblade.log,
                                 propcycl.log beside the .exe). The line "[HOST] OpenGL: ..." says which
                                 graphics chip is used: on a laptop with two of them it must be the
                                 fast one (NVIDIA / AMD card). If not, set it by hand: Windows Settings >
@@ -210,7 +221,7 @@ Black screen or won't start     Update your graphics driver. In a virtual
                                 PropCycle.exe.
 
 Something else                  Each game writes a log beside it, from its
-                                last start: propcycl.log / raveracer.log / tokyowar.log / dirtdash.log / adillor.log / airco22.log / timecris.log / acedriver.log / cybrcomm.log / ridgeracer2.log / cybsled.log.
+                                last start: propcycl.log / raveracer.log / tokyowar.log / dirtdash.log / adillor.log / airco22.log / timecris.log / acedriver.log / cybrcomm.log / ridgeracer2.log / cybsled.log / starblade.log.
                                 It says what went wrong.
 
 Settings on the command line (a shortcut's "Target", after the .exe): --set KEY=VALUE for any line of

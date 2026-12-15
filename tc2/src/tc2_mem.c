@@ -14,6 +14,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "eng_savefile.h"
 #include "lift_rt.h"
 #include "tc2_host.h"
 #include "tc2_game.h"
@@ -164,19 +165,17 @@ void tc2_backup_save(int force)
 {
     if (!backup_on || tc2_crashing) return;
     const uint8_t *m = vram_mem[0];
-    (void)force;                                            /* periodic and at exit alike: only when it changed */
+    /* periodic (force 0) and at exit (1) alike: only when it changed */
     if (!memcmp(m, backup_saved, sizeof backup_saved)) return;
-    char tmp[1100]; snprintf(tmp, sizeof tmp, "%s.tmp", backup_path);
-    FILE *f = fopen(tmp, "wb");
-    if (!f) { fprintf(stderr, "[NV] cannot write %s\n", tmp); backup_on = 0; return; }
+    static uint8_t img[8 + sizeof backup_saved + 4]; static int warned;
     uint32_t sum = 0; for (size_t i = 0; i < sizeof backup_saved; i++) sum += m[i];
     const uint8_t s4[4] = { (uint8_t)(sum >> 24), (uint8_t)(sum >> 16), (uint8_t)(sum >> 8), (uint8_t)sum };
-    const int ok = fwrite("TC2BKUP1", 1, 8, f) == 8 && fwrite(m, 1, sizeof backup_saved, f) == sizeof backup_saved && fwrite(s4, 1, 4, f) == 4;
-    if (fclose(f) != 0 || !ok) { remove(tmp); fprintf(stderr, "[NV] writing %s failed\n", tmp); return; }
-#ifdef _WIN32
-    remove(backup_path);                                   /* Windows' rename does not replace */
-#endif
-    if (rename(tmp, backup_path) != 0) { fprintf(stderr, "[NV] cannot replace %s\n", backup_path); return; }
+    memcpy(img, "TC2BKUP1", 8); memcpy(img + 8, m, sizeof backup_saved); memcpy(img + 8 + sizeof backup_saved, s4, 4);
+    if (!eng_save_file(backup_path, img, sizeof img, force != 0)) {   /* tried again at the next check: a file another program has open for a moment */
+        if (!warned || force) fprintf(stderr, "[NV] cannot write %s: settings and rankings are not saved\n", backup_path);
+        warned = 1; return;
+    }
+    warned = 0;
     memcpy(backup_saved, m, sizeof backup_saved);
     fprintf(stderr, "[NV] backup RAM saved to %s\n", backup_path);
 }

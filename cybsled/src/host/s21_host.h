@@ -2,6 +2,7 @@
 #ifndef S21_HOST_H
 #define S21_HOST_H
 #include <stdint.h>
+#include <stdbool.h>
 #include <SDL2/SDL.h>
 #include "eng_ui.h"
 #define S21_PIC_W 496
@@ -21,6 +22,7 @@ void s21_input_event(const SDL_Event *e);
 void s21_input_update(void);
 void s21_input_neutral(void);
 void s21_input_set_test(int on);              /* the Test switch (the Controls page's toggle) */
+bool s21_input_hide_pointer(void);            /* the mouse aims just now: no pointer over the window */
 /* the Debug page (s21_debug_page.c): the developer test mode left in the ROM (PLAN.md Module I) */
 struct s21_inputs;
 const eng_ui_page *s21_debug_page(void);

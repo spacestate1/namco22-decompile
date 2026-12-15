@@ -101,6 +101,14 @@ typedef struct c71 {
      * be at an instruction boundary). Returns false on a fault (d->error). */
     bool (*xlat)(struct c71 *d, int pc);
     const uint16_t *ops;              /* the translation's constant words while one executes */
+
+    /* ---- the running form (c25_chain.h); only boards that use it set these ---- */
+    int brk;                          /* end the run after this instruction: 1 = registers / program memory / a port, 2 = a short loop closed */
+    uint32_t ch_n, ch_base;           /* instructions left in the run; TIM = ch_base + ch_n */
+    const uint8_t *ff_fail;           /* per address: 16 = not a polling loop */
+    int ch_rom;                       /* 1: this run stays in the chip's ROM (the uploaded program has not been compared) */
+    int prog_ok;                      /* 1: program memory was compared with the translation and not written since */
+    uint32_t prog_wait;               /* steps to leave to the stepper before comparing again */
 } c71_t;
 
 /* Development hooks (tools/c25oracle): compiled in only where the oracle or a

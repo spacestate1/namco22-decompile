@@ -133,6 +133,52 @@ static void autoplay_test(long n, uint16_t *p, unsigned *x, unsigned *y, unsigne
     *x = hx; *y = hy; *z = hz;
 }
 
+/* AC_STAGE=k (a development test, autoplay only): start the chosen mode at stage k instead of the first. The sequencer at 0x3C68E copies a
+ * 14-byte record {stage, 2 words, 2 pointers} to A6-0x7140 / -0x7132 / -0x712A / -0x70BC / -0x70B8; the records of a mode lie one after
+ * another. When the game has just loaded a mode's first record (the stage word leaves 0xFFFF), record k takes its place. */
+static void autoplay_stage(void)
+{
+    static const uint32_t first[4] = { 0x493DC, 0x4946C, 0x49566, 0x49796 };     /* stage 0's record, per mode (lists at 0x4938C) */
+    static int stage = -2; static uint32_t last = 0;
+    if (stage == -2) { const char *e = getenv("AC_STAGE"); stage = e ? atoi(e) : -1; }
+    if (stage <= 0) return;
+    const uint32_t now = rr_read(0xE00EC0, 2);
+    if (last == 0xFFFF && now == 0) {
+        const uint32_t mode = rr_read(0xE00EBE, 2) & 3, r = first[mode] + 14 * (uint32_t)stage;
+        rr_write(0xE00EC0, 2, rr_read(r, 2)); rr_write(0xE00ECE, 2, rr_read(r + 2, 2)); rr_write(0xE00ED6, 2, rr_read(r + 4, 2));
+        rr_write(0xE00F44, 4, rr_read(r + 6, 4)); rr_write(0xE00F48, 4, rr_read(r + 10, 4));
+        /* the mission count has to agree with the stage, or the game never sees the mode's last mission and walks off the end of its list
+         * (natively a stage of modes 1 and 2 is only reached at one mission number): stages per mission, then the last ones */
+        static const uint8_t at[3][12] = { { 0, 1, 2, 2, 3, 3 }, { 0, 1, 1, 2, 2, 3, 3 }, { 0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4 } };
+        const uint32_t w = rr_read(r, 2);
+        rr_write(0xE00EC4, 2, mode == 3 ? w : w < 12 ? at[mode][w] : 0);
+        fprintf(stderr, "[STAGE] mode %u: record %d at 0x%X (stage word %u)\n", mode, stage, r, rr_read(0xE00EC0, 2));
+    }
+    last = now;
+}
+
+/* AC_WIN=f (a development test, autoplay only): every mission is won f frames after it begins. The mission state word is A6-0x714C (the
+ * dispatch at 0x3B282) and state 2 is the flight; what 0x3B3AE does when the last enemy is gone is done here: on to state 3 (the next
+ * mission) or, after a mode's last mission, to state 4 (the results). So a run goes through the scenes BETWEEN the missions -- briefings,
+ * the refuelling -- and on to the ending. One game per run. */
+static int autoplay_win(void)
+{
+    static int win = -2, t;
+    if (win == -2) { const char *e = getenv("AC_WIN"); win = e ? atoi(e) : 0; }
+    if (win <= 0) return 0;
+    if (rr_read(0xE00EB4, 2) != 2) t = 0;
+    else if (++t >= win) {
+        const int last = rr_read(0xE00EC6, 2) == rr_read(0xE00EC4, 2);
+        fprintf(stderr, "[WIN] mode %u, mission %u (stage word %u)%s\n", rr_read(0xE00EBE, 2), rr_read(0xE00EC4, 2), rr_read(0xE00EC0, 2), last ? ": the last" : "");
+        rr_write(0xE0ED66, 2, 0); rr_write(0xE00EF8, 2, 0xFFFF); rr_write(0xE0EBAA, 2, 0); rr_write(0xE0EC42, 2, 0);
+        rr_write(0xE00EE8, 2, last ? 0x3C : 0xF0); rr_write(0xE00EB4, 2, last ? 4 : 3);
+        if (last) { rr_write(0xE0ECFA, 2, 1); rr_write(0xE0ED02, 2, 0xFFFF); rr_write(0xE0ED00, 2, 3); rr_write(0xE0ECFC, 2, 0x82); }
+        else rr_write(0xE006BC, 2, 3);
+        t = 0;
+    }
+    return 1;
+}
+
 /* tools/mame/cov_trace_play.lua, frame for frame (its COV_MODE / COV_PLANE are AC_MODE / AC_PLANE): two coins (and one spare) from frame
  * 300, Start pulsed through the menus and now and then in flight, the yoke weaved, the throttle moved, the gun in bursts, missiles
  * pulsed; a new game every 7200 frames in the next mode and another plane. */
@@ -141,11 +187,13 @@ static void autoplay(long n, uint16_t *p, unsigned *roll, unsigned *pitch, unsig
     static int mode0 = -1, plane0, test = -1;
     if (test < 0) { const char *e = getenv("AC_AUTOPLAY"); test = e && !strcmp(e, "test"); }
     if (test) { autoplay_test(n, p, roll, pitch, throttle); return; }
+    autoplay_stage();
     if (mode0 < 0) {
         const char *e = getenv("AC_MODE"), *f = getenv("AC_PLANE");
         mode0 = e ? atoi(e) : 0; plane0 = f ? atoi(f) : 0;
     }
-    const long m = n % 7200, game = n / 7200;
+    const int one = autoplay_win();
+    const long m = one ? n : n % 7200, game = one ? 0 : n / 7200;
     if (m >= 300 && m < 480 && (m - 300) % 60 < 8) *p |= IN_COIN;
     if (m >= 600 && m % (m < 2000 ? 150 : 600) < 6) *p |= IN_START;
     unsigned x = 0x200, y = 0x200, t = 0x200;

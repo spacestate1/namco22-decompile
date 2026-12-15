@@ -6,6 +6,8 @@
 #include <string.h>
 #include "s21_board.h"
 #include "s21_cpu.h"
+#include "eng_savefile.h"
+#include "s21_game.h"                     /* the game's chips and settings */
 #include "s21_dsp.h"
 #include "s21_snd.h"
 #include "s21_io.h"
@@ -209,7 +211,7 @@ static bool load_file(const char *dir, const char *name, uint8_t *dst, size_t n)
 static bool load_pair(const char *dir, const char *u, const char *l, uint16_t *dst, size_t nbytes_each)
 {
     uint8_t *bu = malloc(nbytes_each), *bl = malloc(nbytes_each);
-    bool ok = load_file(dir, u, bu, nbytes_each) && load_file(dir, l, bl, nbytes_each);
+    bool ok = bu && bl && load_file(dir, u, bu, nbytes_each) && load_file(dir, l, bl, nbytes_each);
     if (ok) for (size_t i = 0; i < nbytes_each; i++) dst[i] = (uint16_t)(bu[i] << 8 | bl[i]);
     free(bu); free(bl);
     return ok;
@@ -218,16 +220,15 @@ static bool load_pair(const char *dir, const char *u, const char *l, uint16_t *d
 bool s21_nvram_load(const char *path)
 {
     FILE *f = fopen(path, "rb"); if (!f) return false;
-    size_t n = fread(g_s21.nvram, 1, sizeof g_s21.nvram, f); fclose(f);
-    return n == sizeof g_s21.nvram;
+    static uint8_t b[sizeof g_s21.nvram];
+    size_t n = fread(b, 1, sizeof b, f); fclose(f);
+    if (n != sizeof b) { fprintf(stderr, "[S21] %s is short (%zu of %zu bytes): not used\n", path, n, sizeof b); return false; }
+    memcpy(g_s21.nvram, b, sizeof b);                   /* all of it or nothing: half a file would mix two sets of settings */
+    return true;
 }
-bool s21_nvram_save(const char *path)
+bool s21_nvram_save(const char *path, bool careful)
 {
-    char tmp[1100]; snprintf(tmp, sizeof tmp, "%s.tmp", path);
-    FILE *f = fopen(tmp, "wb"); if (!f) return false;
-    bool ok = fwrite(g_s21.nvram, 1, sizeof g_s21.nvram, f) == sizeof g_s21.nvram;
-    ok = (fclose(f) == 0) && ok;
-    return ok && rename(tmp, path) == 0;
+    return eng_save_file(path, g_s21.nvram, sizeof g_s21.nvram, careful);
 }
 
 static void machine_reset(void)
@@ -253,26 +254,27 @@ bool s21_init(const char *romdir)
     if ((e = getenv("S21_IPF"))) s21_ipf = atoi(e);
     if ((e = getenv("S21_SLICES"))) s21_slices = atoi(e);
     if (s21_slices < 1) s21_slices = 1;
-    bool ok = load_pair(romdir, "cy2-mpr-u.3j", "cy2-mpr-l.1j", g_s21.mrom, 0x80000)
-           && load_pair(romdir, "cy2-spr-u.6c", "cy2-spr-l.4c", g_s21.srom, 0x40000)   /* MAME maps 512 KB; the upper halves are 0xFF */
-           && load_pair(romdir, "cy1-data-u.3a", "cy1-data-l.1a", g_s21.data, 0x80000)
-           && load_pair(romdir, "cy1-edata0-u.3b", "cy1-edata0-l.1b", g_s21.edata, 0x80000);
+    const s21_game *G = &g_s21_game;
+    bool ok = load_pair(romdir, G->mprg[0], G->mprg[1], g_s21.mrom, 0x80000)
+           && load_pair(romdir, G->sprg[0], G->sprg[1], g_s21.srom, 0x40000)
+           && load_pair(romdir, G->data[0], G->data[1], g_s21.data, G->data_size);
+    if (ok && G->edata[0]) ok = load_pair(romdir, G->edata[0], G->edata[1], g_s21.edata, 0x80000);
+    else memset(g_s21.edata, 0xFF, sizeof g_s21.edata);   /* no chips: MAME erases the region to 0xFF */
     if (!ok) return false;
-    /* the other modules: DSPs (point ROM, c67.bin), sound (cy1-snd0, cy1-voi0..3), the C68 I/O MCU (c68.bin) */
+    /* the other modules: DSPs (point ROM, c67.bin), sound (the 6809 program, the C140 samples), the C68 I/O MCU (c68.bin) */
     if (!s21_dsp_init(romdir)) fprintf(stderr, "[S21] DSP init failed: %s\n", s21_dsp_error() ? s21_dsp_error() : "?");
     {
         static uint8_t snd[0x20000], voi[4][0x80000], c68[0x8000];
-        static const char *vn[4] = { "cy1-voi0.12b", "cy1-voi1.12c", "cy1-voi2.12d", "cy1-voi3.12e" };
-        bool sok = load_file(romdir, "cy1-snd0.8j", snd, sizeof snd);
-        for (int i = 0; i < 4; i++) sok = load_file(romdir, vn[i], voi[i], sizeof voi[i]) && sok;
+        bool sok = load_file(romdir, G->snd, snd, sizeof snd);
+        for (int i = 0; i < 4; i++) sok = load_file(romdir, G->voi[i], voi[i], sizeof voi[i]) && sok;
         const uint8_t *vp[4] = { voi[0], voi[1], voi[2], voi[3] };
         if (sok) s21_snd_init(snd, vp, g_s21.dpram);
         if (load_file(romdir, "c68.bin", c68, sizeof c68)) s21_io_init(c68, g_s21.dpram);
     }
-    char p[1024]; snprintf(p, sizeof p, "%s/cybsled.nv", romdir);   /* the default settings incl. calibration (ROM region "nvram") */
-    if (!s21_nvram_load(p)) fprintf(stderr, "[S21] no default NVRAM %s -- zeroes\n", p);
+    char p[1024]; snprintf(p, sizeof p, "%s/%s", romdir, G->nvram);   /* the default settings incl. calibration (ROM region "nvram") */
+    if (!s21_nvram_load(p)) fprintf(stderr, "[S21] no default NVRAM %s -- zeroes (the game writes its own defaults)\n", p);
     machine_reset();
-    s21_link_init_env();                            /* CS_LINK: the C139 link to another cabinet (src/link) */
+    if (G->link) s21_link_init_env();                            /* CS_LINK: the C139 link to another cabinet (src/link) */
     return true;
 }
 

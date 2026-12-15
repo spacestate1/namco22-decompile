@@ -3,6 +3,7 @@
  * Auto-split from game_deps.c / game_ported.c
  */
 #include "propcycl.h"
+#include "../engine/eng_savefile.h"   /* before the W / R macros below */
 
 /* Work RAM as intptr_t array */
 extern intptr_t _W[];
@@ -646,8 +647,6 @@ static void hiscore_save(void)
 {
   uint8_t img[0x79], buf[8 + 0x79 + 4];
   uint32_t sum = 0;
-  char tmp[600];
-  FILE *f;
   int i;
   if (!g_score_path[0] || !g_score_ready) return;
   hs_build_image(img);
@@ -657,12 +656,11 @@ static void hiscore_save(void)
   memcpy(buf, "PCHSCR01", 8);
   memcpy(buf + 8, img, 0x79);
   hs_put32(buf + 8 + 0x79, sum);
-  snprintf(tmp, sizeof tmp, "%s.tmp", g_score_path);
-  f = fopen(tmp, "wb");
-  if (!f) { fprintf(stderr, "[SCORES] cannot write %s\n", tmp); return; }
-  if (fwrite(buf, 1, sizeof buf, f) != sizeof buf) { fclose(f); remove(tmp); return; }
-  fclose(f);
-  if (rename(tmp, g_score_path) != 0) { remove(tmp); return; }
+  /* not marked as saved on a failure: the next game's end tries again */
+  if (!eng_save_file(g_score_path, buf, sizeof buf, true)) {
+    fprintf(stderr, "[SCORES] cannot write %s: the scores are NOT saved\n", g_score_path);
+    return;
+  }
   memcpy(g_score_last, img, sizeof img); g_score_have_last = 1;
   fprintf(stderr, "[SCORES] saved %s\n", g_score_path);
 }

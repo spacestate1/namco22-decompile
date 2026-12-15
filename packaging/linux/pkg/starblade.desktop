@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Starblade
+Comment=Namco's 1991 System 21 arcade space shooter Starblade (decompiled engine)
+Exec=starblade
+Icon=starblade
+Terminal=false
+Categories=Game;ArcadeGame;

@@ -40,6 +40,9 @@ bool   ts_uses_joystick(SDL_Joystick *js);   /* an axis of js is bound to a stic
 /* one lever of a stick: -1 (up / left) .. +1 (down / right). *digital = a key/button/hat drives it (the caller ramps those as MAME's
  * PORT_KEYDELTA); 0 with *digital false = nothing is touching it */
 double ts_lever(int neg, int pos, bool *digital);
+/* the same from AXES only and WITHOUT the deadzone: a game that aims applies its own to both axes together (one per axis pulls a slow diagonal
+ * onto the nearest axis) */
+double ts_lever_raw(int neg, int pos);
 
 /* the Controls page */
 int  ts_count(void);

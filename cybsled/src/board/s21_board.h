@@ -30,7 +30,7 @@ bool s21_init(const char *romdir);
 void s21_board_reset(void);                   /* the operator's restart between frames: CPUs from reset, the NVRAM kept */           /* load the ROMs and the default NVRAM (cybsled.nv), machine reset */
 void s21_run_frame(void);                    /* one video frame (~59.94 Hz): both 68000s in slices, the hooks below, vblank */
 bool s21_nvram_load(const char *path);
-bool s21_nvram_save(const char *path);
+bool s21_nvram_save(const char *path, bool careful);   /* engine/eng_savefile.h: careful = at exit, false = during play */
 void s21_set_only(int cpu);                  /* dev: run only this 68000 (-1 = both), e.g. for a one-CPU trace gate */
 
 /* Scheduler settings (defaults: 19000 instructions per CPU per frame -- MAME's attract measures ~19.2k for the master --, in 200

@@ -20,6 +20,9 @@
 #include "lift_cpu.h"
 #include "lift_env.h"
 #include "s21_cpu.h"
+#include "../board/s21_game.h"
+
+void rr_shadow_prune(void);   /* engine/lift_cpu.c */
 
 #ifndef S21_CPU
 #error "compile with -DS21_CPU=0 (master) or 1 (slave)"
@@ -95,15 +98,77 @@ static int cur_stack;
 #endif
 static int32_t budget0;
 
+#ifndef _WIN32
+static void make_stack(void);
+#endif
+/* A program that never returns from its interrupt handler (s21_game.prune_shadow: Starblade's operator test mode IS the vblank handler -- it jumps to
+ * its page loop, reloads SP and waits there for the next vblank) abandons, every frame, the C frames it was entered through. rr_shadow_prune() drops
+ * their 68000 side. For the C side: an interrupt that lands while NO interrupt is open runs its handler on the CPU's OTHER host stack. That stack is
+ * free then: the only thing that can be waiting on it is code whose handler has not returned, and that interrupt would still be open. If the handler
+ * returns (rte), the interrupted code goes on as before; if it abandons its interrupt, the next one takes the first stack over. A nested interrupt
+ * stays on the stack it lands on. Test: cybsled/tools/irq_stack_test.c. */
+static int irq_lvl;
+/* the 68000 pushes SR and PC when an interrupt lands; the lifted runtime does not, but here the 6 bytes are taken: an abandoned handler's marker is
+ * then BELOW the reloaded SP, which is how rr_shadow_prune() knows it is dead */
+static void irq_enter_framed(int lvl)
+{
+    const uint32_t sp = (uint32_t)RG4(RR_REG_SP);
+    RS4(RR_REG_SP, sp - 6); rr_irq_enter(lvl); RS4(RR_REG_SP, sp);
+}
+#ifdef _WIN32
+static LPVOID dead_fib;
+static void WINAPI fib_irq(LPVOID p)
+{
+    LPVOID back = p;
+    irq_enter_framed(irq_lvl);
+    dead_fib = cpu_fib; cpu_fib = back; SwitchToFiber(back);   /* the interrupted code deletes this fiber (deliver_irq) */
+}
+static void deliver_irq(int lvl)
+{
+    static LPVOID under;                                /* the fiber the running one interrupted: dead if we get here with no interrupt open */
+    if (!g_s21_game.prune_shadow) { rr_irq_enter(lvl); return; }
+    if (rr_in_irq > 0) { irq_enter_framed(lvl); return; }
+    if (under) { DeleteFiber(under); under = NULL; }
+    LPVOID me = cpu_fib, h = CreateFiber(STACK_SZ, fib_irq, me);
+    if (!h) { irq_enter_framed(lvl); return; }
+    under = me; irq_lvl = lvl; cpu_fib = h;
+    SwitchToFiber(h);
+    under = NULL; if (dead_fib) { DeleteFiber(dead_fib); dead_fib = NULL; }
+}
+#else
+static ucontext_t under_ctx[2];
+static void irq_entry(void)
+{
+    irq_enter_framed(irq_lvl);
+    cur_stack ^= 1; setcontext(&under_ctx[cur_stack]);  /* rte: back to the interrupted code */
+}
+static void deliver_irq(int lvl)
+{
+    if (!g_s21_game.prune_shadow) { rr_irq_enter(lvl); return; }
+    if (rr_in_irq > 0) { irq_enter_framed(lvl); return; }
+    static ucontext_t h;
+    const int me = cur_stack;
+    cur_stack ^= 1; make_stack();
+    getcontext(&h); h.uc_stack.ss_sp = stacks[cur_stack]; h.uc_stack.ss_size = STACK_SZ; h.uc_link = NULL;
+    makecontext(&h, irq_entry, 0);
+    irq_lvl = lvl; swapcontext(&under_ctx[me], &h);
+}
+#endif
+
 static void deliver(void)
 {
-    if (env_on || rr_in_irq > 4) return;                /* the trace oracle lands interrupts itself, on MAME's instructions */
+    if (env_on) return;                                 /* the trace oracle lands interrupts itself, on MAME's instructions */
+    if (g_s21_game.prune_shadow) rr_shadow_prune();
+    if (rr_in_irq > 4) {                                /* handlers that never return (see deliver_irq): from here the program gets no interrupt */
+        static int said; if (!said) { said = 1; fprintf(stderr, "[%s] interrupts nested %d deep (frame %u): no more are delivered\n", TAG, rr_in_irq, rr_frame); }
+        return;
+    }
     for (;;) {
         int lvl = s21_irq_level(S21_CPU);
         int mask = (rr_get_sr() >> 8) & 7;
         if (lvl == 0 || (lvl <= mask && lvl != 7)) return;
         s21_irq_taken(S21_CPU, lvl);                    /* a HOLD_LINE request (the vblank) clears when taken */
-        rr_irq_enter(lvl);
+        deliver_irq(lvl);
         if (s21_irq_level(S21_CPU) == lvl) return;      /* not acknowledged by its handler: once per poll, not forever */
     }
 }
@@ -130,6 +195,14 @@ static void entry(void)
 
 void API(reset)(void) { started = 0; halted = 0; }
 
+#ifndef _WIN32
+static void make_stack(void)
+{
+    if (stacks[cur_stack]) return;
+    stacks[cur_stack] = mmap(NULL, STACK_SZ, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
+    if (stacks[cur_stack] == MAP_FAILED) { perror("mmap"); exit(1); }
+}
+#endif
 static void make_entry(void)
 {
 #ifdef _WIN32
@@ -140,11 +213,7 @@ static void make_entry(void)
     cpu_fib = CreateFiber(STACK_SZ, fib_entry, NULL);  /* STACK_SZ reserved, committed as touched */
     if (!cpu_fib) { fprintf(stderr, "[%s] CreateFiber failed (%lu)\n", TAG, (unsigned long)GetLastError()); exit(1); }
 #else
-    cur_stack ^= 1;
-    if (!stacks[cur_stack]) {
-        stacks[cur_stack] = mmap(NULL, STACK_SZ, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
-        if (stacks[cur_stack] == MAP_FAILED) { perror("mmap"); exit(1); }
-    }
+    cur_stack ^= 1; make_stack();
     getcontext(&cpu_ctx);
     cpu_ctx.uc_stack.ss_sp = stacks[cur_stack]; cpu_ctx.uc_stack.ss_size = STACK_SZ; cpu_ctx.uc_link = NULL;
     makecontext(&cpu_ctx, entry, 0);

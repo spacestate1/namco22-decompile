@@ -2077,6 +2077,8 @@ void L_1A5E4_at(uint32_t pc);   /* FUN_0001a5e4 */
 static inline void L_1A5E4(void) { L_1A5E4_at(0x1A5E4U); }
 void L_1A5F6_at(uint32_t pc);   /* FUN_0001a5f6 */
 static inline void L_1A5F6(void) { L_1A5F6_at(0x1A5F6U); }
+void L_1A612_at(uint32_t pc);   /* FUN_0001a612 */
+static inline void L_1A612(void) { L_1A612_at(0x1A612U); }
 void L_1A6EC_at(uint32_t pc);   /* FUN_0001a6ec */
 static inline void L_1A6EC(void) { L_1A6EC_at(0x1A6ECU); }
 void L_1A6EE_at(uint32_t pc);   /* FUN_0001a6ee */
@@ -3205,8 +3207,20 @@ void L_2D79C_at(uint32_t pc);   /* FUN_0002d79c */
 static inline void L_2D79C(void) { L_2D79C_at(0x2D79CU); }
 void L_2D7F2_at(uint32_t pc);   /* FUN_0002d7f2 */
 static inline void L_2D7F2(void) { L_2D7F2_at(0x2D7F2U); }
+void L_2D81E_at(uint32_t pc);   /* FUN_0002d81e */
+static inline void L_2D81E(void) { L_2D81E_at(0x2D81EU); }
+void L_2D828_at(uint32_t pc);   /* FUN_0002d828 */
+static inline void L_2D828(void) { L_2D828_at(0x2D828U); }
 void L_2D84A_at(uint32_t pc);   /* FUN_0002d84a */
 static inline void L_2D84A(void) { L_2D84A_at(0x2D84AU); }
+void L_2D864_at(uint32_t pc);   /* FUN_0002d864 */
+static inline void L_2D864(void) { L_2D864_at(0x2D864U); }
+void L_2D86E_at(uint32_t pc);   /* FUN_0002d86e */
+static inline void L_2D86E(void) { L_2D86E_at(0x2D86EU); }
+void L_2D874_at(uint32_t pc);   /* FUN_0002d874 */
+static inline void L_2D874(void) { L_2D874_at(0x2D874U); }
+void L_2D87E_at(uint32_t pc);   /* FUN_0002d87e */
+static inline void L_2D87E(void) { L_2D87E_at(0x2D87EU); }
 void L_2D8E4_at(uint32_t pc);   /* FUN_0002d8e4 */
 static inline void L_2D8E4(void) { L_2D8E4_at(0x2D8E4U); }
 void L_2D8F8_at(uint32_t pc);   /* FUN_0002d8f8 */
@@ -3287,6 +3301,10 @@ void L_2DDE2_at(uint32_t pc);   /* FUN_0002dde2 */
 static inline void L_2DDE2(void) { L_2DDE2_at(0x2DDE2U); }
 void L_2DDF6_at(uint32_t pc);   /* FUN_0002ddf6 */
 static inline void L_2DDF6(void) { L_2DDF6_at(0x2DDF6U); }
+void L_2DE22_at(uint32_t pc);   /* FUN_0002de22 */
+static inline void L_2DE22(void) { L_2DE22_at(0x2DE22U); }
+void L_2DE2C_at(uint32_t pc);   /* FUN_0002de2c */
+static inline void L_2DE2C(void) { L_2DE2C_at(0x2DE2CU); }
 void L_2DE58_at(uint32_t pc);   /* FUN_0002de58 */
 static inline void L_2DE58(void) { L_2DE58_at(0x2DE58U); }
 void L_2DE74_at(uint32_t pc);   /* FUN_0002de74 */
@@ -3329,6 +3347,14 @@ void L_2E074_at(uint32_t pc);   /* FUN_0002e074 */
 static inline void L_2E074(void) { L_2E074_at(0x2E074U); }
 void L_2E080_at(uint32_t pc);   /* FUN_0002e080 */
 static inline void L_2E080(void) { L_2E080_at(0x2E080U); }
+void L_2E0C4_at(uint32_t pc);   /* FUN_0002e0c4 */
+static inline void L_2E0C4(void) { L_2E0C4_at(0x2E0C4U); }
+void L_2E0CE_at(uint32_t pc);   /* FUN_0002e0ce */
+static inline void L_2E0CE(void) { L_2E0CE_at(0x2E0CEU); }
+void L_2E0DE_at(uint32_t pc);   /* FUN_0002e0de */
+static inline void L_2E0DE(void) { L_2E0DE_at(0x2E0DEU); }
+void L_2E0E8_at(uint32_t pc);   /* FUN_0002e0e8 */
+static inline void L_2E0E8(void) { L_2E0E8_at(0x2E0E8U); }
 void L_2E144_at(uint32_t pc);   /* FUN_0002e144 */
 static inline void L_2E144(void) { L_2E144_at(0x2E144U); }
 void L_2E158_at(uint32_t pc);   /* FUN_0002e158 */
@@ -3349,6 +3375,14 @@ void L_2E3C2_at(uint32_t pc);   /* FUN_0002e3c2 */
 static inline void L_2E3C2(void) { L_2E3C2_at(0x2E3C2U); }
 void L_2E414_at(uint32_t pc);   /* FUN_0002e414 */
 static inline void L_2E414(void) { L_2E414_at(0x2E414U); }
+void L_2E418_at(uint32_t pc);   /* FUN_0002e418 */
+static inline void L_2E418(void) { L_2E418_at(0x2E418U); }
+void L_2E422_at(uint32_t pc);   /* FUN_0002e422 */
+static inline void L_2E422(void) { L_2E422_at(0x2E422U); }
+void L_2E432_at(uint32_t pc);   /* FUN_0002e432 */
+static inline void L_2E432(void) { L_2E432_at(0x2E432U); }
+void L_2E43C_at(uint32_t pc);   /* FUN_0002e43c */
+static inline void L_2E43C(void) { L_2E43C_at(0x2E43CU); }
 void L_2E498_at(uint32_t pc);   /* FUN_0002e498 */
 static inline void L_2E498(void) { L_2E498_at(0x2E498U); }
 void L_2E4AC_at(uint32_t pc);   /* FUN_0002e4ac */
@@ -3359,6 +3393,14 @@ void L_2E576_at(uint32_t pc);   /* FUN_0002e576 */
 static inline void L_2E576(void) { L_2E576_at(0x2E576U); }
 void L_2E5D4_at(uint32_t pc);   /* FUN_0002e5d4 */
 static inline void L_2E5D4(void) { L_2E5D4_at(0x2E5D4U); }
+void L_2E5D8_at(uint32_t pc);   /* FUN_0002e5d8 */
+static inline void L_2E5D8(void) { L_2E5D8_at(0x2E5D8U); }
+void L_2E5E2_at(uint32_t pc);   /* FUN_0002e5e2 */
+static inline void L_2E5E2(void) { L_2E5E2_at(0x2E5E2U); }
+void L_2E5F2_at(uint32_t pc);   /* FUN_0002e5f2 */
+static inline void L_2E5F2(void) { L_2E5F2_at(0x2E5F2U); }
+void L_2E5FC_at(uint32_t pc);   /* FUN_0002e5fc */
+static inline void L_2E5FC(void) { L_2E5FC_at(0x2E5FCU); }
 void L_2E658_at(uint32_t pc);   /* FUN_0002e658 */
 static inline void L_2E658(void) { L_2E658_at(0x2E658U); }
 void L_2E66C_at(uint32_t pc);   /* FUN_0002e66c */
@@ -3427,6 +3469,10 @@ void L_2EF4C_at(uint32_t pc);   /* FUN_0002ef4c */
 static inline void L_2EF4C(void) { L_2EF4C_at(0x2EF4CU); }
 void L_2EF56_at(uint32_t pc);   /* FUN_0002ef56 */
 static inline void L_2EF56(void) { L_2EF56_at(0x2EF56U); }
+void L_2F342_at(uint32_t pc);   /* FUN_0002f342 */
+static inline void L_2F342(void) { L_2F342_at(0x2F342U); }
+void L_2F34C_at(uint32_t pc);   /* FUN_0002f34c */
+static inline void L_2F34C(void) { L_2F34C_at(0x2F34CU); }
 void L_2F37A_at(uint32_t pc);   /* FUN_0002f37a */
 static inline void L_2F37A(void) { L_2F37A_at(0x2F37AU); }
 void L_2F3A8_at(uint32_t pc);   /* FUN_0002f3a8 */
@@ -3449,6 +3495,10 @@ void L_2F868_at(uint32_t pc);   /* FUN_0002f868 */
 static inline void L_2F868(void) { L_2F868_at(0x2F868U); }
 void L_2F872_at(uint32_t pc);   /* FUN_0002f872 */
 static inline void L_2F872(void) { L_2F872_at(0x2F872U); }
+void L_2FC5E_at(uint32_t pc);   /* FUN_0002fc5e */
+static inline void L_2FC5E(void) { L_2FC5E_at(0x2FC5EU); }
+void L_2FC68_at(uint32_t pc);   /* FUN_0002fc68 */
+static inline void L_2FC68(void) { L_2FC68_at(0x2FC68U); }
 void L_2FC96_at(uint32_t pc);   /* FUN_0002fc96 */
 static inline void L_2FC96(void) { L_2FC96_at(0x2FC96U); }
 void L_2FCC4_at(uint32_t pc);   /* FUN_0002fcc4 */
@@ -3475,6 +3525,10 @@ void L_30184_at(uint32_t pc);   /* FUN_00030184 */
 static inline void L_30184(void) { L_30184_at(0x30184U); }
 void L_3018E_at(uint32_t pc);   /* FUN_0003018e */
 static inline void L_3018E(void) { L_3018E_at(0x3018EU); }
+void L_3057A_at(uint32_t pc);   /* FUN_0003057a */
+static inline void L_3057A(void) { L_3057A_at(0x3057AU); }
+void L_30584_at(uint32_t pc);   /* FUN_00030584 */
+static inline void L_30584(void) { L_30584_at(0x30584U); }
 void L_305B2_at(uint32_t pc);   /* FUN_000305b2 */
 static inline void L_305B2(void) { L_305B2_at(0x305B2U); }
 void L_305E0_at(uint32_t pc);   /* FUN_000305e0 */
@@ -3503,6 +3557,10 @@ void L_30B64_at(uint32_t pc);   /* FUN_00030b64 */
 static inline void L_30B64(void) { L_30B64_at(0x30B64U); }
 void L_30B6E_at(uint32_t pc);   /* FUN_00030b6e */
 static inline void L_30B6E(void) { L_30B6E_at(0x30B6EU); }
+void L_30F5A_at(uint32_t pc);   /* FUN_00030f5a */
+static inline void L_30F5A(void) { L_30F5A_at(0x30F5AU); }
+void L_30F64_at(uint32_t pc);   /* FUN_00030f64 */
+static inline void L_30F64(void) { L_30F64_at(0x30F64U); }
 void L_30F92_at(uint32_t pc);   /* FUN_00030f92 */
 static inline void L_30F92(void) { L_30F92_at(0x30F92U); }
 void L_30FC8_at(uint32_t pc);   /* FUN_00030fc8 */
@@ -3539,6 +3597,10 @@ void L_316D4_at(uint32_t pc);   /* FUN_000316d4 */
 static inline void L_316D4(void) { L_316D4_at(0x316D4U); }
 void L_316DE_at(uint32_t pc);   /* FUN_000316de */
 static inline void L_316DE(void) { L_316DE_at(0x316DEU); }
+void L_31AFC_at(uint32_t pc);   /* FUN_00031afc */
+static inline void L_31AFC(void) { L_31AFC_at(0x31AFCU); }
+void L_31B06_at(uint32_t pc);   /* FUN_00031b06 */
+static inline void L_31B06(void) { L_31B06_at(0x31B06U); }
 void L_31B34_at(uint32_t pc);   /* FUN_00031b34 */
 static inline void L_31B34(void) { L_31B34_at(0x31B34U); }
 void L_31B8A_at(uint32_t pc);   /* FUN_00031b8a */
@@ -3587,6 +3649,8 @@ void L_3227A_at(uint32_t pc);   /* FUN_0003227a */
 static inline void L_3227A(void) { L_3227A_at(0x3227AU); }
 void L_32528_at(uint32_t pc);   /* FUN_00032528 */
 static inline void L_32528(void) { L_32528_at(0x32528U); }
+void L_32694_at(uint32_t pc);   /* FUN_00032694 */
+static inline void L_32694(void) { L_32694_at(0x32694U); }
 void L_326B2_at(uint32_t pc);   /* FUN_000326b2 */
 static inline void L_326B2(void) { L_326B2_at(0x326B2U); }
 void L_32710_at(uint32_t pc);   /* FUN_00032710 */
@@ -3689,6 +3753,8 @@ void L_33368_at(uint32_t pc);   /* FUN_00033368 */
 static inline void L_33368(void) { L_33368_at(0x33368U); }
 void L_33372_at(uint32_t pc);   /* FUN_00033372 */
 static inline void L_33372(void) { L_33372_at(0x33372U); }
+void L_334D4_at(uint32_t pc);   /* FUN_000334d4 */
+static inline void L_334D4(void) { L_334D4_at(0x334D4U); }
 void L_334F2_at(uint32_t pc);   /* FUN_000334f2 */
 static inline void L_334F2(void) { L_334F2_at(0x334F2U); }
 void L_33550_at(uint32_t pc);   /* FUN_00033550 */
@@ -3801,6 +3867,8 @@ void L_341A4_at(uint32_t pc);   /* FUN_000341a4 */
 static inline void L_341A4(void) { L_341A4_at(0x341A4U); }
 void L_341AE_at(uint32_t pc);   /* FUN_000341ae */
 static inline void L_341AE(void) { L_341AE_at(0x341AEU); }
+void L_34374_at(uint32_t pc);   /* FUN_00034374 */
+static inline void L_34374(void) { L_34374_at(0x34374U); }
 void L_34396_at(uint32_t pc);   /* FUN_00034396 */
 static inline void L_34396(void) { L_34396_at(0x34396U); }
 void L_34400_at(uint32_t pc);   /* FUN_00034400 */
@@ -3905,6 +3973,8 @@ void L_34FD4_at(uint32_t pc);   /* FUN_00034fd4 */
 static inline void L_34FD4(void) { L_34FD4_at(0x34FD4U); }
 void L_34FDE_at(uint32_t pc);   /* FUN_00034fde */
 static inline void L_34FDE(void) { L_34FDE_at(0x34FDEU); }
+void L_351AC_at(uint32_t pc);   /* FUN_000351ac */
+static inline void L_351AC(void) { L_351AC_at(0x351ACU); }
 void L_351CE_at(uint32_t pc);   /* FUN_000351ce */
 static inline void L_351CE(void) { L_351CE_at(0x351CEU); }
 void L_35238_at(uint32_t pc);   /* FUN_00035238 */
@@ -5443,8 +5513,8 @@ void L_44BD6_at(uint32_t pc);   /* FUN_00044bd6 */
 static inline void L_44BD6(void) { L_44BD6_at(0x44BD6U); }
 void L_44D4A_at(uint32_t pc);   /* FUN_00044d4a */
 static inline void L_44D4A(void) { L_44D4A_at(0x44D4AU); }
-void L_4522A_at(uint32_t pc);   /* FUN_0004522a */
-static inline void L_4522A(void) { L_4522A_at(0x4522AU); }
+void L_4522C_at(uint32_t pc);   /* FUN_0004522c */
+static inline void L_4522C(void) { L_4522C_at(0x4522CU); }
 void L_4523C_at(uint32_t pc);   /* FUN_0004523c */
 static inline void L_4523C(void) { L_4523C_at(0x4523CU); }
 void L_45240_at(uint32_t pc);   /* FUN_00045240 */

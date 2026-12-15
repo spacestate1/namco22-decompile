@@ -8,7 +8,7 @@ Options go after the game's name. Options you set this way last for that run onl
 | `.deb` package | `namco-2x-launch tc2 --fullscreen` |
 | Windows | `TimeCrisis2.exe --fullscreen` |
 
-Names for `namco-2x-launch`: `prop` `rave` `tokyo` `dirt` `am` `tc` `ace` `cc` `r2` `cs` `tc2` `csz` `ak`
+Names for `namco-2x-launch`: `prop` `rave` `tokyo` `dirt` `am` `tc` `ace` `cc` `r2` `cs` `sb` `tc2` `csz` `ak`
 
 ## All games
 

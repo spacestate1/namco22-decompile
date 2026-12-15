@@ -387,6 +387,36 @@ MAME set: `cybsled` (World, CY2), `namcoc67` and `namcoc68`. Unpacked chips end 
 | `cy2-spr-u.6c` | 524288 | `8e28d63abcd9b60147c35d44fafecacd` | `575a422d` |
 | `cybsled.nv` | 8192 | `671fef57adc93d69feada9f50f3ad784` | `aa18bf9e` |
 
+## Starblade
+
+MAME set: `starblad` (World, ST2), `namcoc67` and `namcoc68`. Unpacked chips end up in `starblade/extracted/`. 23 files.
+
+| File | Size | MD5 | CRC32 |
+|---|---:|---|---|
+| `c67.bin` | 8192 | `35381d235bff6cd22204f4a03eb499f3` | `6bd8988e` |
+| `c68.bin` | 32768 | `c9b10b75a476ed686581f86913c2808b` | `ca64550a` |
+| `st1-data-l.bin` | 131072 | `891bd4cb014a1d43f496675227569ad1` | `4a2cc252` |
+| `st1-data-u.bin` | 131072 | `3132469b15de2048dfa9f10f94e9ae94` | `2433e911` |
+| `st1-obj0.bin` | 524288 | `ae54849f24d6032f69d41d31a40e389b` | `5d42c71e` |
+| `st1-obj1.bin` | 524288 | `aee404c83383e5f300f318819c1631e7` | `c98011ad` |
+| `st1-obj2.bin` | 524288 | `b80d46bffc6c546fc7545082415471de` | `6cf5b608` |
+| `st1-obj3.bin` | 524288 | `da7bb88bdf58dcea998215ccf15e1bc1` | `cdc195bb` |
+| `st1-pt0-h.bin` | 524288 | `54e80cac645ab605696c8a913a5cb141` | `84eb355f` |
+| `st1-pt0-l.bin` | 524288 | `def0972da68f131aa8cab165073a1955` | `ff577049` |
+| `st1-pt0-u.bin` | 524288 | `4079a7cdf6637b5ce09a5bd24e284f7d` | `1956cd0a` |
+| `st1-pt1-h.bin` | 524288 | `c5f72835da6ed28de737c11557733f3a` | `96b1bd7d` |
+| `st1-pt1-l.bin` | 524288 | `1b70968d92f982a27085733f95f8e58d` | `01cb0407` |
+| `st1-pt1-u.bin` | 524288 | `6c946084bf611ce770ea206ba4f6dac9` | `ecf21047` |
+| `st1-snd0.bin` | 131072 | `f0f08be15647f52e9f69312063ba1b83` | `c0e934a3` |
+| `st1-sp-l.bin` | 262144 | `ef0cc98d86239d9c2360f3ed718a38ff` | `acbe39c7` |
+| `st1-sp-u.bin` | 262144 | `7ebf05f9d73a73c9f3b8b14285b9e65e` | `9f9a55db` |
+| `st1-voi0.bin` | 524288 | `0cfa890eef11cf106f05b58f9c79ba88` | `5b3d43a9` |
+| `st1-voi1.bin` | 524288 | `ebe3ebca56dd21865bcff23fb224e2e4` | `413e6181` |
+| `st1-voi2.bin` | 524288 | `c353b09ed3b77557aa6ce9a69573ed84` | `067d0720` |
+| `st1-voi3.bin` | 524288 | `455f22983e169c036dc1f44bbc5ee389` | `8b5aa45f` |
+| `st2_mpl.mprl` | 524288 | `43201ae84c06d2355e5806ea8dc0c2f1` | `193e641b` |
+| `st2_mpu.mpru` | 524288 | `e9bdeed799532bcbe03fbc4975d79865` | `35bc9e4a` |
+
 ## Time Crisis II
 
 MAME set: `timecrs2` (US, TSS3 Ver.B). Unpacked chips end up in `tc2/extracted/`. 22 files.
