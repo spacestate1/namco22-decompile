@@ -1649,7 +1649,7 @@ A_122B6: RR_INS(0x122B6U); /* cmpi.l #0x7685,D4 */
   P_122B6_0: u41a00 = (RG4(0x10)) & 0xFFFFFFFFULL;
   P_122B6_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x7685ULL));
   P_122B6_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x7685ULL, 4));
-  P_122B6_3: RS1(0x43, RG1(0x47));
+  P_122B6_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_122B6_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x7685ULL) & 0xFFFFFFFFULL;
   P_122B6_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_122B6_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -1670,7 +1670,7 @@ A_122C4: RR_INS(0x122C4U); /* cmp.l D4,D5 */
   P_122C4_0: u40a00 = (RG4(0x10)) & 0xFFFFFFFFULL;
   P_122C4_1: RS1(0x47, (RG4(0x14) < (u40a00 & 0xFFFFFFFFULL)));
   P_122C4_2: RS1(0x46, SBORROW(RG4(0x14), (u40a00 & 0xFFFFFFFFULL), 4));
-  P_122C4_3: RS1(0x43, RG1(0x47));
+  P_122C4_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_122C4_4: u40c00 = (RG4(0x14) - (u40a00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_122C4_5: RS1(0x44, (SX4((u40c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_122C4_6: RS1(0x45, ((u40c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -2366,7 +2366,7 @@ A_12370: RR_INS(0x12370U); /* cmp.w D1w,D0w */
   P_12370_0: u40700 = (RG2(0x6)) & 0xFFFFULL;
   P_12370_1: RS1(0x47, (RG2(0x2) < (u40700 & 0xFFFFULL)));
   P_12370_2: RS1(0x46, SBORROW(RG2(0x2), (u40700 & 0xFFFFULL), 2));
-  P_12370_3: RS1(0x43, RG1(0x47));
+  P_12370_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12370_4: u40900 = (RG2(0x2) - (u40700 & 0xFFFFULL)) & 0xFFFFULL;
   P_12370_5: RS1(0x44, (SX2((u40900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12370_6: RS1(0x45, ((u40900 & 0xFFFFULL) == 0x0ULL));
@@ -2391,7 +2391,7 @@ A_12378: RR_INS(0x12378U); /* cmp.w D1w,D0w */
   P_12378_0: u40700 = (RG2(0x6)) & 0xFFFFULL;
   P_12378_1: RS1(0x47, (RG2(0x2) < (u40700 & 0xFFFFULL)));
   P_12378_2: RS1(0x46, SBORROW(RG2(0x2), (u40700 & 0xFFFFULL), 2));
-  P_12378_3: RS1(0x43, RG1(0x47));
+  P_12378_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12378_4: u40900 = (RG2(0x2) - (u40700 & 0xFFFFULL)) & 0xFFFFULL;
   P_12378_5: RS1(0x44, (SX2((u40900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12378_6: RS1(0x45, ((u40900 & 0xFFFFULL) == 0x0ULL));
@@ -2427,7 +2427,7 @@ A_1238A: RR_INS(0x1238AU); /* cmpi.l #0x255580,D1 */
   P_1238A_0: u41a00 = (RG4(0x4)) & 0xFFFFFFFFULL;
   P_1238A_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x255580ULL));
   P_1238A_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x255580ULL, 4));
-  P_1238A_3: RS1(0x43, RG1(0x47));
+  P_1238A_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1238A_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x255580ULL) & 0xFFFFFFFFULL;
   P_1238A_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_1238A_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -2475,7 +2475,7 @@ A_123A6: RR_INS(0x123A6U); /* cmp.w D1w,D0w */
   P_123A6_0: u40700 = (RG2(0x6)) & 0xFFFFULL;
   P_123A6_1: RS1(0x47, (RG2(0x2) < (u40700 & 0xFFFFULL)));
   P_123A6_2: RS1(0x46, SBORROW(RG2(0x2), (u40700 & 0xFFFFULL), 2));
-  P_123A6_3: RS1(0x43, RG1(0x47));
+  P_123A6_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_123A6_4: u40900 = (RG2(0x2) - (u40700 & 0xFFFFULL)) & 0xFFFFULL;
   P_123A6_5: RS1(0x44, (SX2((u40900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_123A6_6: RS1(0x45, ((u40900 & 0xFFFFULL) == 0x0ULL));
@@ -2500,7 +2500,7 @@ A_123AC: RR_INS(0x123ACU); /* cmp.w D1w,D0w */
   P_123AC_0: u40700 = (RG2(0x6)) & 0xFFFFULL;
   P_123AC_1: RS1(0x47, (RG2(0x2) < (u40700 & 0xFFFFULL)));
   P_123AC_2: RS1(0x46, SBORROW(RG2(0x2), (u40700 & 0xFFFFULL), 2));
-  P_123AC_3: RS1(0x43, RG1(0x47));
+  P_123AC_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_123AC_4: u40900 = (RG2(0x2) - (u40700 & 0xFFFFULL)) & 0xFFFFULL;
   P_123AC_5: RS1(0x44, (SX2((u40900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_123AC_6: RS1(0x45, ((u40900 & 0xFFFFULL) == 0x0ULL));
@@ -2543,7 +2543,7 @@ A_123BE: RR_INS(0x123BEU); /* cmpi.l #0xdc0000,D2 */
   P_123BE_0: u41a00 = (RG4(0x8)) & 0xFFFFFFFFULL;
   P_123BE_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0xDC0000ULL));
   P_123BE_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0xDC0000ULL, 4));
-  P_123BE_3: RS1(0x43, RG1(0x47));
+  P_123BE_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_123BE_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0xDC0000ULL) & 0xFFFFFFFFULL;
   P_123BE_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_123BE_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -2599,7 +2599,7 @@ A_123DC: RR_INS(0x123DCU); /* cmpi.l #-0xdc0000,D2 */
   P_123DC_0: u41a00 = (RG4(0x8)) & 0xFFFFFFFFULL;
   P_123DC_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0xFF240000ULL));
   P_123DC_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0xFF240000ULL, 4));
-  P_123DC_3: RS1(0x43, RG1(0x47));
+  P_123DC_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_123DC_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0xFF240000ULL) & 0xFFFFFFFFULL;
   P_123DC_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_123DC_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -2865,7 +2865,7 @@ A_12428: RR_INS(0x12428U); /* cmp.l D1,D0 */
   P_12428_0: u40a00 = (RG4(0x4)) & 0xFFFFFFFFULL;
   P_12428_1: RS1(0x47, (RG4(0x0) < (u40a00 & 0xFFFFFFFFULL)));
   P_12428_2: RS1(0x46, SBORROW(RG4(0x0), (u40a00 & 0xFFFFFFFFULL), 4));
-  P_12428_3: RS1(0x43, RG1(0x47));
+  P_12428_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12428_4: u40c00 = (RG4(0x0) - (u40a00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_12428_5: RS1(0x44, (SX4((u40c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_12428_6: RS1(0x45, ((u40c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -2880,7 +2880,7 @@ A_1242E: RR_INS(0x1242EU); /* cmp.l D2,D0 */
   P_1242E_0: u40a00 = (RG4(0x8)) & 0xFFFFFFFFULL;
   P_1242E_1: RS1(0x47, (RG4(0x0) < (u40a00 & 0xFFFFFFFFULL)));
   P_1242E_2: RS1(0x46, SBORROW(RG4(0x0), (u40a00 & 0xFFFFFFFFULL), 4));
-  P_1242E_3: RS1(0x43, RG1(0x47));
+  P_1242E_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1242E_4: u40c00 = (RG4(0x0) - (u40a00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_1242E_5: RS1(0x44, (SX4((u40c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_1242E_6: RS1(0x45, ((u40c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -2920,7 +2920,7 @@ A_1243A: RR_INS(0x1243AU); /* cmp.l D1,D0 */
   P_1243A_0: u40a00 = (RG4(0x4)) & 0xFFFFFFFFULL;
   P_1243A_1: RS1(0x47, (RG4(0x0) < (u40a00 & 0xFFFFFFFFULL)));
   P_1243A_2: RS1(0x46, SBORROW(RG4(0x0), (u40a00 & 0xFFFFFFFFULL), 4));
-  P_1243A_3: RS1(0x43, RG1(0x47));
+  P_1243A_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1243A_4: u40c00 = (RG4(0x0) - (u40a00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_1243A_5: RS1(0x44, (SX4((u40c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_1243A_6: RS1(0x45, ((u40c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -2933,7 +2933,7 @@ A_12440: RR_INS(0x12440U); /* cmp.l D2,D0 */
   P_12440_0: u40a00 = (RG4(0x8)) & 0xFFFFFFFFULL;
   P_12440_1: RS1(0x47, (RG4(0x0) < (u40a00 & 0xFFFFFFFFULL)));
   P_12440_2: RS1(0x46, SBORROW(RG4(0x0), (u40a00 & 0xFFFFFFFFULL), 4));
-  P_12440_3: RS1(0x43, RG1(0x47));
+  P_12440_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12440_4: u40c00 = (RG4(0x0) - (u40a00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_12440_5: RS1(0x44, (SX4((u40c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_12440_6: RS1(0x45, ((u40c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -3436,7 +3436,7 @@ A_124AC: RR_INS(0x124ACU); /* cmpi.w #0x14,(-0x86e,A6) */
   P_124AC_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_124AC_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x14ULL));
   P_124AC_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x14ULL, 2));
-  P_124AC_5: RS1(0x43, RG1(0x47));
+  P_124AC_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_124AC_6: u41900 = ((u41700 & 0xFFFFULL) - 0x14ULL) & 0xFFFFULL;
   P_124AC_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_124AC_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -3500,7 +3500,7 @@ A_124CC: RR_INS(0x124CCU); /* cmpi.w #-0x14,(-0x86e,A6) */
   P_124CC_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_124CC_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xFFECULL));
   P_124CC_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xFFECULL, 2));
-  P_124CC_5: RS1(0x43, RG1(0x47));
+  P_124CC_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_124CC_6: u41900 = ((u41700 & 0xFFFFULL) - 0xFFECULL) & 0xFFFFULL;
   P_124CC_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_124CC_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -3757,7 +3757,7 @@ A_12538: RR_INS(0x12538U); /* cmpi.w #0x3c,D6w */
   P_12538_0: u41700 = (RG2(0x1A)) & 0xFFFFULL;
   P_12538_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x3CULL));
   P_12538_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x3CULL, 2));
-  P_12538_3: RS1(0x43, RG1(0x47));
+  P_12538_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12538_4: u41900 = ((u41700 & 0xFFFFULL) - 0x3CULL) & 0xFFFFULL;
   P_12538_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12538_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -3862,7 +3862,7 @@ A_12554: RR_INS(0x12554U); /* cmpi.w #0x800,D2w */
   P_12554_0: u41700 = (RG2(0xA)) & 0xFFFFULL;
   P_12554_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x800ULL));
   P_12554_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x800ULL, 2));
-  P_12554_3: RS1(0x43, RG1(0x47));
+  P_12554_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12554_4: u41900 = ((u41700 & 0xFFFFULL) - 0x800ULL) & 0xFFFFULL;
   P_12554_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12554_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -3887,7 +3887,7 @@ A_12560: RR_INS(0x12560U); /* cmpi.w #-0x800,D2w */
   P_12560_0: u41700 = (RG2(0xA)) & 0xFFFFULL;
   P_12560_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xF800ULL));
   P_12560_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xF800ULL, 2));
-  P_12560_3: RS1(0x43, RG1(0x47));
+  P_12560_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12560_4: u41900 = ((u41700 & 0xFFFFULL) - 0xF800ULL) & 0xFFFFULL;
   P_12560_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12560_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -3983,7 +3983,7 @@ A_1257C: RR_INS(0x1257CU); /* cmpi.w #0x300,D5w */
   P_1257C_0: u41700 = (RG2(0x16)) & 0xFFFFULL;
   P_1257C_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x300ULL));
   P_1257C_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x300ULL, 2));
-  P_1257C_3: RS1(0x43, RG1(0x47));
+  P_1257C_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1257C_4: u41900 = ((u41700 & 0xFFFFULL) - 0x300ULL) & 0xFFFFULL;
   P_1257C_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_1257C_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -4005,7 +4005,7 @@ A_12586: RR_INS(0x12586U); /* cmpi.w #-0x300,D5w */
   P_12586_0: u41700 = (RG2(0x16)) & 0xFFFFULL;
   P_12586_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xFD00ULL));
   P_12586_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xFD00ULL, 2));
-  P_12586_3: RS1(0x43, RG1(0x47));
+  P_12586_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12586_4: u41900 = ((u41700 & 0xFFFFULL) - 0xFD00ULL) & 0xFFFFULL;
   P_12586_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12586_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -4088,7 +4088,7 @@ A_125A4: RR_INS(0x125A4U); /* cmpi.w #0x400,D0w */
   P_125A4_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_125A4_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x400ULL));
   P_125A4_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x400ULL, 2));
-  P_125A4_3: RS1(0x43, RG1(0x47));
+  P_125A4_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_125A4_4: u41900 = ((u41700 & 0xFFFFULL) - 0x400ULL) & 0xFFFFULL;
   P_125A4_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_125A4_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -5037,7 +5037,7 @@ A_12828: RR_INS(0x12828U); /* cmpi.w #0x1e,(-0x19c,A6) */
   P_12828_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_12828_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x1EULL));
   P_12828_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x1EULL, 2));
-  P_12828_5: RS1(0x43, RG1(0x47));
+  P_12828_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12828_6: u41900 = ((u41700 & 0xFFFFULL) - 0x1EULL) & 0xFFFFULL;
   P_12828_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12828_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -5176,7 +5176,7 @@ A_128AC: RR_INS(0x128ACU); /* cmpi.w #0x3c,D0w */
   P_128AC_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_128AC_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x3CULL));
   P_128AC_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x3CULL, 2));
-  P_128AC_3: RS1(0x43, RG1(0x47));
+  P_128AC_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_128AC_4: u41900 = ((u41700 & 0xFFFFULL) - 0x3CULL) & 0xFFFFULL;
   P_128AC_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_128AC_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -5198,7 +5198,7 @@ A_128B6: RR_INS(0x128B6U); /* cmpi.w #-0x3c,D0w */
   P_128B6_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_128B6_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xFFC4ULL));
   P_128B6_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xFFC4ULL, 2));
-  P_128B6_3: RS1(0x43, RG1(0x47));
+  P_128B6_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_128B6_4: u41900 = ((u41700 & 0xFFFFULL) - 0xFFC4ULL) & 0xFFFFULL;
   P_128B6_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_128B6_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -6036,7 +6036,7 @@ A_129B8: RR_INS(0x129B8U); /* cmpi.w #0x78,(-0x1ae,A6) */
   P_129B8_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_129B8_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x78ULL));
   P_129B8_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x78ULL, 2));
-  P_129B8_5: RS1(0x43, RG1(0x47));
+  P_129B8_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_129B8_6: u41900 = ((u41700 & 0xFFFFULL) - 0x78ULL) & 0xFFFFULL;
   P_129B8_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_129B8_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -6762,7 +6762,7 @@ A_12A84: RR_INS(0x12A84U); /* cmpi.l #0x2e4bf4,(-0xd20,A6) */
   P_12A84_2: u41a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_12A84_3: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x2E4BF4ULL));
   P_12A84_4: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x2E4BF4ULL, 4));
-  P_12A84_5: RS1(0x43, RG1(0x47));
+  P_12A84_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12A84_6: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x2E4BF4ULL) & 0xFFFFFFFFULL;
   P_12A84_7: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_12A84_8: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -8207,7 +8207,7 @@ A_12C10: RR_INS(0x12C10U); /* cmpi.w #0x14,(-0x1ae,A6) */
   P_12C10_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_12C10_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x14ULL));
   P_12C10_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x14ULL, 2));
-  P_12C10_5: RS1(0x43, RG1(0x47));
+  P_12C10_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12C10_6: u41900 = ((u41700 & 0xFFFFULL) - 0x14ULL) & 0xFFFFULL;
   P_12C10_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12C10_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -8271,7 +8271,7 @@ A_12C28: RR_INS(0x12C28U); /* cmpi.w #0x5a,(-0x1ae,A6) */
   P_12C28_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_12C28_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x5AULL));
   P_12C28_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x5AULL, 2));
-  P_12C28_5: RS1(0x43, RG1(0x47));
+  P_12C28_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12C28_6: u41900 = ((u41700 & 0xFFFFULL) - 0x5AULL) & 0xFFFFULL;
   P_12C28_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12C28_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -8300,7 +8300,7 @@ A_12C38: RR_INS(0x12C38U); /* cmpi.w #0x78,(-0x1ae,A6) */
   P_12C38_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_12C38_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x78ULL));
   P_12C38_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x78ULL, 2));
-  P_12C38_5: RS1(0x43, RG1(0x47));
+  P_12C38_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12C38_6: u41900 = ((u41700 & 0xFFFFULL) - 0x78ULL) & 0xFFFFULL;
   P_12C38_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12C38_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -9109,7 +9109,7 @@ A_12D26: RR_INS(0x12D26U); /* cmpi.w #0x14,(-0x1ae,A6) */
   P_12D26_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_12D26_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x14ULL));
   P_12D26_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x14ULL, 2));
-  P_12D26_5: RS1(0x43, RG1(0x47));
+  P_12D26_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12D26_6: u41900 = ((u41700 & 0xFFFFULL) - 0x14ULL) & 0xFFFFULL;
   P_12D26_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12D26_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -9173,7 +9173,7 @@ A_12D3E: RR_INS(0x12D3EU); /* cmpi.w #0x5a,(-0x1ae,A6) */
   P_12D3E_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_12D3E_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x5AULL));
   P_12D3E_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x5AULL, 2));
-  P_12D3E_5: RS1(0x43, RG1(0x47));
+  P_12D3E_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12D3E_6: u41900 = ((u41700 & 0xFFFFULL) - 0x5AULL) & 0xFFFFULL;
   P_12D3E_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12D3E_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -9202,7 +9202,7 @@ A_12D4E: RR_INS(0x12D4EU); /* cmpi.w #0x78,(-0x1ae,A6) */
   P_12D4E_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_12D4E_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x78ULL));
   P_12D4E_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x78ULL, 2));
-  P_12D4E_5: RS1(0x43, RG1(0x47));
+  P_12D4E_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12D4E_6: u41900 = ((u41700 & 0xFFFFULL) - 0x78ULL) & 0xFFFFULL;
   P_12D4E_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12D4E_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -9633,7 +9633,7 @@ A_12DC4: RR_INS(0x12DC4U); /* cmpi.w #0x5a,(-0x1ae,A6) */
   P_12DC4_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_12DC4_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x5AULL));
   P_12DC4_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x5AULL, 2));
-  P_12DC4_5: RS1(0x43, RG1(0x47));
+  P_12DC4_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12DC4_6: u41900 = ((u41700 & 0xFFFFULL) - 0x5AULL) & 0xFFFFULL;
   P_12DC4_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12DC4_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -9662,7 +9662,7 @@ A_12DD4: RR_INS(0x12DD4U); /* cmpi.w #0x78,(-0x1ae,A6) */
   P_12DD4_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_12DD4_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x78ULL));
   P_12DD4_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x78ULL, 2));
-  P_12DD4_5: RS1(0x43, RG1(0x47));
+  P_12DD4_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12DD4_6: u41900 = ((u41700 & 0xFFFFULL) - 0x78ULL) & 0xFFFFULL;
   P_12DD4_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12DD4_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -9796,7 +9796,7 @@ A_12DFE: RR_INS(0x12DFEU); /* cmpi.l #0x230000,D2 */
   P_12DFE_0: u41a00 = (RG4(0x8)) & 0xFFFFFFFFULL;
   P_12DFE_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x230000ULL));
   P_12DFE_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x230000ULL, 4));
-  P_12DFE_3: RS1(0x43, RG1(0x47));
+  P_12DFE_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12DFE_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x230000ULL) & 0xFFFFFFFFULL;
   P_12DFE_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_12DFE_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -9841,7 +9841,7 @@ A_12E10: RR_INS(0x12E10U); /* cmpi.l #0x960000,D0 */
   P_12E10_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_12E10_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x960000ULL));
   P_12E10_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x960000ULL, 4));
-  P_12E10_3: RS1(0x43, RG1(0x47));
+  P_12E10_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12E10_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x960000ULL) & 0xFFFFFFFFULL;
   P_12E10_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_12E10_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -9857,7 +9857,7 @@ A_12E18: RR_INS(0x12E18U); /* cmpi.l #0x20685e,(-0xd20,A6) */
   P_12E18_2: u41a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_12E18_3: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x20685EULL));
   P_12E18_4: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x20685EULL, 4));
-  P_12E18_5: RS1(0x43, RG1(0x47));
+  P_12E18_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12E18_6: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x20685EULL) & 0xFFFFFFFFULL;
   P_12E18_7: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_12E18_8: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -9996,7 +9996,7 @@ A_12E40: RR_INS(0x12E40U); /* cmpi.w #0x1000,D0w */
   P_12E40_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_12E40_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x1000ULL));
   P_12E40_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x1000ULL, 2));
-  P_12E40_3: RS1(0x43, RG1(0x47));
+  P_12E40_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12E40_4: u41900 = ((u41700 & 0xFFFFULL) - 0x1000ULL) & 0xFFFFULL;
   P_12E40_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_12E40_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -10021,7 +10021,7 @@ A_12E4A: RR_INS(0x12E4AU); /* cmpi.l #0x230000,D2 */
   P_12E4A_0: u41a00 = (RG4(0x8)) & 0xFFFFFFFFULL;
   P_12E4A_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x230000ULL));
   P_12E4A_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x230000ULL, 4));
-  P_12E4A_3: RS1(0x43, RG1(0x47));
+  P_12E4A_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_12E4A_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x230000ULL) & 0xFFFFFFFFULL;
   P_12E4A_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_12E4A_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -11534,7 +11534,7 @@ A_13038: RR_INS(0x13038U); /* cmpi.l #0x3fffff,D1 */
   P_13038_0: u41a00 = (RG4(0x4)) & 0xFFFFFFFFULL;
   P_13038_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x3FFFFFULL));
   P_13038_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x3FFFFFULL, 4));
-  P_13038_3: RS1(0x43, RG1(0x47));
+  P_13038_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_13038_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x3FFFFFULL) & 0xFFFFFFFFULL;
   P_13038_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_13038_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -11588,7 +11588,7 @@ A_1304C: RR_INS(0x1304CU); /* cmpi.w #0x800,D0w */
   P_1304C_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_1304C_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x800ULL));
   P_1304C_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x800ULL, 2));
-  P_1304C_3: RS1(0x43, RG1(0x47));
+  P_1304C_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1304C_4: u41900 = ((u41700 & 0xFFFFULL) - 0x800ULL) & 0xFFFFULL;
   P_1304C_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_1304C_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -11613,7 +11613,7 @@ A_13058: RR_INS(0x13058U); /* cmpi.w #-0x800,D0w */
   P_13058_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_13058_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xF800ULL));
   P_13058_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xF800ULL, 2));
-  P_13058_3: RS1(0x43, RG1(0x47));
+  P_13058_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_13058_4: u41900 = ((u41700 & 0xFFFFULL) - 0xF800ULL) & 0xFFFFULL;
   P_13058_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_13058_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -11712,7 +11712,7 @@ A_13078: RR_INS(0x13078U); /* cmpi.l #0x25099,(-0xd20,A6) */
   P_13078_2: u41a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_13078_3: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x25099ULL));
   P_13078_4: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x25099ULL, 4));
-  P_13078_5: RS1(0x43, RG1(0x47));
+  P_13078_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_13078_6: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x25099ULL) & 0xFFFFFFFFULL;
   P_13078_7: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_13078_8: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -12027,7 +12027,7 @@ A_130CC: RR_INS(0x130CCU); /* cmp.l (0x91c,A6),D0 */
   P_130CC_2: u40a00 = ((u9400 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_130CC_3: RS1(0x47, (RG4(0x0) < (u40a00 & 0xFFFFFFFFULL)));
   P_130CC_4: RS1(0x46, SBORROW(RG4(0x0), (u40a00 & 0xFFFFFFFFULL), 4));
-  P_130CC_5: RS1(0x43, RG1(0x47));
+  P_130CC_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_130CC_6: u40c00 = (RG4(0x0) - (u40a00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_130CC_7: RS1(0x44, (SX4((u40c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_130CC_8: RS1(0x45, ((u40c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -14792,7 +14792,7 @@ A_135AA: RR_INS(0x135AAU); /* cmpi.l #0x3e800,D0 */
   P_135AA_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_135AA_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x3E800ULL));
   P_135AA_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x3E800ULL, 4));
-  P_135AA_3: RS1(0x43, RG1(0x47));
+  P_135AA_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_135AA_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x3E800ULL) & 0xFFFFFFFFULL;
   P_135AA_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_135AA_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -15225,7 +15225,7 @@ A_1361E: RR_INS(0x1361EU); /* cmpi.w #0xe,D1w */
   P_1361E_0: u41700 = (RG2(0x6)) & 0xFFFFULL;
   P_1361E_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xEULL));
   P_1361E_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xEULL, 2));
-  P_1361E_3: RS1(0x43, RG1(0x47));
+  P_1361E_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1361E_4: u41900 = ((u41700 & 0xFFFFULL) - 0xEULL) & 0xFFFFULL;
   P_1361E_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_1361E_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -16096,7 +16096,7 @@ A_1372A: RR_INS(0x1372AU); /* cmpi.w #0x3,(-0x6090,A6) */
   P_1372A_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_1372A_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x3ULL));
   P_1372A_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x3ULL, 2));
-  P_1372A_5: RS1(0x43, RG1(0x47));
+  P_1372A_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1372A_6: u41900 = ((u41700 & 0xFFFFULL) - 0x3ULL) & 0xFFFFULL;
   P_1372A_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_1372A_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -16801,7 +16801,7 @@ A_1380A: RR_INS(0x1380AU); /* cmpi.w #0x3,(-0x6090,A6) */
   P_1380A_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_1380A_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x3ULL));
   P_1380A_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x3ULL, 2));
-  P_1380A_5: RS1(0x43, RG1(0x47));
+  P_1380A_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1380A_6: u41900 = ((u41700 & 0xFFFFULL) - 0x3ULL) & 0xFFFFULL;
   P_1380A_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_1380A_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -17409,7 +17409,7 @@ A_1388A: RR_INS(0x1388AU); /* cmpi.w #0x4000,D0w */
   P_1388A_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_1388A_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x4000ULL));
   P_1388A_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x4000ULL, 2));
-  P_1388A_3: RS1(0x43, RG1(0x47));
+  P_1388A_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1388A_4: u41900 = ((u41700 & 0xFFFFULL) - 0x4000ULL) & 0xFFFFULL;
   P_1388A_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_1388A_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -18496,7 +18496,7 @@ A_139C0: RR_INS(0x139C0U); /* cmpi.l #0x1400,D0 */
   P_139C0_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_139C0_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x1400ULL));
   P_139C0_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x1400ULL, 4));
-  P_139C0_3: RS1(0x43, RG1(0x47));
+  P_139C0_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_139C0_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x1400ULL) & 0xFFFFFFFFULL;
   P_139C0_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_139C0_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -18518,7 +18518,7 @@ A_139CE: RR_INS(0x139CEU); /* cmpi.l #-0x1400,D0 */
   P_139CE_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_139CE_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0xFFFFEC00ULL));
   P_139CE_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0xFFFFEC00ULL, 4));
-  P_139CE_3: RS1(0x43, RG1(0x47));
+  P_139CE_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_139CE_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0xFFFFEC00ULL) & 0xFFFFFFFFULL;
   P_139CE_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_139CE_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -19321,7 +19321,7 @@ A_13A8A: RR_INS(0x13A8AU); /* cmpi.w #0x2,(0xa92,A6) */
   P_13A8A_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_13A8A_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x2ULL));
   P_13A8A_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x2ULL, 2));
-  P_13A8A_5: RS1(0x43, RG1(0x47));
+  P_13A8A_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_13A8A_6: u41900 = ((u41700 & 0xFFFFULL) - 0x2ULL) & 0xFFFFULL;
   P_13A8A_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_13A8A_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -19699,7 +19699,7 @@ A_13B36: RR_INS(0x13B36U); /* cmp.w (-0x5f4,A6),D1w */
   P_13B36_2: u40700 = ((ua600 & 0xFFFFULL)) & 0xFFFFULL;
   P_13B36_3: RS1(0x47, (RG2(0x6) < (u40700 & 0xFFFFULL)));
   P_13B36_4: RS1(0x46, SBORROW(RG2(0x6), (u40700 & 0xFFFFULL), 2));
-  P_13B36_5: RS1(0x43, RG1(0x47));
+  P_13B36_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_13B36_6: u40900 = (RG2(0x6) - (u40700 & 0xFFFFULL)) & 0xFFFFULL;
   P_13B36_7: RS1(0x44, (SX2((u40900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_13B36_8: RS1(0x45, ((u40900 & 0xFFFFULL) == 0x0ULL));
@@ -20152,7 +20152,7 @@ A_13BE4: RR_INS(0x13BE4U); /* cmpi.w #0x3,(-0x6090,A6) */
   P_13BE4_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_13BE4_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x3ULL));
   P_13BE4_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x3ULL, 2));
-  P_13BE4_5: RS1(0x43, RG1(0x47));
+  P_13BE4_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_13BE4_6: u41900 = ((u41700 & 0xFFFFULL) - 0x3ULL) & 0xFFFFULL;
   P_13BE4_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_13BE4_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -22868,7 +22868,7 @@ A_13F0C: RR_INS(0x13F0CU); /* cmpi.w #0x1,(-0x8dc,A6) */
   P_13F0C_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_13F0C_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x1ULL));
   P_13F0C_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x1ULL, 2));
-  P_13F0C_5: RS1(0x43, RG1(0x47));
+  P_13F0C_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_13F0C_6: u41900 = ((u41700 & 0xFFFFULL) - 0x1ULL) & 0xFFFFULL;
   P_13F0C_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_13F0C_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -22922,7 +22922,7 @@ A_13F26: RR_INS(0x13F26U); /* cmpi.w #0x28,D7w */
   P_13F26_0: u41700 = (RG2(0x1E)) & 0xFFFFULL;
   P_13F26_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x28ULL));
   P_13F26_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x28ULL, 2));
-  P_13F26_3: RS1(0x43, RG1(0x47));
+  P_13F26_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_13F26_4: u41900 = ((u41700 & 0xFFFFULL) - 0x28ULL) & 0xFFFFULL;
   P_13F26_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_13F26_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -22944,7 +22944,7 @@ A_13F30: RR_INS(0x13F30U); /* cmpi.w #-0x28,D7w */
   P_13F30_0: u41700 = (RG2(0x1E)) & 0xFFFFULL;
   P_13F30_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xFFD8ULL));
   P_13F30_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xFFD8ULL, 2));
-  P_13F30_3: RS1(0x43, RG1(0x47));
+  P_13F30_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_13F30_4: u41900 = ((u41700 & 0xFFFFULL) - 0xFFD8ULL) & 0xFFFFULL;
   P_13F30_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_13F30_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -23136,7 +23136,7 @@ A_13F68: RR_INS(0x13F68U); /* cmpi.w #0xfa,D7w */
   P_13F68_0: u41700 = (RG2(0x1E)) & 0xFFFFULL;
   P_13F68_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xFAULL));
   P_13F68_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xFAULL, 2));
-  P_13F68_3: RS1(0x43, RG1(0x47));
+  P_13F68_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_13F68_4: u41900 = ((u41700 & 0xFFFFULL) - 0xFAULL) & 0xFFFFULL;
   P_13F68_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_13F68_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -23158,7 +23158,7 @@ A_13F72: RR_INS(0x13F72U); /* cmpi.w #-0xfa,D7w */
   P_13F72_0: u41700 = (RG2(0x1E)) & 0xFFFFULL;
   P_13F72_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xFF06ULL));
   P_13F72_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xFF06ULL, 2));
-  P_13F72_3: RS1(0x43, RG1(0x47));
+  P_13F72_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_13F72_4: u41900 = ((u41700 & 0xFFFFULL) - 0xFF06ULL) & 0xFFFFULL;
   P_13F72_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_13F72_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -24423,7 +24423,7 @@ A_140F8: RR_INS(0x140F8U); /* cmpi.l #0x1400,D0 */
   P_140F8_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_140F8_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x1400ULL));
   P_140F8_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x1400ULL, 4));
-  P_140F8_3: RS1(0x43, RG1(0x47));
+  P_140F8_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_140F8_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x1400ULL) & 0xFFFFFFFFULL;
   P_140F8_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_140F8_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -24445,7 +24445,7 @@ A_14106: RR_INS(0x14106U); /* cmpi.l #-0x1400,D0 */
   P_14106_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_14106_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0xFFFFEC00ULL));
   P_14106_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0xFFFFEC00ULL, 4));
-  P_14106_3: RS1(0x43, RG1(0x47));
+  P_14106_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14106_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0xFFFFEC00ULL) & 0xFFFFFFFFULL;
   P_14106_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_14106_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -24782,7 +24782,7 @@ A_14206: RR_INS(0x14206U); /* cmp.w (-0x8c4,A6),D0w */
   P_14206_2: u40700 = ((ua600 & 0xFFFFULL)) & 0xFFFFULL;
   P_14206_3: RS1(0x47, (RG2(0x2) < (u40700 & 0xFFFFULL)));
   P_14206_4: RS1(0x46, SBORROW(RG2(0x2), (u40700 & 0xFFFFULL), 2));
-  P_14206_5: RS1(0x43, RG1(0x47));
+  P_14206_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14206_6: u40900 = (RG2(0x2) - (u40700 & 0xFFFFULL)) & 0xFFFFULL;
   P_14206_7: RS1(0x44, (SX2((u40900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14206_8: RS1(0x45, ((u40900 & 0xFFFFULL) == 0x0ULL));
@@ -25170,7 +25170,7 @@ A_1425E: RR_INS(0x1425EU); /* cmp.l (-0x884,A6),D0 */
   P_1425E_2: u40a00 = ((u9400 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_1425E_3: RS1(0x47, (RG4(0x0) < (u40a00 & 0xFFFFFFFFULL)));
   P_1425E_4: RS1(0x46, SBORROW(RG4(0x0), (u40a00 & 0xFFFFFFFFULL), 4));
-  P_1425E_5: RS1(0x43, RG1(0x47));
+  P_1425E_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1425E_6: u40c00 = (RG4(0x0) - (u40a00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_1425E_7: RS1(0x44, (SX4((u40c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_1425E_8: RS1(0x45, ((u40c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -25316,7 +25316,7 @@ A_14284: RR_INS(0x14284U); /* cmpi.l #0xc800,D0 */
   P_14284_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_14284_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0xC800ULL));
   P_14284_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0xC800ULL, 4));
-  P_14284_3: RS1(0x43, RG1(0x47));
+  P_14284_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14284_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0xC800ULL) & 0xFFFFFFFFULL;
   P_14284_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_14284_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -25545,7 +25545,7 @@ A_142E8: RR_INS(0x142E8U); /* cmp.l (-0x880,A6),D0 */
   P_142E8_2: u40a00 = ((u9400 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_142E8_3: RS1(0x47, (RG4(0x0) < (u40a00 & 0xFFFFFFFFULL)));
   P_142E8_4: RS1(0x46, SBORROW(RG4(0x0), (u40a00 & 0xFFFFFFFFULL), 4));
-  P_142E8_5: RS1(0x43, RG1(0x47));
+  P_142E8_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_142E8_6: u40c00 = (RG4(0x0) - (u40a00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_142E8_7: RS1(0x44, (SX4((u40c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_142E8_8: RS1(0x45, ((u40c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -25751,7 +25751,7 @@ A_1432C: RR_INS(0x1432CU); /* cmpi.l #0x7d000,(-0x6078,A6) */
   P_1432C_2: u41a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_1432C_3: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x7D000ULL));
   P_1432C_4: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x7D000ULL, 4));
-  P_1432C_5: RS1(0x43, RG1(0x47));
+  P_1432C_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1432C_6: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x7D000ULL) & 0xFFFFFFFFULL;
   P_1432C_7: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_1432C_8: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -27720,7 +27720,7 @@ A_145B4: RR_INS(0x145B4U); /* cmpi.l #0x3e800,D0 */
   P_145B4_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_145B4_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x3E800ULL));
   P_145B4_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x3E800ULL, 4));
-  P_145B4_3: RS1(0x43, RG1(0x47));
+  P_145B4_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_145B4_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x3E800ULL) & 0xFFFFFFFFULL;
   P_145B4_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_145B4_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -28502,7 +28502,7 @@ A_1467C: RR_INS(0x1467CU); /* cmpi.w #0x2800,(-0x2c0,A6) */
   P_1467C_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_1467C_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x2800ULL));
   P_1467C_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x2800ULL, 2));
-  P_1467C_5: RS1(0x43, RG1(0x47));
+  P_1467C_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1467C_6: u41900 = ((u41700 & 0xFFFFULL) - 0x2800ULL) & 0xFFFFULL;
   P_1467C_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_1467C_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -28687,7 +28687,7 @@ A_146C4: RR_INS(0x146C4U); /* cmpi.l #0x460000,(-0x824,A6) */
   P_146C4_2: u41a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_146C4_3: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x460000ULL));
   P_146C4_4: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x460000ULL, 4));
-  P_146C4_5: RS1(0x43, RG1(0x47));
+  P_146C4_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_146C4_6: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x460000ULL) & 0xFFFFFFFFULL;
   P_146C4_7: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_146C4_8: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -28758,7 +28758,7 @@ A_146EE: RR_INS(0x146EEU); /* cmpi.l #0x460000,(-0x824,A6) */
   P_146EE_2: u41a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_146EE_3: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x460000ULL));
   P_146EE_4: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x460000ULL, 4));
-  P_146EE_5: RS1(0x43, RG1(0x47));
+  P_146EE_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_146EE_6: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x460000ULL) & 0xFFFFFFFFULL;
   P_146EE_7: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_146EE_8: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -28938,7 +28938,7 @@ A_1474E: RR_INS(0x1474EU); /* cmpi.w #0x2,(0x2800,A6) */
   P_1474E_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_1474E_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x2ULL));
   P_1474E_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x2ULL, 2));
-  P_1474E_5: RS1(0x43, RG1(0x47));
+  P_1474E_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1474E_6: u41900 = ((u41700 & 0xFFFFULL) - 0x2ULL) & 0xFFFFULL;
   P_1474E_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_1474E_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -29086,7 +29086,7 @@ A_14790: RR_INS(0x14790U); /* cmpi.w #0x3000,(-0xb60,A4) */
   P_14790_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14790_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x3000ULL));
   P_14790_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x3000ULL, 2));
-  P_14790_5: RS1(0x43, RG1(0x47));
+  P_14790_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14790_6: u41900 = ((u41700 & 0xFFFFULL) - 0x3000ULL) & 0xFFFFULL;
   P_14790_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14790_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -29523,7 +29523,7 @@ A_147FC: RR_INS(0x147FCU); /* cmpi.w #0x80,D0w */
   P_147FC_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_147FC_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x80ULL));
   P_147FC_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x80ULL, 2));
-  P_147FC_3: RS1(0x43, RG1(0x47));
+  P_147FC_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_147FC_4: u41900 = ((u41700 & 0xFFFFULL) - 0x80ULL) & 0xFFFFULL;
   P_147FC_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_147FC_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -29883,7 +29883,7 @@ A_14A04: RR_INS(0x14A04U); /* cmpi.w #-0x2,D0w */
   P_14A04_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_14A04_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xFFFEULL));
   P_14A04_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xFFFEULL, 2));
-  P_14A04_3: RS1(0x43, RG1(0x47));
+  P_14A04_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14A04_4: u41900 = ((u41700 & 0xFFFFULL) - 0xFFFEULL) & 0xFFFFULL;
   P_14A04_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14A04_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -30035,7 +30035,7 @@ A_14A20: RR_INS(0x14A20U); /* cmpi.w #0x10,(0x10e0,A0) */
   P_14A20_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14A20_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x10ULL));
   P_14A20_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x10ULL, 2));
-  P_14A20_5: RS1(0x43, RG1(0x47));
+  P_14A20_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14A20_6: u41900 = ((u41700 & 0xFFFFULL) - 0x10ULL) & 0xFFFFULL;
   P_14A20_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14A20_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -30049,7 +30049,7 @@ A_14A28: RR_INS(0x14A28U); /* cmpi.w #0x20,(0x10e0,A0) */
   P_14A28_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14A28_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x20ULL));
   P_14A28_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x20ULL, 2));
-  P_14A28_5: RS1(0x43, RG1(0x47));
+  P_14A28_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14A28_6: u41900 = ((u41700 & 0xFFFFULL) - 0x20ULL) & 0xFFFFULL;
   P_14A28_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14A28_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -30106,7 +30106,7 @@ A_14A4A: RR_INS(0x14A4AU); /* cmpi.w #0x4,(-0x6c0,A6) */
   P_14A4A_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14A4A_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x4ULL));
   P_14A4A_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x4ULL, 2));
-  P_14A4A_5: RS1(0x43, RG1(0x47));
+  P_14A4A_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14A4A_6: u41900 = ((u41700 & 0xFFFFULL) - 0x4ULL) & 0xFFFFULL;
   P_14A4A_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14A4A_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -30131,7 +30131,7 @@ A_14A58: RR_INS(0x14A58U); /* cmpi.w #0x10,(0x10e2,A0) */
   P_14A58_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14A58_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x10ULL));
   P_14A58_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x10ULL, 2));
-  P_14A58_5: RS1(0x43, RG1(0x47));
+  P_14A58_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14A58_6: u41900 = ((u41700 & 0xFFFFULL) - 0x10ULL) & 0xFFFFULL;
   P_14A58_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14A58_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -30145,7 +30145,7 @@ A_14A60: RR_INS(0x14A60U); /* cmpi.w #0x20,(0x10e2,A0) */
   P_14A60_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14A60_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x20ULL));
   P_14A60_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x20ULL, 2));
-  P_14A60_5: RS1(0x43, RG1(0x47));
+  P_14A60_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14A60_6: u41900 = ((u41700 & 0xFFFFULL) - 0x20ULL) & 0xFFFFULL;
   P_14A60_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14A60_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -30212,7 +30212,7 @@ A_14A88: RR_INS(0x14A88U); /* cmpi.w #0x4,(-0x6be,A6) */
   P_14A88_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14A88_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x4ULL));
   P_14A88_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x4ULL, 2));
-  P_14A88_5: RS1(0x43, RG1(0x47));
+  P_14A88_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14A88_6: u41900 = ((u41700 & 0xFFFFULL) - 0x4ULL) & 0xFFFFULL;
   P_14A88_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14A88_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -30237,7 +30237,7 @@ A_14A96: RR_INS(0x14A96U); /* cmpi.w #0x10,(0x10e4,A0) */
   P_14A96_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14A96_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x10ULL));
   P_14A96_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x10ULL, 2));
-  P_14A96_5: RS1(0x43, RG1(0x47));
+  P_14A96_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14A96_6: u41900 = ((u41700 & 0xFFFFULL) - 0x10ULL) & 0xFFFFULL;
   P_14A96_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14A96_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -30251,7 +30251,7 @@ A_14A9E: RR_INS(0x14A9EU); /* cmpi.w #0x20,(0x10e4,A0) */
   P_14A9E_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14A9E_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x20ULL));
   P_14A9E_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x20ULL, 2));
-  P_14A9E_5: RS1(0x43, RG1(0x47));
+  P_14A9E_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14A9E_6: u41900 = ((u41700 & 0xFFFFULL) - 0x20ULL) & 0xFFFFULL;
   P_14A9E_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14A9E_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -30318,7 +30318,7 @@ A_14AC6: RR_INS(0x14AC6U); /* cmpi.w #0x4,(-0x6bc,A6) */
   P_14AC6_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14AC6_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x4ULL));
   P_14AC6_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x4ULL, 2));
-  P_14AC6_5: RS1(0x43, RG1(0x47));
+  P_14AC6_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14AC6_6: u41900 = ((u41700 & 0xFFFFULL) - 0x4ULL) & 0xFFFFULL;
   P_14AC6_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14AC6_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -30343,7 +30343,7 @@ A_14AD4: RR_INS(0x14AD4U); /* cmpi.w #0x10,(0x10e6,A0) */
   P_14AD4_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14AD4_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x10ULL));
   P_14AD4_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x10ULL, 2));
-  P_14AD4_5: RS1(0x43, RG1(0x47));
+  P_14AD4_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14AD4_6: u41900 = ((u41700 & 0xFFFFULL) - 0x10ULL) & 0xFFFFULL;
   P_14AD4_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14AD4_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -30357,7 +30357,7 @@ A_14ADC: RR_INS(0x14ADCU); /* cmpi.w #0x20,(0x10e6,A0) */
   P_14ADC_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14ADC_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x20ULL));
   P_14ADC_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x20ULL, 2));
-  P_14ADC_5: RS1(0x43, RG1(0x47));
+  P_14ADC_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14ADC_6: u41900 = ((u41700 & 0xFFFFULL) - 0x20ULL) & 0xFFFFULL;
   P_14ADC_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14ADC_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -30401,7 +30401,7 @@ A_14AF8: RR_INS(0x14AF8U); /* cmpi.w #0x3,(-0x6b8,A6) */
   P_14AF8_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14AF8_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x3ULL));
   P_14AF8_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x3ULL, 2));
-  P_14AF8_5: RS1(0x43, RG1(0x47));
+  P_14AF8_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14AF8_6: u41900 = ((u41700 & 0xFFFFULL) - 0x3ULL) & 0xFFFFULL;
   P_14AF8_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14AF8_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -31875,7 +31875,7 @@ A_14D42: RR_INS(0x14D42U); /* cmpi.w #-0x3800,(-0x6e8,A6) */
   P_14D42_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_14D42_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xC800ULL));
   P_14D42_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xC800ULL, 2));
-  P_14D42_5: RS1(0x43, RG1(0x47));
+  P_14D42_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14D42_6: u41900 = ((u41700 & 0xFFFFULL) - 0xC800ULL) & 0xFFFFULL;
   P_14D42_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_14D42_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -32910,7 +32910,7 @@ A_14EAC: RR_INS(0x14EACU); /* cmpi.l #-0x8000000,(-0x6d8,A6) */
   P_14EAC_2: u41a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_14EAC_3: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0xF8000000ULL));
   P_14EAC_4: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0xF8000000ULL, 4));
-  P_14EAC_5: RS1(0x43, RG1(0x47));
+  P_14EAC_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14EAC_6: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0xF8000000ULL) & 0xFFFFFFFFULL;
   P_14EAC_7: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_14EAC_8: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -33009,7 +33009,7 @@ A_14ED4: RR_INS(0x14ED4U); /* cmpi.l #0x0,(-0x6d8,A6) */
   P_14ED4_2: u41a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_14ED4_3: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x0ULL));
   P_14ED4_4: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x0ULL, 4));
-  P_14ED4_5: RS1(0x43, RG1(0x47));
+  P_14ED4_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14ED4_6: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x0ULL) & 0xFFFFFFFFULL;
   P_14ED4_7: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_14ED4_8: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -33230,7 +33230,7 @@ A_14F14: RR_INS(0x14F14U); /* cmpi.l #0x80000,D0 */
   P_14F14_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_14F14_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x80000ULL));
   P_14F14_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x80000ULL, 4));
-  P_14F14_3: RS1(0x43, RG1(0x47));
+  P_14F14_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14F14_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x80000ULL) & 0xFFFFFFFFULL;
   P_14F14_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_14F14_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -33620,7 +33620,7 @@ A_14F50: RR_INS(0x14F50U); /* cmpi.l #0x0,(-0x607c,A6) */
   P_14F50_2: u41a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_14F50_3: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x0ULL));
   P_14F50_4: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x0ULL, 4));
-  P_14F50_5: RS1(0x43, RG1(0x47));
+  P_14F50_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14F50_6: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x0ULL) & 0xFFFFFFFFULL;
   P_14F50_7: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_14F50_8: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -33686,7 +33686,7 @@ A_14F70: RR_INS(0x14F70U); /* cmpi.l #0x18000000,(-0x607c,A6) */
   P_14F70_2: u41a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_14F70_3: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x18000000ULL));
   P_14F70_4: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x18000000ULL, 4));
-  P_14F70_5: RS1(0x43, RG1(0x47));
+  P_14F70_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14F70_6: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x18000000ULL) & 0xFFFFFFFFULL;
   P_14F70_7: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_14F70_8: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -33787,7 +33787,7 @@ A_14F98: RR_INS(0x14F98U); /* cmpi.l #0x0,(-0x607c,A6) */
   P_14F98_2: u41a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_14F98_3: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x0ULL));
   P_14F98_4: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x0ULL, 4));
-  P_14F98_5: RS1(0x43, RG1(0x47));
+  P_14F98_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_14F98_6: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x0ULL) & 0xFFFFFFFFULL;
   P_14F98_7: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_14F98_8: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -34362,7 +34362,7 @@ A_15038: RR_INS(0x15038U); /* cmpi.l #-0x6800000,(-0x6e8,A6) */
   P_15038_2: u41a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_15038_3: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0xF9800000ULL));
   P_15038_4: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0xF9800000ULL, 4));
-  P_15038_5: RS1(0x43, RG1(0x47));
+  P_15038_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15038_6: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0xF9800000ULL) & 0xFFFFFFFFULL;
   P_15038_7: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_15038_8: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -34461,7 +34461,7 @@ A_15060: RR_INS(0x15060U); /* cmpi.l #0x80,(-0x6e8,A6) */
   P_15060_2: u41a00 = ((uf300 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_15060_3: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x80ULL));
   P_15060_4: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x80ULL, 4));
-  P_15060_5: RS1(0x43, RG1(0x47));
+  P_15060_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15060_6: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x80ULL) & 0xFFFFFFFFULL;
   P_15060_7: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_15060_8: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -34682,7 +34682,7 @@ A_150A0: RR_INS(0x150A0U); /* cmpi.l #0x80000,D0 */
   P_150A0_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_150A0_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x80000ULL));
   P_150A0_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x80000ULL, 4));
-  P_150A0_3: RS1(0x43, RG1(0x47));
+  P_150A0_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_150A0_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x80000ULL) & 0xFFFFFFFFULL;
   P_150A0_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_150A0_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -38220,7 +38220,7 @@ A_15590: RR_INS(0x15590U); /* cmpi.w #0x80,D0w */
   P_15590_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_15590_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x80ULL));
   P_15590_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x80ULL, 2));
-  P_15590_3: RS1(0x43, RG1(0x47));
+  P_15590_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15590_4: u41900 = ((u41700 & 0xFFFFULL) - 0x80ULL) & 0xFFFFULL;
   P_15590_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15590_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -38233,7 +38233,7 @@ A_15596: RR_INS(0x15596U); /* cmpi.w #-0x80,D0w */
   P_15596_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_15596_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xFF80ULL));
   P_15596_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xFF80ULL, 2));
-  P_15596_3: RS1(0x43, RG1(0x47));
+  P_15596_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15596_4: u41900 = ((u41700 & 0xFFFFULL) - 0xFF80ULL) & 0xFFFFULL;
   P_15596_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15596_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -38361,7 +38361,7 @@ A_155BA: RR_INS(0x155BAU); /* cmpi.w #0x6e0,D0w */
   P_155BA_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_155BA_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x6E0ULL));
   P_155BA_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x6E0ULL, 2));
-  P_155BA_3: RS1(0x43, RG1(0x47));
+  P_155BA_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_155BA_4: u41900 = ((u41700 & 0xFFFFULL) - 0x6E0ULL) & 0xFFFFULL;
   P_155BA_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_155BA_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -38455,7 +38455,7 @@ A_155DC: RR_INS(0x155DCU); /* cmpi.w #-0x6e0,D0w */
   P_155DC_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_155DC_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xF920ULL));
   P_155DC_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xF920ULL, 2));
-  P_155DC_3: RS1(0x43, RG1(0x47));
+  P_155DC_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_155DC_4: u41900 = ((u41700 & 0xFFFFULL) - 0xF920ULL) & 0xFFFFULL;
   P_155DC_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_155DC_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -39209,7 +39209,7 @@ A_15792: RR_INS(0x15792U); /* cmpi.w #0x3c,(0x13e,A6) */
   P_15792_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_15792_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x3CULL));
   P_15792_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x3CULL, 2));
-  P_15792_5: RS1(0x43, RG1(0x47));
+  P_15792_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15792_6: u41900 = ((u41700 & 0xFFFFULL) - 0x3CULL) & 0xFFFFULL;
   P_15792_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15792_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -41024,7 +41024,7 @@ A_159A2: RR_INS(0x159A2U); /* cmpi.w #0x5a,(0x136,A6) */
   P_159A2_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_159A2_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x5AULL));
   P_159A2_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x5AULL, 2));
-  P_159A2_5: RS1(0x43, RG1(0x47));
+  P_159A2_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_159A2_6: u41900 = ((u41700 & 0xFFFFULL) - 0x5AULL) & 0xFFFFULL;
   P_159A2_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_159A2_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -41039,7 +41039,7 @@ A_159AA: RR_INS(0x159AAU); /* cmpi.w #0xd2,(0x134,A6) */
   P_159AA_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_159AA_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xD2ULL));
   P_159AA_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xD2ULL, 2));
-  P_159AA_5: RS1(0x43, RG1(0x47));
+  P_159AA_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_159AA_6: u41900 = ((u41700 & 0xFFFFULL) - 0xD2ULL) & 0xFFFFULL;
   P_159AA_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_159AA_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -41237,7 +41237,7 @@ A_159E4: RR_INS(0x159E4U); /* cmpi.w #0x2,(-0xfea,A6) */
   P_159E4_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_159E4_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x2ULL));
   P_159E4_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x2ULL, 2));
-  P_159E4_5: RS1(0x43, RG1(0x47));
+  P_159E4_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_159E4_6: u41900 = ((u41700 & 0xFFFFULL) - 0x2ULL) & 0xFFFFULL;
   P_159E4_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_159E4_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -41441,7 +41441,7 @@ A_15A18: RR_INS(0x15A18U); /* cmpi.w #0x2,(0x2800,A6) */
   P_15A18_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_15A18_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x2ULL));
   P_15A18_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x2ULL, 2));
-  P_15A18_5: RS1(0x43, RG1(0x47));
+  P_15A18_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15A18_6: u41900 = ((u41700 & 0xFFFFULL) - 0x2ULL) & 0xFFFFULL;
   P_15A18_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15A18_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -41493,7 +41493,7 @@ A_15A3A: RR_INS(0x15A3AU); /* cmp.w (-0xfec,A6),D2w */
   P_15A3A_2: u40700 = ((ua600 & 0xFFFFULL)) & 0xFFFFULL;
   P_15A3A_3: RS1(0x47, (RG2(0xA) < (u40700 & 0xFFFFULL)));
   P_15A3A_4: RS1(0x46, SBORROW(RG2(0xA), (u40700 & 0xFFFFULL), 2));
-  P_15A3A_5: RS1(0x43, RG1(0x47));
+  P_15A3A_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15A3A_6: u40900 = (RG2(0xA) - (u40700 & 0xFFFFULL)) & 0xFFFFULL;
   P_15A3A_7: RS1(0x44, (SX2((u40900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15A3A_8: RS1(0x45, ((u40900 & 0xFFFFULL) == 0x0ULL));
@@ -41552,7 +41552,7 @@ A_15A52: RR_INS(0x15A52U); /* cmp.w (-0xff0,A6),D1w */
   P_15A52_2: u40700 = ((ua600 & 0xFFFFULL)) & 0xFFFFULL;
   P_15A52_3: RS1(0x47, (RG2(0x6) < (u40700 & 0xFFFFULL)));
   P_15A52_4: RS1(0x46, SBORROW(RG2(0x6), (u40700 & 0xFFFFULL), 2));
-  P_15A52_5: RS1(0x43, RG1(0x47));
+  P_15A52_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15A52_6: u40900 = (RG2(0x6) - (u40700 & 0xFFFFULL)) & 0xFFFFULL;
   P_15A52_7: RS1(0x44, (SX2((u40900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15A52_8: RS1(0x45, ((u40900 & 0xFFFFULL) == 0x0ULL));
@@ -41611,7 +41611,7 @@ A_15A72: RR_INS(0x15A72U); /* cmpi.w #0x10,(-0xff0,A6) */
   P_15A72_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_15A72_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x10ULL));
   P_15A72_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x10ULL, 2));
-  P_15A72_5: RS1(0x43, RG1(0x47));
+  P_15A72_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15A72_6: u41900 = ((u41700 & 0xFFFFULL) - 0x10ULL) & 0xFFFFULL;
   P_15A72_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15A72_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -41626,7 +41626,7 @@ A_15A7A: RR_INS(0x15A7AU); /* cmpi.w #0x2,(-0xff0,A6) */
   P_15A7A_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_15A7A_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x2ULL));
   P_15A7A_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x2ULL, 2));
-  P_15A7A_5: RS1(0x43, RG1(0x47));
+  P_15A7A_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15A7A_6: u41900 = ((u41700 & 0xFFFFULL) - 0x2ULL) & 0xFFFFULL;
   P_15A7A_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15A7A_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -42162,7 +42162,7 @@ A_15B00: RR_INS(0x15B00U); /* cmpi.b #0x8,(0x28a0,A6) */
   P_15B00_2: u41400 = ((u11c00 & 0xFFULL)) & 0xFFULL;
   P_15B00_3: RS1(0x47, ((u41400 & 0xFFULL) < 0x8ULL));
   P_15B00_4: RS1(0x46, SBORROW((u41400 & 0xFFULL), 0x8ULL, 1));
-  P_15B00_5: RS1(0x43, RG1(0x47));
+  P_15B00_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15B00_6: u41600 = ((u41400 & 0xFFULL) - 0x8ULL) & 0xFFULL;
   P_15B00_7: RS1(0x44, (SX1((u41600 & 0xFFULL)) < SX1(0x0ULL)));
   P_15B00_8: RS1(0x45, ((u41600 & 0xFFULL) == 0x0ULL));
@@ -42176,7 +42176,7 @@ A_15B08: RR_INS(0x15B08U); /* cmpi.w #0x2,(0x2800,A6) */
   P_15B08_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_15B08_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x2ULL));
   P_15B08_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x2ULL, 2));
-  P_15B08_5: RS1(0x43, RG1(0x47));
+  P_15B08_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15B08_6: u41900 = ((u41700 & 0xFFFFULL) - 0x2ULL) & 0xFFFFULL;
   P_15B08_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15B08_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -42190,7 +42190,7 @@ A_15B10: RR_INS(0x15B10U); /* cmpi.w #0x2d0,(0x2858,A6) */
   P_15B10_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_15B10_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x2D0ULL));
   P_15B10_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x2D0ULL, 2));
-  P_15B10_5: RS1(0x43, RG1(0x47));
+  P_15B10_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15B10_6: u41900 = ((u41700 & 0xFFFFULL) - 0x2D0ULL) & 0xFFFFULL;
   P_15B10_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15B10_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -42253,7 +42253,7 @@ A_15B34: RR_INS(0x15B34U); /* cmpi.l #0x1da7b8e,D0 */
   P_15B34_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_15B34_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x1DA7B8EULL));
   P_15B34_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x1DA7B8EULL, 4));
-  P_15B34_3: RS1(0x43, RG1(0x47));
+  P_15B34_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15B34_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x1DA7B8EULL) & 0xFFFFFFFFULL;
   P_15B34_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_15B34_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -42275,7 +42275,7 @@ A_15B42: RR_INS(0x15B42U); /* cmpi.l #0x61a800,D0 */
   P_15B42_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_15B42_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0x61A800ULL));
   P_15B42_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0x61A800ULL, 4));
-  P_15B42_3: RS1(0x43, RG1(0x47));
+  P_15B42_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15B42_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0x61A800ULL) & 0xFFFFFFFFULL;
   P_15B42_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_15B42_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -42347,7 +42347,7 @@ A_15B6C: RR_INS(0x15B6CU); /* cmpi.w #0x1,(0x2800,A6) */
   P_15B6C_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_15B6C_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x1ULL));
   P_15B6C_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x1ULL, 2));
-  P_15B6C_5: RS1(0x43, RG1(0x47));
+  P_15B6C_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15B6C_6: u41900 = ((u41700 & 0xFFFFULL) - 0x1ULL) & 0xFFFFULL;
   P_15B6C_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15B6C_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -42424,7 +42424,7 @@ A_15B7C: RR_INS(0x15B7CU); /* cmpi.w #0x78,D0w */
   P_15B7C_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_15B7C_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x78ULL));
   P_15B7C_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x78ULL, 2));
-  P_15B7C_3: RS1(0x43, RG1(0x47));
+  P_15B7C_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15B7C_4: u41900 = ((u41700 & 0xFFFFULL) - 0x78ULL) & 0xFFFFULL;
   P_15B7C_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15B7C_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -42446,7 +42446,7 @@ A_15B86: RR_INS(0x15B86U); /* cmpi.w #-0x78,D0w */
   P_15B86_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_15B86_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xFF88ULL));
   P_15B86_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xFF88ULL, 2));
-  P_15B86_3: RS1(0x43, RG1(0x47));
+  P_15B86_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15B86_4: u41900 = ((u41700 & 0xFFFFULL) - 0xFF88ULL) & 0xFFFFULL;
   P_15B86_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15B86_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -42526,7 +42526,7 @@ A_15BA4: RR_INS(0x15BA4U); /* cmpi.w #0x28,D0w */
   P_15BA4_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_15BA4_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x28ULL));
   P_15BA4_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x28ULL, 2));
-  P_15BA4_3: RS1(0x43, RG1(0x47));
+  P_15BA4_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15BA4_4: u41900 = ((u41700 & 0xFFFFULL) - 0x28ULL) & 0xFFFFULL;
   P_15BA4_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15BA4_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -42540,7 +42540,7 @@ A_15BAA: RR_INS(0x15BAAU); /* cmpi.w #0x2d00,D0w */
   P_15BAA_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_15BAA_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x2D00ULL));
   P_15BAA_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x2D00ULL, 2));
-  P_15BAA_3: RS1(0x43, RG1(0x47));
+  P_15BAA_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15BAA_4: u41900 = ((u41700 & 0xFFFFULL) - 0x2D00ULL) & 0xFFFFULL;
   P_15BAA_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15BAA_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -42566,7 +42566,7 @@ A_15BB6: RR_INS(0x15BB6U); /* cmpi.w #-0x28,D0w */
   P_15BB6_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_15BB6_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xFFD8ULL));
   P_15BB6_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xFFD8ULL, 2));
-  P_15BB6_3: RS1(0x43, RG1(0x47));
+  P_15BB6_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15BB6_4: u41900 = ((u41700 & 0xFFFFULL) - 0xFFD8ULL) & 0xFFFFULL;
   P_15BB6_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15BB6_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -42579,7 +42579,7 @@ A_15BBC: RR_INS(0x15BBCU); /* cmpi.w #-0x2d00,D0w */
   P_15BBC_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_15BBC_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xD300ULL));
   P_15BBC_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xD300ULL, 2));
-  P_15BBC_3: RS1(0x43, RG1(0x47));
+  P_15BBC_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15BBC_4: u41900 = ((u41700 & 0xFFFFULL) - 0xD300ULL) & 0xFFFFULL;
   P_15BBC_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15BBC_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -43246,7 +43246,7 @@ A_15C9A: RR_INS(0x15C9AU); /* cmpi.l #-0x3b42,D0 */
   P_15C9A_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_15C9A_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0xFFFFC4BEULL));
   P_15C9A_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0xFFFFC4BEULL, 4));
-  P_15C9A_3: RS1(0x43, RG1(0x47));
+  P_15C9A_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15C9A_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0xFFFFC4BEULL) & 0xFFFFFFFFULL;
   P_15C9A_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_15C9A_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -43311,7 +43311,7 @@ A_15CB8: RR_INS(0x15CB8U); /* cmpi.l #-0x3b42,D0 */
   P_15CB8_0: u41a00 = (RG4(0x0)) & 0xFFFFFFFFULL;
   P_15CB8_1: RS1(0x47, ((u41a00 & 0xFFFFFFFFULL) < 0xFFFFC4BEULL));
   P_15CB8_2: RS1(0x46, SBORROW((u41a00 & 0xFFFFFFFFULL), 0xFFFFC4BEULL, 4));
-  P_15CB8_3: RS1(0x43, RG1(0x47));
+  P_15CB8_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15CB8_4: u41c00 = ((u41a00 & 0xFFFFFFFFULL) - 0xFFFFC4BEULL) & 0xFFFFFFFFULL;
   P_15CB8_5: RS1(0x44, (SX4((u41c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_15CB8_6: RS1(0x45, ((u41c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -43731,7 +43731,7 @@ A_15D88: RR_INS(0x15D88U); /* cmpi.b #0x8,(0x28a0,A6) */
   P_15D88_2: u41400 = ((u11c00 & 0xFFULL)) & 0xFFULL;
   P_15D88_3: RS1(0x47, ((u41400 & 0xFFULL) < 0x8ULL));
   P_15D88_4: RS1(0x46, SBORROW((u41400 & 0xFFULL), 0x8ULL, 1));
-  P_15D88_5: RS1(0x43, RG1(0x47));
+  P_15D88_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15D88_6: u41600 = ((u41400 & 0xFFULL) - 0x8ULL) & 0xFFULL;
   P_15D88_7: RS1(0x44, (SX1((u41600 & 0xFFULL)) < SX1(0x0ULL)));
   P_15D88_8: RS1(0x45, ((u41600 & 0xFFULL) == 0x0ULL));
@@ -43745,7 +43745,7 @@ A_15D90: RR_INS(0x15D90U); /* cmpi.w #0x2,(0x2800,A6) */
   P_15D90_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_15D90_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x2ULL));
   P_15D90_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x2ULL, 2));
-  P_15D90_5: RS1(0x43, RG1(0x47));
+  P_15D90_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15D90_6: u41900 = ((u41700 & 0xFFFFULL) - 0x2ULL) & 0xFFFFULL;
   P_15D90_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15D90_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -43817,7 +43817,7 @@ A_15DB4: RR_INS(0x15DB4U); /* cmpi.w #0x28,D0w */
   P_15DB4_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_15DB4_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x28ULL));
   P_15DB4_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x28ULL, 2));
-  P_15DB4_3: RS1(0x43, RG1(0x47));
+  P_15DB4_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15DB4_4: u41900 = ((u41700 & 0xFFFFULL) - 0x28ULL) & 0xFFFFULL;
   P_15DB4_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15DB4_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -43831,7 +43831,7 @@ A_15DBA: RR_INS(0x15DBAU); /* cmpi.w #0x2d00,D0w */
   P_15DBA_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_15DBA_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x2D00ULL));
   P_15DBA_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x2D00ULL, 2));
-  P_15DBA_3: RS1(0x43, RG1(0x47));
+  P_15DBA_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15DBA_4: u41900 = ((u41700 & 0xFFFFULL) - 0x2D00ULL) & 0xFFFFULL;
   P_15DBA_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15DBA_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -43857,7 +43857,7 @@ A_15DC6: RR_INS(0x15DC6U); /* cmpi.w #-0x28,D0w */
   P_15DC6_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_15DC6_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xFFD8ULL));
   P_15DC6_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xFFD8ULL, 2));
-  P_15DC6_3: RS1(0x43, RG1(0x47));
+  P_15DC6_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15DC6_4: u41900 = ((u41700 & 0xFFFFULL) - 0xFFD8ULL) & 0xFFFFULL;
   P_15DC6_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15DC6_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -43870,7 +43870,7 @@ A_15DCC: RR_INS(0x15DCCU); /* cmpi.w #-0x2d00,D0w */
   P_15DCC_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_15DCC_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0xD300ULL));
   P_15DCC_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0xD300ULL, 2));
-  P_15DCC_3: RS1(0x43, RG1(0x47));
+  P_15DCC_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_15DCC_4: u41900 = ((u41700 & 0xFFFFULL) - 0xD300ULL) & 0xFFFFULL;
   P_15DCC_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_15DCC_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -44343,7 +44343,7 @@ A_160BE: RR_INS(0x160BEU); /* cmp.l (0x704,A6),D0 */
   P_160BE_2: u40a00 = ((u9400 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_160BE_3: RS1(0x47, (RG4(0x0) < (u40a00 & 0xFFFFFFFFULL)));
   P_160BE_4: RS1(0x46, SBORROW(RG4(0x0), (u40a00 & 0xFFFFFFFFULL), 4));
-  P_160BE_5: RS1(0x43, RG1(0x47));
+  P_160BE_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_160BE_6: u40c00 = (RG4(0x0) - (u40a00 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_160BE_7: RS1(0x44, (SX4((u40c00 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_160BE_8: RS1(0x45, ((u40c00 & 0xFFFFFFFFULL) == 0x0ULL));
@@ -44886,7 +44886,7 @@ A_1616E: RR_INS(0x1616EU); /* cmpi.b #0x0,(0x4c,A0) */
   P_1616E_2: u41400 = ((u11c00 & 0xFFULL)) & 0xFFULL;
   P_1616E_3: RS1(0x47, ((u41400 & 0xFFULL) < 0x0ULL));
   P_1616E_4: RS1(0x46, SBORROW((u41400 & 0xFFULL), 0x0ULL, 1));
-  P_1616E_5: RS1(0x43, RG1(0x47));
+  P_1616E_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_1616E_6: u41600 = ((u41400 & 0xFFULL) - 0x0ULL) & 0xFFULL;
   P_1616E_7: RS1(0x44, (SX1((u41600 & 0xFFULL)) < SX1(0x0ULL)));
   P_1616E_8: RS1(0x45, ((u41600 & 0xFFULL) == 0x0ULL));
@@ -44951,7 +44951,7 @@ A_16182: RR_INS(0x16182U); /* cmp.w D1w,D0w */
   P_16182_0: u40700 = (RG2(0x6)) & 0xFFFFULL;
   P_16182_1: RS1(0x47, (RG2(0x2) < (u40700 & 0xFFFFULL)));
   P_16182_2: RS1(0x46, SBORROW(RG2(0x2), (u40700 & 0xFFFFULL), 2));
-  P_16182_3: RS1(0x43, RG1(0x47));
+  P_16182_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_16182_4: u40900 = (RG2(0x2) - (u40700 & 0xFFFFULL)) & 0xFFFFULL;
   P_16182_5: RS1(0x44, (SX2((u40900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_16182_6: RS1(0x45, ((u40900 & 0xFFFFULL) == 0x0ULL));
@@ -45026,7 +45026,7 @@ A_16194: RR_INS(0x16194U); /* cmp.w D1w,D0w */
   P_16194_0: u40700 = (RG2(0x6)) & 0xFFFFULL;
   P_16194_1: RS1(0x47, (RG2(0x2) < (u40700 & 0xFFFFULL)));
   P_16194_2: RS1(0x46, SBORROW(RG2(0x2), (u40700 & 0xFFFFULL), 2));
-  P_16194_3: RS1(0x43, RG1(0x47));
+  P_16194_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_16194_4: u40900 = (RG2(0x2) - (u40700 & 0xFFFFULL)) & 0xFFFFULL;
   P_16194_5: RS1(0x44, (SX2((u40900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_16194_6: RS1(0x45, ((u40900 & 0xFFFFULL) == 0x0ULL));
@@ -45101,7 +45101,7 @@ A_161A6: RR_INS(0x161A6U); /* cmpi.w #0x78,D0w */
   P_161A6_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_161A6_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x78ULL));
   P_161A6_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x78ULL, 2));
-  P_161A6_3: RS1(0x43, RG1(0x47));
+  P_161A6_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_161A6_4: u41900 = ((u41700 & 0xFFFFULL) - 0x78ULL) & 0xFFFFULL;
   P_161A6_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_161A6_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -45176,7 +45176,7 @@ A_161BC: RR_INS(0x161BCU); /* cmpi.w #0x78,D0w */
   P_161BC_0: u41700 = (RG2(0x2)) & 0xFFFFULL;
   P_161BC_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x78ULL));
   P_161BC_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x78ULL, 2));
-  P_161BC_3: RS1(0x43, RG1(0x47));
+  P_161BC_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_161BC_4: u41900 = ((u41700 & 0xFFFFULL) - 0x78ULL) & 0xFFFFULL;
   P_161BC_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_161BC_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -45626,7 +45626,7 @@ A_16250: RR_INS(0x16250U); /* cmpi.w #0x1000,(-0xefe,A6) */
   P_16250_2: u41700 = ((u10500 & 0xFFFFULL)) & 0xFFFFULL;
   P_16250_3: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x1000ULL));
   P_16250_4: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x1000ULL, 2));
-  P_16250_5: RS1(0x43, RG1(0x47));
+  P_16250_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_16250_6: u41900 = ((u41700 & 0xFFFFULL) - 0x1000ULL) & 0xFFFFULL;
   P_16250_7: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_16250_8: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -46038,7 +46038,7 @@ A_162F4: RR_INS(0x162F4U); /* cmpi.w #0x10,D6w */
   P_162F4_0: u41700 = (RG2(0x1A)) & 0xFFFFULL;
   P_162F4_1: RS1(0x47, ((u41700 & 0xFFFFULL) < 0x10ULL));
   P_162F4_2: RS1(0x46, SBORROW((u41700 & 0xFFFFULL), 0x10ULL, 2));
-  P_162F4_3: RS1(0x43, RG1(0x47));
+  P_162F4_3: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_162F4_4: u41900 = ((u41700 & 0xFFFFULL) - 0x10ULL) & 0xFFFFULL;
   P_162F4_5: RS1(0x44, (SX2((u41900 & 0xFFFFULL)) < SX2(0x0ULL)));
   P_162F4_6: RS1(0x45, ((u41900 & 0xFFFFULL) == 0x0ULL));
@@ -46260,7 +46260,7 @@ A_16336: RR_INS(0x16336U); /* cmpa.l (0x1d18,A6),A4 */
   P_16336_2: u41100 = ((u9400 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_16336_3: RS1(0x47, (RG4(0x30) < (u41100 & 0xFFFFFFFFULL)));
   P_16336_4: RS1(0x46, SBORROW(RG4(0x30), (u41100 & 0xFFFFFFFFULL), 4));
-  P_16336_5: RS1(0x43, RG1(0x47));
+  P_16336_5: ;   /* X: a compare leaves it alone (Ghidra: X = C) */
   P_16336_6: u41300 = (RG4(0x30) - (u41100 & 0xFFFFFFFFULL)) & 0xFFFFFFFFULL;
   P_16336_7: RS1(0x44, (SX4((u41300 & 0xFFFFFFFFULL)) < SX4(0x0ULL)));
   P_16336_8: RS1(0x45, ((u41300 & 0xFFFFFFFFULL) == 0x0ULL));

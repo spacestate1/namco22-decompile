@@ -849,6 +849,7 @@ int main(int argc, char* argv[]) {
     { extern int g_coll_dbg; g_coll_dbg = getenv("PROPCYCL_COLLDBG") ? 1 : 0; }
     { extern int g_no_props; g_no_props = getenv("PROPCYCL_NO_PROPS") ? 1 : 0; }
     { extern int g_loop_dbg; g_loop_dbg = getenv("PROPCYCL_LOOPDBG") ? 1 : 0; }
+    { extern int g_replay_dbg; const char *rd = getenv("PROPCYCL_REPLAYDBG"); g_replay_dbg = rd && atoi(rd) != 0; }
     { extern int g_aolog; g_aolog = getenv("PROPCYCL_AOLOG") ? 1 : 0; }
     { extern int g_lodlog; g_lodlog = getenv("PROPCYCL_LODLOG") ? 1 : 0; }
     { const char *e = getenv("PROPCYCL_ANIMOBJ"); extern int g_animobj;

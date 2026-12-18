@@ -133,6 +133,18 @@ int eng_walk_list(eng_word_fn pw, const eng_list_cfg *cfg, geo_quad_cb cb, void 
                     gv.t[c] = (int32_t)(((int64_t)t[0] * viewq[0][c] +
                                          (int64_t)t[1] * viewq[1][c] +
                                          (int64_t)t[2] * viewq[2][c]) >> 15);
+                /* The unrounded transform, for the drawn polygon (geo_hw.h have_exact, GitHub #120). MAME's slave simulation turns
+                 * each DSP fixed-point word into a float as w / 0x7FFF, so the object part (two such words multiplied) and the
+                 * translation (one) are scaled differently from >> 15; measured against MAME's own snapshots of a Rave Racer race
+                 * (23 frames, raverace/tools/mame/dump_video.lua + --render-dump), mean error /255: integer 5.29, / 32768 4.10,
+                 * / 0x7FFF 3.28 -- better on every frame. mx keeps the Q15 scale of m[][] (quad_fixed divides by 32768). */
+                for (int c = 0; c < 3; c++) {
+                    for (int r = 0; r < 3; r++)
+                        gv.mx[r][c] = ((double)m[r][0] * viewq[0][c] + (double)m[r][1] * viewq[1][c] + (double)m[r][2] * viewq[2][c])
+                                      * (32768.0 / (32767.0 * 32767.0));
+                    gv.tx[c] = ((double)t[0] * viewq[0][c] + (double)t[1] * viewq[1][c] + (double)t[2] * viewq[2][c]) / 32767.0;
+                }
+                gv.have_exact = 1;
                 gv.zoom_mant = zoom_mant; gv.zoom_shift = zoom_shift;
                 gv.vx = vx; gv.vy = vy;
                 gv.objectshift = objectshift;

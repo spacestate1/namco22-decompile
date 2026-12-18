@@ -453,18 +453,40 @@ int replay_start_recording(void)
     W[0x1722C] = W[0x0E08];
     for (iVar2 = 0; iVar2 < 0xe; iVar2++)
       W[0x17230 + iVar2 * 4] = (int32_t)W[0x12C0 + iVar2 * 4];
-    W[0x16D7C] = &g_replay_data;
+    W[0x16D7C] = 0xE0EB60;
     if (W[0x0CC0] != 0x18) {
       W[0x16D84] = 0;
     }
-    W[0x15BE8] = (undefined2)W[0x0E0C];
-    W[0x15BEA] = W16(0xE64);
-    W[0x15BEC] = W[0x15F60];
+    /* ROM 0x0292E6..: three `move.w`s; 0x15BEA is the LOW half of 0x15BE8's slot, so whole-slot stores lost it at the next sync */
+    W16_SET(0x15BE8, (int16_t)W[0x0E0C]);
+    W16_SET(0x15BEA, W16(0xE64));
+    W16_SET(0x15BEC, (int16_t)W[0x15F60]);
     iVar2 = W[0x0E0C];
   }
   return iVar2;
 }
 
+
+/* PROPCYCL_REPLAYDBG=1: one line per recorded frame ([REC]) and per played-back frame ([PLAY]) with the record number, its four longs and
+ * the player's state BEFORE that frame moves him. The same record number must give the same line (tools/overnight/replay_gate.py). */
+/* THE REPLAY RECORD POINTER 0xE16D7C is a 68K ADDRESS (ROM 0x0292C6 / 0x029490 `move.l #$e0eb60,$e16d7c`; a builtin replay's is a program
+ * ROM address), and a record is four longs, 16 bytes, read by 0x029680.. and 0x00DDD2.. and stepped by 0x029722 `moveq #$10`.
+ * It was a host pointer into _W[] here, whose slots are 8 host bytes one per byte offset: the reader took record n's fields from inside
+ * slot 0 and its neighbours, so EVERY input of the replay after a cleared level was wrong (GitHub #20). */
+int32_t replay_rec_long(int k)
+{
+  const uint32_t rp = (uint32_t)W[0x16D7C] + (uint32_t)k * 4u;
+  if (rp >= 0xE00000u && rp < 0xE20000u) return (int32_t)W[rp - 0xE00000u];
+  return rp < ROM_SIZE ? (int32_t)vrd32(rp) : 0;
+}
+
+int g_replay_dbg;   /* read once in main.c: getenv in the frame loop faults (register row 40) */
+void replay_dbg(const char *tag, int n)
+{
+  if (g_replay_dbg) fprintf(stderr, "[%s] %d in %d %d %d %d pos %d %d %d att %d %d %d spd %d course %d var %d\n", tag, n,
+                  (int)W[0x0D50], (int)W[0x0D54], (int)W[0x2C04], (int)W[0x0C8C], (int)W[0x0D00], (int)W[0x0D04], (int)W[0x0D08],
+                  (int)W[0x0DA8], (int)W[0x0DAC], (int)W[0x0DB0], (int)W[0x0D48], (int)W[0x0E0C], (int)W16(0xE64));
+}
 
 /* ---- replay_record_frame ---- */
 
@@ -494,8 +516,9 @@ uint32_t replay_record_frame(void)
   }
   if (W[0x17268] != 0) {
     if ((int)W[0x16D84] < 0x708) {
+      replay_dbg("REC", (int)W[0x16D84]);
       iVar1 = W[0x16D84] * 0x10;
-      *(undefined4 *)(&g_replay_data + iVar1) = W[0x0D50];
+      W[0xEB60 + (iVar1)] = W[0x0D50];
       W[0xEB64 + (iVar1)] = W[0x0D54];
       W[0xEB68 + (iVar1)] = W[0x2C04];
       W[0xEB6C + (iVar1)] = W[0x0C8C];
@@ -547,21 +570,12 @@ void replay_frame_tick(void)
    * Verified from the ROM stream at 0x15C76C: 16-byte big-endian records
    * [pitch_tgt, bank_tgt, ?, frame_ctr], frame_ctr = 2218,2219,2220... at
    * a 16-byte stride, steering values smooth (4964..8468 / 4234..1752).
-   * The +4 advance below was therefore 4 bytes into a 16-byte record. A
-   * host-pointer form (&g_replay_data, RAM-recorded replays) still exists
-   * upstream, so both are honoured by range. */
-  { uint32_t rp = (uint32_t)W[0x16D7C];
-    if (rp && rp < ROM_SIZE) {
-      W[0x0D50] = (int32_t)vrd32(rp + 0x0);
-      W[0x0D54] = (int32_t)vrd32(rp + 0x4);
-      W[0x2C04] = (int32_t)vrd32(rp + 0x8);
-      W[0x0C8C] = (int32_t)vrd32(rp + 0xc);
-    } else {
-      W[0x0D50] = *(int32_t*)W[0x16D7C];
-      W[0x0D54] = ((int32_t*)W[0x16D7C])[1];
-      W[0x2C04] = ((int32_t*)W[0x16D7C])[2];
-      W[0x0C8C] = ((int32_t*)W[0x16D7C])[3];
-    } }
+   * The +4 advance below was therefore 4 bytes into a 16-byte record.
+   * A RAM-recorded replay's address is in work RAM: replay_rec_long. */
+  W[0x0D50] = replay_rec_long(0);
+  W[0x0D54] = replay_rec_long(1);
+  W[0x2C04] = replay_rec_long(2);
+  W[0x0C8C] = replay_rec_long(3);
   debug_profiler_mark(&g_sys.rom[0x3A27D]);
   player_bounds_check();
   debug_profiler_mark(&g_sys.rom[0x3A252]);
@@ -592,7 +606,7 @@ void replay_frame_tick(void)
   particle_system_update();
   debug_profiler_mark(&g_sys.rom[0x3A264]);
   /* next 16-byte record (was +4: one field, not one record) */
-  W[0x16D7C] = W[0x16D7C] + (((uint32_t)W[0x16D7C] < ROM_SIZE) ? 0x10 : 16);
+  W[0x16D7C] = W[0x16D7C] + 0x10;
   W[0x15BE4] = W[0x15BE4] + 1;
   return;
 }

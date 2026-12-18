@@ -1436,6 +1436,7 @@ void state_ending_run(void)
 
 /* ---- state_ranking_init ---- */
 void replay_cam_copy9(uint32_t dst, uint32_t src);   /* game_replay.c */
+int32_t replay_rec_long(int k);
 
 undefined4 state_ranking_init(void)
 
@@ -1450,10 +1451,10 @@ undefined4 state_ranking_init(void)
     replay_load_builtin(9);
   }
   else {
-    W[0x16D7C] = &g_replay_data;
-    W[0x0E0C] = (int)W[0x15BE8];
-    W16_SET(0xE64, W[0x15BEA]);
-    W[0x15F60] = W[0x15BEC];
+    W[0x16D7C] = 0xE0EB60;
+    W[0x0E0C] = W16(0x15BE8);                 /* movea.w: sign-extended */
+    W16_SET(0xE64, W16(0x15BEA));
+    W[0x15F60] = (uint16_t)W16(0x15BEC);      /* the slot keeps the zero-extended word, as its other writers do */
     W[0x15BE0] = W[0x16D84];
     /* ROM 0x0294C0 `move.l #$e17064,$e16d80.l`: the 68K ADDRESS of the
      * recorded camera path. It was a host pointer (&W[0x17064]), which
@@ -1471,12 +1472,8 @@ undefined4 state_ranking_init(void)
   cgram_load_tile_block(0xf6,0x270);
   cz_load_color_ramp(0xf6, 5);   /* ROM 0x029504 `move.b #$5,-(a7)` -- palette byte lost (row 118) */
   /* ROM 0x029516 `movea.l $e16d7c,a0 ; move.l $c(a0),$e00c8c`. The replay pointer is
-     a ROM ADDRESS on the builtin branch (replay_load_builtin) and a host pointer on the
-     recorded one, exactly as replay_frame_tick handles it -- the host dereference of a
-     ROM address here would fault the moment this branch ran. */
-  { uint32_t rp = (uint32_t)W[0x16D7C];
-    if (rp && rp < ROM_SIZE) W[0x0C8C] = (int32_t)vrd32(rp + 0xc);
-    else                     W[0x0C8C] = ((int32_t *)W[0x16D7C])[3]; }
+     a program-ROM address on the builtin branch and 0xE0EB60 on the recorded one (game_replay.c replay_rec_long). */
+  W[0x0C8C] = replay_rec_long(3);
   gameplay_init_player_and_world();
   gameplay_init_state_vars();
   if (W[0x2C0D] == 0) {
@@ -1547,21 +1544,13 @@ void state_ranking_run(void)
    * Verified from the ROM stream at 0x15C76C: 16-byte big-endian records
    * [pitch_tgt, bank_tgt, ?, frame_ctr], frame_ctr = 2218,2219,2220... at
    * a 16-byte stride, steering values smooth (4964..8468 / 4234..1752).
-   * The +4 advance below was therefore 4 bytes into a 16-byte record. A
-   * host-pointer form (&g_replay_data, RAM-recorded replays) still exists
-   * upstream, so both are honoured by range. */
-  { uint32_t rp = (uint32_t)W[0x16D7C];
-    if (rp && rp < ROM_SIZE) {
-      W[0x0D50] = (int32_t)vrd32(rp + 0x0);
-      W[0x0D54] = (int32_t)vrd32(rp + 0x4);
-      W[0x2C04] = (int32_t)vrd32(rp + 0x8);
-      W[0x0C8C] = (int32_t)vrd32(rp + 0xc);
-    } else {
-      W[0x0D50] = *(int32_t*)W[0x16D7C];
-      W[0x0D54] = ((int32_t*)W[0x16D7C])[1];
-      W[0x2C04] = ((int32_t*)W[0x16D7C])[2];
-      W[0x0C8C] = ((int32_t*)W[0x16D7C])[3];
-    } }
+   * The +4 advance below was therefore 4 bytes into a 16-byte record.
+   * A RAM-recorded replay's address is in work RAM: replay_rec_long. */
+  W[0x0D50] = replay_rec_long(0);
+  W[0x0D54] = replay_rec_long(1);
+  W[0x2C04] = replay_rec_long(2);
+  W[0x0C8C] = replay_rec_long(3);
+  { void replay_dbg(const char *, int); replay_dbg("PLAY", (int)W[0x15BE4]); }
   W[0x12BC] = (uint32_t)(W[0x16D88] != 1);
   player_bounds_check();
   objects_move_update();
@@ -1580,7 +1569,7 @@ void state_ranking_run(void)
   environment_zone_tick();
   particle_system_update();
   /* next 16-byte record (was +4: one field, not one record) */
-  W[0x16D7C] = W[0x16D7C] + (((uint32_t)W[0x16D7C] < ROM_SIZE) ? 0x10 : 16);
+  W[0x16D7C] = W[0x16D7C] + 0x10;
   W[0x15BE4] = W[0x15BE4] + 1;
   if (((W[0x2B3A] & 0x100) != 0) || ((W[0x2BA6] & 1) != 0)) {
     W[0x1703C] = 1;

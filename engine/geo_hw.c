@@ -185,6 +185,10 @@ static void quad_fixed(int32_t color, uint32_t addr, int32_t polyshift,
     const int32_t (*m)[3] = g_view.m;
     const int32_t *t = g_view.t;
 
+    static int exact_off = -1;
+    if (exact_off < 0) exact_off = getenv("ENG_EXACT_OFF") != NULL || getenv("ENG_SEAM_LEGACY") != NULL;
+    const int exact = g_view.have_exact && !exact_off;   /* GitHub #120: draw from the unrounded transform */
+    double ex[4][3];
     int32_t vx[4], vy[4], vz[4];
     for (int i = 0; i < 4; i++) {
         int32_t x = pt_read(0x8 + i * 3 + addr);
@@ -196,6 +200,10 @@ static void quad_fixed(int32_t color, uint32_t addr, int32_t polyshift,
                            (int64_t)z * m[2][1]) >> 15) + t[1];
         vz[i] = (int32_t)(((int64_t)x * m[0][2] + (int64_t)y * m[1][2] +
                            (int64_t)z * m[2][2]) >> 15) + t[2];
+        if (exact)
+            for (int c = 0; c < 3; c++)
+                ex[i][c] = (x * g_view.mx[0][c] + y * g_view.mx[1][c] + z * g_view.mx[2][c]) / 32768.0 + g_view.tx[c];
+        else { ex[i][0] = vx[i]; ex[i][1] = vy[i]; ex[i][2] = vz[i]; }
     }
 
     int32_t zmax = vz[0], zmin = vz[0];
@@ -411,7 +419,7 @@ static void quad_fixed(int32_t color, uint32_t addr, int32_t polyshift,
         if (seam_legacy < 0) seam_legacy = getenv("ENG_SEAM_LEGACY") != NULL;
         int near_clipped = 0;
         for (int i = 0; i < 4; i++) if (vz[i] < 1) near_clipped = 1;
-        int need = near_clipped && !seam_legacy;   /* GitHub #120: a near-clipped quad is ALWAYS drawn from the float polygon below */
+        int need = exact || (near_clipped && !seam_legacy);   /* GitHub #120: a near-clipped quad is ALWAYS drawn from the float polygon below */
         for (int i = 0; i < q.nrv; i++) {
             int64_t dx = (int64_t)q.rv[i].sx16 - (int64_t)cx * 16;
             int64_t dy = (int64_t)q.rv[i].sy16 - (int64_t)cy * 16;
@@ -449,24 +457,24 @@ static void quad_fixed(int32_t color, uint32_t addr, int32_t polyshift,
              * unit and the shared edge opens into a sliver of background. The drawn polygon is rebuilt here from the ORIGINAL
              * vertices in double precision, each edge lerped from its canonical end ((z, x, y) smallest first): both quads get
              * bit-identical points. rv (the oracle-gated polygon) is not touched. ENG_SEAM_LEGACY=1 restores the old path. */
-            if (near_clipped && !seam_legacy) {
+            if (exact || (near_clipped && !seam_legacy)) {
                 const double UFS = 65536.0;
                 double O[4][7];
                 for (int i = 0; i < 4; i++) {
-                    O[i][0] = vx[i]; O[i][1] = vy[i]; O[i][2] = vz[i];
+                    O[i][0] = ex[i][0]; O[i][1] = ex[i][1]; O[i][2] = ex[i][2];
                     O[i][3] = (double)(uv_raw[2 * i] & 0xfff) * UFS;
                     O[i][4] = (double)(uv_raw[2 * i + 1] & 0xfff) * UFS;
                     O[i][5] = (double)briv[i] * UFS;
-                    O[i][6] = i;
+                    O[i][6] = exact ? -1 : i;   /* exact: every corner is projected in double, in every quad */
                 }
                 np = 0;
                 for (int i = 0; i < 4 && np < 16; i++) {
                     const int j = (i + 1) & 3;
-                    const int ain = vz[i] >= 1, bin = vz[j] >= 1;
+                    const int ain = O[i][2] >= 1.0, bin = O[j][2] >= 1.0;
                     if (ain) { memcpy(P[np], O[i], sizeof P[0]); np++; }
                     if (ain != bin && np < 16) {
                         const double *lo = O[i], *hi = O[j];
-                        if (vz[j] < vz[i] || (vz[j] == vz[i] && (vx[j] < vx[i] || (vx[j] == vx[i] && vy[j] < vy[i])))) { lo = O[j]; hi = O[i]; }
+                        if (O[j][2] < O[i][2] || (O[j][2] == O[i][2] && (O[j][0] < O[i][0] || (O[j][0] == O[i][0] && O[j][1] < O[i][1])))) { lo = O[j]; hi = O[i]; }
                         const double tt = (1.0 - lo[2]) / (hi[2] - lo[2]);
                         for (int c = 0; c < 6; c++) P[np][c] = lo[c] + (hi[c] - lo[c]) * tt;
                         P[np][2] = 1.0; P[np][6] = -1;

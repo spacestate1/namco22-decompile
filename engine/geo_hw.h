@@ -91,6 +91,11 @@ typedef struct {
     int32_t light[3];      /* light vector, Q15 */
     int32_t ambient, power;
     int     objectflags;   /* System 22 only, see geo_quad */
+    /* The same transform WITHOUT the fixed-point rounding (GitHub #120), for the DRAWN polygon (dv) only. m[][] and t[] floor once per
+     * object, so two track pieces that share an edge put it up to a unit apart. have_exact = 0: the caller has none, dv as before. */
+    int     have_exact;
+    double  mx[3][3];      /* Q15 scale, like m[][] */
+    double  tx[3];
 } geo_view;
 
 typedef struct {
